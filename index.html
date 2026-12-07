@@ -4,13 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Trends Hobby Wiki — 1:64 Release Database</title>
+<link rel="icon" type="image/jxl" href="img/th_logo.jxl">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 <header class="top">
   <div class="wrap top-inner">
     <a class="brand" href="#" data-view="releases">
-      <span class="logo">TH</span>
+      <img class="logo" src="img/th_logo.jxl" alt="" width="36" height="36" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'logo logo-txt',textContent:'TH'}))">
       <strong>Trends Hobby Wiki</strong>
     </a>
     <nav class="tabs" id="tabs">
@@ -59,6 +60,8 @@
 
 <!-- Release details -->
 <dialog id="dlg"><div id="dlgBody"></div></dialog>
+<!-- Full-screen photo zoom -->
+<dialog id="zoom" class="zoom" aria-label="Photo zoom"></dialog>
 
 <!-- All data lives in data/releases.json -->
 <script src="js/app.js"></script>

@@ -79,6 +79,12 @@
       "name": "Hong Kong Amazing Toy Show 2026",
       "dates": "11/December/2026 – 13/December/2026",
       "location": "Hong Kong"
+    },
+    {
+      "id": "taipeitoyshow",
+      "name": "Taipei Toy Show 2026",
+      "dates": "August/2026",
+      "location": "Taipei, Taiwan"
     }
   ],
   "releases": [
@@ -518,12 +524,14 @@
     },
     {
       "sku": "241082-G",
-      "name": "Lamborghini Temerario × Keith Haring – Multicolour Graffiti",
-      "type": "Regular",
+      "name": "Lamborghini Temerario × Keith Haring – Multicolour Graffiti (Taipei Toy Show / Taiwan Special)",
+      "type": "Exclusive",
+      "event": "taipeitoyshow",
       "make": "Lamborghini",
       "casting": "Temerario",
       "status": "released",
-      "release_date": "July/2026",
+      "release_date": "August/2026",
+      "description": "The Temerario in full Keith Haring style: sharp supercar lines covered in vibrant, playful graffiti. Released in August 2026 as a 2026 Taipei Toy Show / Taiwan Special exclusive.",
       "images": [
         "https://cdn11.bigcommerce.com/s-4df9uz5/images/stencil/500x659/products/45460/294980/241082G-L__13906.1783369886.jpg"
       ]
@@ -874,9 +882,9 @@
       "release_date": "21/August/2026",
       "packaging": "Blister",
       "images": [
+        "https://d2j6dbq0eux0bg.cloudfront.net/images/83506351/products/856651056/6113567784.jpg",
         "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/779728704_18099341900352818_2474252185295437731_n.jpg",
-        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/770403102_18099341948352818_955419325631824938_n.jpg",
-        "https://d2j6dbq0eux0bg.cloudfront.net/images/83506351/products/856651056/6113567784.jpg"
+        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/770403102_18099341948352818_955419325631824938_n.jpg"
       ]
     },
     {

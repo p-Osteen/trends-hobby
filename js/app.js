@@ -244,7 +244,8 @@
     return `<div class="gallery">
       <div class="gmain" id="gMain" aria-roledescription="carousel" aria-label="${esc(r.name)} photos">
         <div class="gtrack" id="gTrack">${imgs.map((u, i) => `<div class="gslide"><img referrerpolicy="no-referrer" decoding="async" ${i < 2 ? '' : 'loading="lazy"'} src="${esc(u)}" alt="${esc(r.name)}, photo ${i + 1} of ${imgs.length}" draggable="false" onload="this.classList.add('in')"></div>`).join('')}</div>
-        ${many ? `<button type="button" class="gnav prev" data-act="gStep" data-id="-1" aria-label="Previous photo">‹</button><button type="button" class="gnav next" data-act="gStep" data-id="1" aria-label="Next photo">›</button><span class="gpos" id="gPos" aria-live="polite">1 / ${imgs.length}</span>` : ''}
+        ${many ? `<button type="button" class="gnav prev off" data-act="gStep" data-id="-1" aria-label="Previous photo" tabindex="-1">‹</button><button type="button" class="gnav next" data-act="gStep" data-id="1" aria-label="Next photo">›</button><span class="gpos" id="gPos" aria-live="polite">1 / ${imgs.length}</span>` : ''}
+        <button type="button" class="gzoom" data-act="zoom" aria-label="Zoom photo"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 1.5a5 5 0 1 0 3.1 8.9l3.5 3.5 1.1-1.1-3.5-3.5A5 5 0 0 0 6.5 1.5Zm0 1.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7ZM5.75 4.5v1.25H4.5v1.5h1.25V8.5h1.5V7.25H8.5v-1.5H7.25V4.5Z" fill="currentColor"/></svg></button>
       </div>
       ${many ? `<div class="gthumbs">${imgs.map((u, i) => `<button type="button" class="gthumb${i ? '' : ' on'}" data-act="gPick" data-id="${i}" aria-label="Show photo ${i + 1}"><img referrerpolicy="no-referrer" loading="lazy" decoding="async" src="${esc(u)}" alt="" onload="this.classList.add('in')"></button>`).join('')}</div>` : ''}
     </div>`;
@@ -256,10 +257,11 @@
     G = { main, track, n, index: 0, pos: 0, anim: null, width: () => main.clientWidth };
     const set = p => { G.pos = p; track.style.transform = `translate3d(${-p}px,0,0)`; };
     G.set = set;
-    if (n < 2) return;
+    G.imgs = [...track.querySelectorAll('img')].map(i => i.getAttribute('src'));
+    G.alt = (track.querySelector('img') || {}).alt || '';
     let drag = null;
     main.addEventListener('pointerdown', e => {
-      if (e.button !== 0 || e.target.closest('.gnav')) return;
+      if (e.button !== 0 || e.target.closest('.gnav,.gzoom')) return;
       if (G.anim) { G.anim.stop(); G.anim = null; }           // grab it mid-flight: start from where it is now
       drag = { id: e.pointerId, x0: e.clientX, y0: e.clientY, p0: G.pos, hist: [{ x: e.clientX, t: e.timeStamp }], live: false };
     });
@@ -268,7 +270,7 @@
       const dx = e.clientX - drag.x0, dy = e.clientY - drag.y0;
       if (!drag.live) {                                          // ~8px hysteresis, and let vertical scrolls through
         if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
-        if (Math.abs(dy) > Math.abs(dx)) { drag = null; return; }
+        if (n < 2 || Math.abs(dy) > Math.abs(dx)) { drag = null; return; }
         drag.live = true; main.classList.add('dragging');
         try { main.setPointerCapture(e.pointerId); } catch (err) {}   // keep tracking even if the pointer leaves the photo
       }
@@ -281,7 +283,7 @@
     const end = e => {
       if (!drag || e.pointerId !== drag.id) return;
       const d = drag; drag = null; main.classList.remove('dragging');
-      if (!d.live) return;
+      if (!d.live) { if (e.type === 'pointerup') openZoom(G.index); return; }   // a tap (no drag) opens the zoom view
       const h = d.hist, a = h[0], b = h[h.length - 1];
       const vFinger = b.t > a.t ? (b.x - a.x) / ((b.t - a.t) / 1000) : 0;   // px/s, + = finger moving right
       const vPos = -vFinger;
@@ -302,11 +304,151 @@
     [i, i + 1].forEach(j => { const im = G.track.children[j] && G.track.children[j].querySelector('img'); if (im) im.loading = 'eager'; });
     document.querySelectorAll('.gthumb').forEach((t, j) => { t.classList.toggle('on', j === i); if (j === i) t.scrollIntoView({ block: 'nearest', inline: 'nearest' }); });
     const pos = $('#gPos'); if (pos) pos.textContent = (i + 1) + ' / ' + G.n;
+    setEnds(G.main, i, G.n);
     const target = i * G.width();
     if (G.anim) G.anim.stop();
     if (reduceMotion()) { G.set(target); G.anim = null; return; }
     G.anim = spring({ from: G.pos, to: target, velocity, damping: flick ? 0.85 : 1, response: 0.38, onUpdate: G.set, onDone: () => { G.anim = null; } });
   }
+  // No "previous" on the first photo, no "next" on the last
+  function setEnds(scope, i, n) {
+    const p = scope.querySelector('.gnav.prev, .znav.prev'), nx = scope.querySelector('.gnav.next, .znav.next');
+    [[p, i <= 0], [nx, i >= n - 1]].forEach(([b, off]) => {
+      if (!b) return;
+      if (off && b === document.activeElement) (b === p ? nx : p || scope).focus({ preventScroll: true });
+      b.classList.toggle('off', off); b.tabIndex = off ? -1 : 0; b.setAttribute('aria-hidden', off);
+    });
+  }
+
+  // ---------- full-screen zoom: double-tap / double-click, pinch, wheel, drag to pan ----------
+  const zdlg = $('#zoom');
+  const Z = { imgs: [], i: 0, s: 1, x: 0, y: 0, pts: new Map(), pinch: null, pan: null, swipe: null, lastTap: 0 };
+  function zApply(animate) {
+    const im = $('#zImg'); if (!im) return;
+    im.classList.toggle('zanim', !!animate && !reduceMotion());
+    im.style.transform = `translate3d(${Z.x}px,${Z.y}px,0) scale(${Z.s})`;
+    $('#zStage').classList.toggle('zoomed', Z.s > 1.01);
+  }
+  // keep the photo from being dragged off-screen
+  function zClamp() {
+    const im = $('#zImg'), st = $('#zStage'); if (!im || !st) return;
+    const W = st.clientWidth, H = st.clientHeight, iw = im.naturalWidth || W, ih = im.naturalHeight || H;
+    const f = Math.min(W / iw, H / ih), fw = iw * f * Z.s, fh = ih * f * Z.s;
+    const mx = Math.max(0, (fw - W) / 2), my = Math.max(0, (fh - H) / 2);
+    Z.x = Math.max(-mx, Math.min(mx, Z.x)); Z.y = Math.max(-my, Math.min(my, Z.y));
+    if (Z.s <= 1.001) { Z.s = 1; Z.x = 0; Z.y = 0; }
+  }
+  // zoom to scale s1 keeping the point (px,py) — relative to the stage centre — under the finger/cursor
+  function zZoomAt(s1, px, py, animate) {
+    s1 = Math.max(1, Math.min(5, s1));
+    const k = s1 / Z.s;
+    Z.x = px - (px - Z.x) * k; Z.y = py - (py - Z.y) * k; Z.s = s1;
+    zClamp(); zApply(animate);
+  }
+  const zCentre = (cx, cy) => { const r = $('#zStage').getBoundingClientRect(); return [cx - (r.left + r.width / 2), cy - (r.top + r.height / 2)]; };
+  function zShow(i) {
+    Z.i = Math.max(0, Math.min(Z.imgs.length - 1, i)); Z.s = 1; Z.x = 0; Z.y = 0;
+    const im = $('#zImg');
+    im.classList.remove('in'); im.src = Z.imgs[Z.i]; im.alt = `${Z.alt} (zoomed)`;
+    zApply(false);
+    $('#zPos').textContent = Z.imgs.length > 1 ? `${Z.i + 1} / ${Z.imgs.length}` : '';
+    setEnds(zdlg, Z.i, Z.imgs.length);
+    $('#zHint').classList.remove('gone');
+  }
+  function openZoom(i) {
+    if (!G || !G.imgs.length) return;
+    Z.imgs = G.imgs; Z.alt = (G.alt || '').replace(/, photo .*$/, '');
+    const many = Z.imgs.length > 1;
+    zdlg.innerHTML = `
+      <div class="zstage" id="zStage"><img id="zImg" class="zimg" referrerpolicy="no-referrer" decoding="async" draggable="false" alt="" onload="this.classList.add('in')"></div>
+      <button type="button" class="zbtn zclose" data-act="zclose" aria-label="Close zoom">✕</button>
+      ${many ? `<button type="button" class="zbtn znav prev" data-act="zStep" data-id="-1" aria-label="Previous photo">‹</button><button type="button" class="zbtn znav next" data-act="zStep" data-id="1" aria-label="Next photo">›</button>` : ''}
+      <div class="zbar"><span id="zPos" aria-live="polite"></span><span id="zHint" class="zhint">Double-tap or pinch to zoom</span></div>`;
+    zdlg.showModal();
+    zShow(i);
+    if (!reduceMotion()) zdlg.animate([{ opacity: 0, transform: 'scale(.98)' }, { opacity: 1, transform: 'none' }], { duration: 220, easing: EASE });
+    zBind();
+  }
+  function closeZoom() {
+    if (!zdlg.open) return;
+    const i = Z.i;
+    const done = () => { zdlg.close(); zdlg.innerHTML = ''; goTo(i); };   // the gallery follows to the photo you were viewing
+    if (reduceMotion()) return done();
+    const a = zdlg.animate([{ opacity: 1 }, { opacity: 0, transform: 'scale(.98)' }], { duration: 180, easing: EASE, fill: 'forwards' });
+    Promise.race([a.finished.catch(() => {}), new Promise(r => setTimeout(r, 260))]).then(() => { done(); a.cancel(); });
+  }
+  function zBind() {
+    const st = $('#zStage');
+    st.addEventListener('pointerdown', e => {
+      try { st.setPointerCapture(e.pointerId); } catch (err) {}
+      Z.pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      $('#zHint').classList.add('gone');
+      if (Z.pts.size === 2) {                                   // pinch starts
+        const [a, b] = [...Z.pts.values()];
+        Z.pinch = { d0: Math.hypot(b.x - a.x, b.y - a.y), s0: Z.s, x0: Z.x, y0: Z.y, m: zCentre((a.x + b.x) / 2, (a.y + b.y) / 2) };
+        Z.pan = Z.swipe = null;
+      } else if (Z.pts.size === 1) {
+        if (Z.s > 1.01) Z.pan = { x: e.clientX, y: e.clientY, x0: Z.x, y0: Z.y };
+        else Z.swipe = { x: e.clientX, y: e.clientY, t: e.timeStamp };
+      }
+    });
+    st.addEventListener('pointermove', e => {
+      if (!Z.pts.has(e.pointerId)) return;
+      Z.pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (Z.pinch && Z.pts.size === 2) {
+        const [a, b] = [...Z.pts.values()], p = Z.pinch;
+        const s1 = Math.max(1, Math.min(5, p.s0 * Math.hypot(b.x - a.x, b.y - a.y) / p.d0));
+        const m = zCentre((a.x + b.x) / 2, (a.y + b.y) / 2), k = s1 / p.s0;
+        Z.s = s1; Z.x = p.m[0] - (p.m[0] - p.x0) * k + (m[0] - p.m[0]); Z.y = p.m[1] - (p.m[1] - p.y0) * k + (m[1] - p.m[1]);
+        zClamp(); zApply(false);
+      } else if (Z.pan) {
+        Z.x = Z.pan.x0 + (e.clientX - Z.pan.x); Z.y = Z.pan.y0 + (e.clientY - Z.pan.y);
+        zClamp(); zApply(false);
+      } else if (Z.swipe) {                                    // not zoomed: the photo follows a horizontal swipe
+        Z.x = e.clientX - Z.swipe.x; zApply(false);
+      }
+    });
+    const up = e => {
+      if (!Z.pts.has(e.pointerId)) return;
+      Z.pts.delete(e.pointerId);
+      if (Z.pinch) { if (Z.pts.size < 2) { Z.pinch = null; zClamp(); zApply(true); } return; }
+      if (Z.swipe) {
+        const dx = e.clientX - Z.swipe.x, dy = e.clientY - Z.swipe.y, dt = e.timeStamp - Z.swipe.t;
+        Z.swipe = null;
+        const fast = Math.abs(dx) / Math.max(1, dt) > 0.5;
+        if (Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy)) {
+          const dir = dx < 0 ? 1 : -1, j = Z.i + dir;
+          if ((Math.abs(dx) > 80 || fast) && j >= 0 && j < Z.imgs.length) return zShow(j);
+          Z.x = 0; return zApply(true);                       // not far enough: settle back
+        }
+        Z.x = 0; zApply(false);
+      }
+      Z.pan = null;
+      if (e.type !== 'pointerup') return;
+      // double-tap / double-click toggles zoom at that point
+      const now = e.timeStamp;
+      if (now - Z.lastTap < 300) {
+        Z.lastTap = 0;
+        const [px, py] = zCentre(e.clientX, e.clientY);
+        if (Z.s > 1.01) { Z.s = 1; Z.x = 0; Z.y = 0; zApply(true); } else zZoomAt(2.5, px, py, true);
+      } else Z.lastTap = now;
+    };
+    st.addEventListener('pointerup', up);
+    st.addEventListener('pointercancel', up);
+    st.addEventListener('wheel', e => {                      // mouse wheel / trackpad pinch
+      e.preventDefault();
+      const [px, py] = zCentre(e.clientX, e.clientY);
+      zZoomAt(Z.s * Math.exp(-e.deltaY * (e.ctrlKey ? 0.01 : 0.0025)), px, py, false);
+      $('#zHint').classList.add('gone');
+    }, { passive: false });
+  }
+  zdlg.addEventListener('cancel', e => { e.preventDefault(); closeZoom(); });
+  zdlg.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') { zShow(Z.i + 1); e.preventDefault(); }
+    if (e.key === 'ArrowLeft') { zShow(Z.i - 1); e.preventDefault(); }
+    if (e.key === '+' || e.key === '=') zZoomAt(Z.s * 1.5, 0, 0, true);
+    if (e.key === '-') zZoomAt(Z.s / 1.5, 0, 0, true);
+  });
 
   // ---------- detail dialog: grows out of the card it came from, returns the same way ----------
   let dlgSource = null, dlgAnim = null, closing = false;
@@ -317,26 +459,83 @@
     const dx = (c.left + c.width / 2) - (d.left + d.width / 2), dy = (c.top + c.height / 2) - (d.top + d.height / 2);
     return `translate3d(${dx}px,${dy}px,0) scale(${Math.max(0.25, Math.min(1, c.width / d.width))})`;
   }
-  function animateDialog(opening) {
+  const isSheet = () => matchMedia('(max-width: 720px)').matches;   // on phones the popup is a bottom sheet
+  function animateDialog(opening, fromY) {
     if (dlgAnim) dlgAnim.cancel();
     const rm = reduceMotion();
-    const frames = rm ? [{ opacity: 0 }, { opacity: 1 }] : [{ opacity: 0, transform: fromCardTransform() }, { opacity: 1, transform: 'none' }];
+    let frames;
+    if (rm) frames = [{ opacity: 0 }, { opacity: 1 }];
+    else if (isSheet()) {                                     // sheet: up from the bottom edge, and back down the same way
+      const startY = fromY != null ? `${fromY}px` : '0px';
+      frames = opening ? [{ transform: 'translate3d(0,100%,0)' }, { transform: 'none' }]
+                       : [{ transform: 'translate3d(0,100%,0)' }, { transform: `translate3d(0,${startY},0)` }];
+    } else frames = [{ opacity: 0, transform: fromCardTransform() }, { opacity: 1, transform: 'none' }];
     const opts = { duration: rm ? 160 : (opening ? 380 : 260), easing: rm ? 'linear' : EASE, direction: opening ? 'normal' : 'reverse', fill: 'both' };
+    dlg.style.transform = '';
     dlgAnim = dlg.animate(frames, opts);
-    try { dlg.animate([{ opacity: 0 }, { opacity: 1 }], Object.assign({}, opts, { pseudoElement: '::backdrop' })); } catch (e) {}
+    let bd = null;
+    try { bd = dlg.animate([{ opacity: 0 }, { opacity: 1 }], Object.assign({}, opts, { pseudoElement: '::backdrop', fill: 'none' })); } catch (e) {}
+    if (opening) { const a = dlgAnim; a.finished.then(() => { if (dlgAnim === a) { a.cancel(); dlgAnim = null; } }).catch(() => {}); }
+    else if (bd) bd.finished.then(() => bd.cancel()).catch(() => {});
     return dlgAnim;
   }
-  function closeDetail() {
+  // Sheet: drag the handle/header down to dismiss — follows the finger, throws with momentum, springs back if not far enough
+  function bindSheetDrag() {
+    const head = dlg.querySelector('.dlg-head'); if (!head) return;
+    let d = null;
+    head.addEventListener('pointerdown', e => {
+      if (!isSheet() || e.target.closest('button') || closing) return;
+      if (dlgAnim) { dlgAnim.cancel(); dlgAnim = null; }
+      if (dlg._spring) { dlg._spring.stop(); dlg._spring = null; }
+      d = { id: e.pointerId, y0: e.clientY, off0: dlg._off || 0, hist: [{ y: e.clientY, t: e.timeStamp }] };
+      try { head.setPointerCapture(e.pointerId); } catch (err) {}
+    });
+    head.addEventListener('pointermove', e => {
+      if (!d || e.pointerId !== d.id) return;
+      let off = d.off0 + (e.clientY - d.y0);
+      if (off < 0) off = -rubberband(-off, dlg.clientHeight);           // resist pulling up past the top
+      dlg._off = off; dlg.style.transform = `translate3d(0,${off}px,0)`;
+      d.hist.push({ y: e.clientY, t: e.timeStamp });
+      while (d.hist.length > 2 && e.timeStamp - d.hist[0].t > 120) d.hist.shift();
+    });
+    const end = e => {
+      if (!d || e.pointerId !== d.id) return;
+      const h = d.hist; d = null;
+      const b = h[h.length - 1];
+      let a = h[0];
+      for (let i = h.length - 1; i >= 0; i--) { a = h[i]; if (b.t - a.t >= 40) break; }
+      const dt = b.t - a.t;
+      const v = (e.timeStamp - b.t <= 120 && dt >= 15) ? (b.y - a.y) / (dt / 1000) : 0;
+      const off = dlg._off || 0, H = dlg.clientHeight;
+      if ((off > H * 0.35 && v >= -150) || off + project(v) > H * 0.35 || v > 900) return closeDetail(true, v);
+      if (reduceMotion()) { dlg._off = 0; dlg.style.transform = ''; return; }
+      dlg._spring = spring({ from: off, to: 0, velocity: v, damping: 1, response: 0.3,
+        onUpdate: y => { dlg._off = y; dlg.style.transform = y ? `translate3d(0,${y}px,0)` : ''; }, onDone: () => { dlg._spring = null; } });
+    };
+    head.addEventListener('pointerup', end);
+    head.addEventListener('pointercancel', end);
+  }
+  function closeDetail(fromDrag, velocity = 0) {
     if (!dlg.open || closing) return;
     closing = true;
     if (G && G.anim) G.anim.stop();
-    const a = animateDialog(false);
+    if (dlg._spring) { dlg._spring.stop(); dlg._spring = null; }
+    if (fromDrag && isSheet() && !reduceMotion()) {         // continue the throw from where the finger let go
+      const H = dlg.clientHeight;
+      dlg._spring = spring({ from: dlg._off || 0, to: H, velocity: Math.max(velocity, 600), damping: 1, response: 0.3,
+        onUpdate: y => { dlg.style.transform = `translate3d(0,${y}px,0)`; },
+        onDone: () => { dlg._spring = null; finishClose(); } });
+      return;
+    }
+    const a = animateDialog(false, dlg._off || 0);
     const ms = (a.effect.getTiming().duration || 0) + 80;   // never leave the dialog stuck if the animation is delayed
-    Promise.race([a.finished.catch(() => {}), new Promise(r => setTimeout(r, ms))]).then(() => {
-      if (!closing) return;
-      closing = false; dlg.close(); if (dlgAnim) { dlgAnim.cancel(); dlgAnim = null; }
-      if (dlgSource && dlgSource.isConnected) dlgSource.focus({ preventScroll: true });   // put people back where they were
-    });
+    Promise.race([a.finished.catch(() => {}), new Promise(r => setTimeout(r, ms))]).then(finishClose);
+  }
+  function finishClose() {
+    if (!closing) return;
+    closing = false; dlg.close(); if (dlgAnim) { dlgAnim.cancel(); dlgAnim = null; }
+    dlg._off = 0; dlg.style.transform = '';
+    if (dlgSource && dlgSource.isConnected) dlgSource.focus({ preventScroll: true });   // put people back where they were
   }
   function openDetail(id, source) {
     const r = db.releases.find(x => x.id === id); if (!r) return;
@@ -344,7 +543,7 @@
     dlgSource = source || null;
     const e = eventById(r.event);
     $('#dlgBody').innerHTML = `
-      <div class="dlg-head"><h2>${esc(r.name)}</h2><button type="button" class="btn sm icon" data-act="close" aria-label="Close">✕</button></div>
+      <div class="dlg-head"><span class="grabber" aria-hidden="true"></span><h2>${esc(r.name)}</h2><button type="button" class="btn sm icon" data-act="close" aria-label="Close">✕</button></div>
       <div class="dlg-main">
         <div>${gallery(r)}${r.description ? `<p class="desc">${esc(r.description)}</p>` : ''}</div>
         <div><dl class="kv">
@@ -360,9 +559,11 @@
           <dt>Limited</dt><dd>${esc(r.limited || '—')}</dd>` : ''}
         </dl></div>
       </div>`;
+    dlg._off = 0; dlg.style.transform = '';
     if (!dlg.open) dlg.showModal();
     dlg.scrollTop = 0;
     initGallery();
+    bindSheetDrag();
     animateDialog(true);
   }
 
@@ -388,6 +589,9 @@
       case 'clear': clearFilters(); break;
       case 'gPick': goTo(+id); break;
       case 'gStep': if (G) goTo(G.index + (+id)); break;
+      case 'zoom': if (G) openZoom(G.index); break;
+      case 'zclose': closeZoom(); break;
+      case 'zStep': zShow(Z.i + (+id)); break;
     }
   });
   document.addEventListener('keydown', e => {
