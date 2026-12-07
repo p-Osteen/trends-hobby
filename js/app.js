@@ -168,7 +168,7 @@
   function card(r) {
     const evTxt = r.event ? '★ ' + eventName(r.event) + (r.limited ? ' · ' + r.limited : '') : '';
     const img = r.image
-      ? `<img loading="lazy" referrerpolicy="no-referrer" src="${esc(r.image)}" alt="${esc(r.name)}" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'noimg',textContent:'Image unavailable'}))">`
+      ? `<img loading="lazy" decoding="async" referrerpolicy="no-referrer" src="${esc(r.image)}" alt="${esc(r.name)}" onload="this.classList.add('in')" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'noimg',textContent:'Image unavailable'}))">`
       : `<div class="noimg">No image yet</div>`;
     return `<article class="card${r.type === 'Exclusive' ? ' exc' : ''}" data-id="${esc(r.id)}" tabindex="0" role="button" aria-label="${esc(r.name)}">
       <div class="thumb">${img}${r.images.length > 1 ? `<span class="pcount">📷 ${r.images.length}</span>` : ''}<div class="badges"><span class="badge ${esc(r.type)}">${esc(r.type)}</span><span class="badge ${esc(r.status)}">${esc(statusLabel(r.status))}</span></div></div>
@@ -182,7 +182,7 @@
 
   function renderReleases(forceType) {
     const list = sorted(db.releases.filter(r => (!forceType || r.type === forceType) && matches(r, !!forceType)));
-    if (!list.length) return `<div class="empty">No releases match these filters.</div>`;
+    if (!list.length) return `<div class="empty"><p>No releases match ${st.q ? `“${esc(st.q)}”` : 'these filters'}.</p><button type="button" class="btn" data-act="clear">Clear search and filters</button></div>`;
     if (forceType === 'Exclusive' && !st.event) {
       const groups = groupBy(list, r => r.event || 'none', k => eventName(k) || 'No event recorded');
       groups.sort((a, b) => ((eventById(b.k) || {}).start || '').localeCompare((eventById(a.k) || {}).start || '') * (st.sort === 'asc' ? -1 : 1));
@@ -195,36 +195,153 @@
     return groups.map(g => `<section class="group"><h2>${esc(g.label)} <small>${g.items.length}</small></h2><div class="grid">${g.items.map(card).join('')}</div></section>`).join('');
   }
 
+  const filtering = () => !!(st.q || ['year', 'month', 'type', 'status', 'event', 'make'].some(k => st[k]));
   function renderView() {
-    $('#view').innerHTML = renderReleases(st.view === 'regular' ? 'Regular' : st.view === 'exclusive' ? 'Exclusive' : null);
+    const forceType = st.view === 'regular' ? 'Regular' : st.view === 'exclusive' ? 'Exclusive' : null;
+    const scope = db.releases.filter(r => !forceType || r.type === forceType);
+    const shown = scope.filter(r => matches(r, !!forceType)).length;
+    // Status: say how much of the catalogue is on screen while a search or filter is active
+    const status = filtering() && shown ? `<p class="status" role="status">Showing ${shown} of ${scope.length} releases</p>` : '';
+    $('#view').innerHTML = status + renderReleases(forceType);
   }
+  function updateClear() { $('#clearBtn').disabled = !filtering(); }
   function renderAll() {
-    renderControls(); renderView(); writeHash();
+    renderControls(); renderView(); writeHash(); updateClear();
     $('#snap').textContent = (db.updated ? 'Updated ' + (fmtDate(parseDate(db.updated)) || db.updated) + ' · ' : '') + db.releases.length + ' releases';
   }
 
-  // ---------- detail dialog (read-only) ----------
+  // ---------- motion helpers ----------
+  const reduceMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Critically damped by default (no overshoot); a little bounce only after a flick.
+  // response = seconds to (mostly) reach the target, as in Apple's damping/response model.
+  function spring({ from, to, velocity = 0, damping = 1, response = 0.35, onUpdate, onDone }) {
+    const k = Math.pow(2 * Math.PI / response, 2), c = 4 * Math.PI * damping / response;
+    let x = from, v = velocity, last = performance.now(), raf = 0, stopped = false;
+    const step = now => {
+      if (stopped) return;
+      // real elapsed time (so slow frames don't turn into slow motion), integrated in small sub-steps for stability
+      const dt = Math.min(0.25, (now - last) / 1000); last = now;
+      const steps = Math.max(1, Math.ceil(dt / 0.004)), h = dt / steps;
+      for (let i = 0; i < steps; i++) { const a = -k * (x - to) - c * v; v += a * h; x += v * h; }
+      if (Math.abs(x - to) < 0.3 && Math.abs(v) < 8) { onUpdate(to); onDone && onDone(); return; }
+      onUpdate(x); raf = requestAnimationFrame(step);
+    };
+    raf = requestAnimationFrame(step);
+    return { stop() { stopped = true; cancelAnimationFrame(raf); }, get value() { return x; }, get velocity() { return v; } };
+  }
+  // Apple's momentum projection: where a flick would come to rest
+  const project = (v, rate = 0.998) => (v / 1000) * rate / (1 - rate);
+  // Soft edge: the further past the end, the less the content follows
+  const rubberband = (over, dim, c = 0.55) => (over * dim * c) / (dim + c * Math.abs(over));
+
+  // ---------- gallery: swipe, momentum, spring settle ----------
   const dlg = $('#dlg');
+  let G = null;   // live gallery state
   function gallery(r) {
     const imgs = r.images;
     if (!imgs.length) return '<div class="thumb"><div class="noimg">No image yet</div></div>';
+    const many = imgs.length > 1;
     return `<div class="gallery">
-      <div class="gmain"><img id="gMain" referrerpolicy="no-referrer" src="${esc(imgs[0])}" alt="${esc(r.name)}">
-        ${imgs.length > 1 ? `<button class="gnav prev" data-act="gStep" data-id="-1" aria-label="Previous photo">‹</button><button class="gnav next" data-act="gStep" data-id="1" aria-label="Next photo">›</button><span class="gpos" id="gPos">1 / ${imgs.length}</span>` : ''}</div>
-      ${imgs.length > 1 ? `<div class="gthumbs">${imgs.map((u, i) => `<img referrerpolicy="no-referrer" class="gthumb${i ? '' : ' on'}" data-act="gPick" data-id="${i}" src="${esc(u)}" alt="${esc(r.name)}, photo ${i + 1}">`).join('')}</div>` : ''}
+      <div class="gmain" id="gMain" aria-roledescription="carousel" aria-label="${esc(r.name)} photos">
+        <div class="gtrack" id="gTrack">${imgs.map((u, i) => `<div class="gslide"><img referrerpolicy="no-referrer" decoding="async" ${i < 2 ? '' : 'loading="lazy"'} src="${esc(u)}" alt="${esc(r.name)}, photo ${i + 1} of ${imgs.length}" draggable="false" onload="this.classList.add('in')"></div>`).join('')}</div>
+        ${many ? `<button type="button" class="gnav prev" data-act="gStep" data-id="-1" aria-label="Previous photo">‹</button><button type="button" class="gnav next" data-act="gStep" data-id="1" aria-label="Next photo">›</button><span class="gpos" id="gPos" aria-live="polite">1 / ${imgs.length}</span>` : ''}
+      </div>
+      ${many ? `<div class="gthumbs">${imgs.map((u, i) => `<button type="button" class="gthumb${i ? '' : ' on'}" data-act="gPick" data-id="${i}" aria-label="Show photo ${i + 1}"><img referrerpolicy="no-referrer" loading="lazy" decoding="async" src="${esc(u)}" alt="" onload="this.classList.add('in')"></button>`).join('')}</div>` : ''}
     </div>`;
   }
-  function gShow(i) {
-    const th = [...document.querySelectorAll('.gthumb')]; if (!th.length) return;
-    i = (i + th.length) % th.length;
-    $('#gMain').src = th[i].src;
-    th.forEach((t, j) => t.classList.toggle('on', j === i));
-    $('#gPos').textContent = (i + 1) + ' / ' + th.length;
-    th[i].scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  function initGallery() {
+    const main = $('#gMain'), track = $('#gTrack');
+    if (!main || !track) { G = null; return; }
+    const n = track.children.length;
+    G = { main, track, n, index: 0, pos: 0, anim: null, width: () => main.clientWidth };
+    const set = p => { G.pos = p; track.style.transform = `translate3d(${-p}px,0,0)`; };
+    G.set = set;
+    if (n < 2) return;
+    let drag = null;
+    main.addEventListener('pointerdown', e => {
+      if (e.button !== 0 || e.target.closest('.gnav')) return;
+      if (G.anim) { G.anim.stop(); G.anim = null; }           // grab it mid-flight: start from where it is now
+      drag = { id: e.pointerId, x0: e.clientX, y0: e.clientY, p0: G.pos, hist: [{ x: e.clientX, t: e.timeStamp }], live: false };
+    });
+    main.addEventListener('pointermove', e => {
+      if (!drag || e.pointerId !== drag.id) return;
+      const dx = e.clientX - drag.x0, dy = e.clientY - drag.y0;
+      if (!drag.live) {                                          // ~8px hysteresis, and let vertical scrolls through
+        if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+        if (Math.abs(dy) > Math.abs(dx)) { drag = null; return; }
+        drag.live = true; main.classList.add('dragging');
+        try { main.setPointerCapture(e.pointerId); } catch (err) {}   // keep tracking even if the pointer leaves the photo
+      }
+      drag.hist.push({ x: e.clientX, t: e.timeStamp }); if (drag.hist.length > 6) drag.hist.shift();
+      const max = (n - 1) * G.width();
+      let p = drag.p0 - dx;                                      // 1:1 with the finger
+      if (p < 0) p = -rubberband(-p, G.width()); else if (p > max) p = max + rubberband(p - max, G.width());
+      set(p);
+    });
+    const end = e => {
+      if (!drag || e.pointerId !== drag.id) return;
+      const d = drag; drag = null; main.classList.remove('dragging');
+      if (!d.live) return;
+      const h = d.hist, a = h[0], b = h[h.length - 1];
+      const vFinger = b.t > a.t ? (b.x - a.x) / ((b.t - a.t) / 1000) : 0;   // px/s, + = finger moving right
+      const vPos = -vFinger;
+      const w = G.width(), projected = G.pos + project(vPos);
+      let target = Math.round(projected / w);
+      target = Math.max(G.index - 1, Math.min(G.index + 1, target)); // one photo per flick
+      goTo(target, { velocity: vPos, flick: Math.abs(vPos) > 300 });
+    };
+    main.addEventListener('pointerup', end);
+    main.addEventListener('pointercancel', end);
+    new ResizeObserver(() => { if (G && !G.anim) set(G.index * G.width()); }).observe(main);
   }
-  const gCur = () => Math.max(0, [...document.querySelectorAll('.gthumb')].findIndex(t => t.classList.contains('on')));
-  function openDetail(id) {
+  function goTo(i, { velocity = 0, flick = false } = {}) {
+    if (!G) return;
+    i = Math.max(0, Math.min(G.n - 1, i));
+    G.index = i;
+    // load the photo we're heading to and its neighbour
+    [i, i + 1].forEach(j => { const im = G.track.children[j] && G.track.children[j].querySelector('img'); if (im) im.loading = 'eager'; });
+    document.querySelectorAll('.gthumb').forEach((t, j) => { t.classList.toggle('on', j === i); if (j === i) t.scrollIntoView({ block: 'nearest', inline: 'nearest' }); });
+    const pos = $('#gPos'); if (pos) pos.textContent = (i + 1) + ' / ' + G.n;
+    const target = i * G.width();
+    if (G.anim) G.anim.stop();
+    if (reduceMotion()) { G.set(target); G.anim = null; return; }
+    G.anim = spring({ from: G.pos, to: target, velocity, damping: flick ? 0.85 : 1, response: 0.38, onUpdate: G.set, onDone: () => { G.anim = null; } });
+  }
+
+  // ---------- detail dialog: grows out of the card it came from, returns the same way ----------
+  let dlgSource = null, dlgAnim = null, closing = false;
+  const EASE = 'cubic-bezier(.2,.9,.25,1)';   // close to a critically damped spring
+  function fromCardTransform() {
+    if (!dlgSource || !dlgSource.isConnected) return 'translate3d(0,12px,0) scale(.96)';
+    const c = dlgSource.getBoundingClientRect(), d = dlg.getBoundingClientRect();
+    const dx = (c.left + c.width / 2) - (d.left + d.width / 2), dy = (c.top + c.height / 2) - (d.top + d.height / 2);
+    return `translate3d(${dx}px,${dy}px,0) scale(${Math.max(0.25, Math.min(1, c.width / d.width))})`;
+  }
+  function animateDialog(opening) {
+    if (dlgAnim) dlgAnim.cancel();
+    const rm = reduceMotion();
+    const frames = rm ? [{ opacity: 0 }, { opacity: 1 }] : [{ opacity: 0, transform: fromCardTransform() }, { opacity: 1, transform: 'none' }];
+    const opts = { duration: rm ? 160 : (opening ? 380 : 260), easing: rm ? 'linear' : EASE, direction: opening ? 'normal' : 'reverse', fill: 'both' };
+    dlgAnim = dlg.animate(frames, opts);
+    try { dlg.animate([{ opacity: 0 }, { opacity: 1 }], Object.assign({}, opts, { pseudoElement: '::backdrop' })); } catch (e) {}
+    return dlgAnim;
+  }
+  function closeDetail() {
+    if (!dlg.open || closing) return;
+    closing = true;
+    if (G && G.anim) G.anim.stop();
+    const a = animateDialog(false);
+    const ms = (a.effect.getTiming().duration || 0) + 80;   // never leave the dialog stuck if the animation is delayed
+    Promise.race([a.finished.catch(() => {}), new Promise(r => setTimeout(r, ms))]).then(() => {
+      if (!closing) return;
+      closing = false; dlg.close(); if (dlgAnim) { dlgAnim.cancel(); dlgAnim = null; }
+      if (dlgSource && dlgSource.isConnected) dlgSource.focus({ preventScroll: true });   // put people back where they were
+    });
+  }
+  function openDetail(id, source) {
     const r = db.releases.find(x => x.id === id); if (!r) return;
+    closing = false;
+    dlgSource = source || null;
     const e = eventById(r.event);
     $('#dlgBody').innerHTML = `
       <div class="dlg-head"><h2>${esc(r.name)}</h2><button type="button" class="btn sm icon" data-act="close" aria-label="Close">✕</button></div>
@@ -244,6 +361,9 @@
         </dl></div>
       </div>`;
     if (!dlg.open) dlg.showModal();
+    dlg.scrollTop = 0;
+    initGallery();
+    animateDialog(true);
   }
 
   // Problems found in releases.json are listed at the top of the page so typos are easy to spot
@@ -260,27 +380,31 @@
     const t = e.target.closest('[data-act],[data-view],.card');
     if (!t) return;
     if (t.dataset.view) { e.preventDefault(); st.view = t.dataset.view; if (st.view !== 'releases') st.type = ''; renderAll(); window.scrollTo(0, 0); return; }
-    if (!t.dataset.act && t.classList.contains('card')) return openDetail(t.dataset.id);
+    if (!t.dataset.act && t.classList.contains('card')) return openDetail(t.dataset.id, t);
     const id = t.dataset.id;
     switch (t.dataset.act) {
-      case 'close': dlg.close(); break;
+      case 'close': closeDetail(); break;
       case 'filters': $('#controls').classList.toggle('open'); t.setAttribute('aria-expanded', $('#controls').classList.contains('open')); break;
-      case 'gPick': gShow(+id); break;
-      case 'gStep': gShow(gCur() + (+id)); break;
+      case 'clear': clearFilters(); break;
+      case 'gPick': goTo(+id); break;
+      case 'gStep': if (G) goTo(G.index + (+id)); break;
     }
   });
   document.addEventListener('keydown', e => {
-    if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('.card')) { e.preventDefault(); openDetail(e.target.dataset.id); }
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('.card')) { e.preventDefault(); openDetail(e.target.dataset.id, e.target); }
   });
-  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+  dlg.addEventListener('click', e => { if (e.target === dlg) closeDetail(); });
+  dlg.addEventListener('cancel', e => { e.preventDefault(); closeDetail(); });   // Esc animates out the same way
   dlg.addEventListener('keydown', e => {
-    if (!$('#gMain')) return;
-    if (e.key === 'ArrowRight') { gShow(gCur() + 1); e.preventDefault(); }
-    if (e.key === 'ArrowLeft') { gShow(gCur() - 1); e.preventDefault(); }
+    if (!G) return;
+    if (e.key === 'ArrowRight') { goTo(G.index + 1); e.preventDefault(); }
+    if (e.key === 'ArrowLeft') { goTo(G.index - 1); e.preventDefault(); }
   });
-  $('#clearBtn').onclick = () => { Object.assign(st, { q: '', year: '', month: '', type: '', status: '', event: '', make: '' }); renderAll(); };
-  let qt;
-  $('#q').addEventListener('input', e => { clearTimeout(qt); qt = setTimeout(() => { st.q = e.target.value; renderView(); writeHash(); }, 120); });
+  function clearFilters() { Object.assign(st, { q: '', year: '', month: '', type: '', status: '', event: '', make: '' }); renderAll(); }
+  $('#clearBtn').onclick = clearFilters;
+  // Search responds on the next frame, no artificial delay
+  let qRaf = 0;
+  $('#q').addEventListener('input', e => { cancelAnimationFrame(qRaf); qRaf = requestAnimationFrame(() => { st.q = e.target.value; renderView(); writeHash(); updateClear(); }); });
   [['#basis', 'basis'], ['#fYear', 'year'], ['#fMonth', 'month'], ['#fType', 'type'], ['#fStatus', 'status'], ['#fEvent', 'event'], ['#fMake', 'make'], ['#sort', 'sort']]
     .forEach(([sel, k]) => $(sel).addEventListener('change', e => { st[k] = e.target.value; renderAll(); }));
   const DEFAULTS = Object.assign({}, st);
