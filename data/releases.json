@@ -97,8 +97,8 @@
       "status": "released",
       "release_date": "March/2026",
       "images": [
-        "https://cdn11.bigcommerce.com/s-4df9uz5/images/stencil/500x659/products/44132/282039/241079A-L__87412.1772561695.jpg",
-        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/241079A_1.webp"
+        "img/releases/241079-A/1.webp",
+        "img/releases/241079-A/2.webp"
       ]
     },
     {
@@ -110,8 +110,8 @@
       "status": "released",
       "release_date": "March/2026",
       "images": [
-        "https://cdn11.bigcommerce.com/s-4df9uz5/images/stencil/500x659/products/44133/282036/241079B-L__66131.1772561909.jpg",
-        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/241079B_2.webp"
+        "img/releases/241079-B/1.webp",
+        "img/releases/241079-B/2.webp"
       ]
     },
     {
@@ -123,7 +123,7 @@
       "status": "released",
       "po_date": "September/2025",
       "images": [
-        "https://cdn.shopify.com/s/files/1/0322/4564/5449/files/trends_hobby_1_64_diecast_model_car_-_porsche_911_gt3_r_dtm_2024_-_green_250917094058_1.jpg"
+        "img/releases/241084-B/1.webp"
       ]
     },
     {
@@ -135,7 +135,7 @@
       "status": "released",
       "po_date": "September/2025",
       "images": [
-        "https://cdn.shopify.com/s/files/1/0322/4564/5449/files/trends_hobby_1_64_diecast_model_car_-_porsche_911_gt3_r_dtm_2024_-_yellow_250917094101_1.jpg"
+        "img/releases/241084-C/1.webp"
       ]
     },
     {
@@ -147,7 +147,7 @@
       "status": "released",
       "po_date": "October/2025",
       "images": [
-        "https://cdn.shopify.com/s/files/1/0322/4564/5449/files/trends_hobby_1_64_diecast_model_car_-_porsche_911_gt1_lm_1998_251021023032_1.webp"
+        "img/releases/241085-B/1.webp"
       ]
     },
     {
@@ -159,7 +159,7 @@
       "status": "released",
       "release_date": "March/2026",
       "images": [
-        "https://cdn.shopify.com/s/files/1/0680/1181/9179/files/241090B_1.jpg"
+        "img/releases/241090-B/1.webp"
       ]
     },
     {
@@ -171,7 +171,7 @@
       "status": "released",
       "release_date": "March/2026",
       "images": [
-        "https://cdn.shopify.com/s/files/1/0680/1181/9179/files/241090C_1.jpg"
+        "img/releases/241090-C/1.webp"
       ]
     },
     {
@@ -185,15 +185,15 @@
       "release_date": "June/2026",
       "packaging": "Box",
       "images": [
-        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/241083_A_aea8e891-79fa-48fe-b9b7-9be65f55cc7b.jpg",
-        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/241083_A__Top.jpg",
-        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/241083_A__a.jpg",
-        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/241083_A__b.jpg",
-        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/241083_A__c.jpg",
-        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/241083_A__d.jpg",
-        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/241083_A__e.jpg",
-        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/241083_A__f.jpg",
-        "https://www.herpa.de/media/ca/15/2c/1782125772/864TH000015.jpg"
+        "img/releases/241083-A/1.webp",
+        "img/releases/241083-A/2.webp",
+        "img/releases/241083-A/3.webp",
+        "img/releases/241083-A/4.webp",
+        "img/releases/241083-A/5.webp",
+        "img/releases/241083-A/6.webp",
+        "img/releases/241083-A/7.webp",
+        "img/releases/241083-A/8.webp",
+        "img/releases/241083-A/9.webp"
       ]
     },
     {
@@ -207,14 +207,14 @@
       "release_date": "June/2026",
       "packaging": "Box",
       "images": [
-        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/241083_B__a.jpg",
-        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/241083_B__b.jpg",
-        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/241083_B__d.jpg",
-        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/241083_B__e.jpg",
-        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/241083_B__f.jpg",
-        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/241083_B__h.jpg",
-        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/241083_B__close.jpg",
-        "https://www.herpa.de/media/3a/30/dd/1782125772/864TH000016.jpg"
+        "img/releases/241083-B/1.webp",
+        "img/releases/241083-B/2.webp",
+        "img/releases/241083-B/3.webp",
+        "img/releases/241083-B/4.webp",
+        "img/releases/241083-B/5.webp",
+        "img/releases/241083-B/6.webp",
+        "img/releases/241083-B/7.webp",
+        "img/releases/241083-B/8.webp"
       ]
     },
     {
@@ -228,8 +228,8 @@
       "release_date": "June/2026",
       "packaging": "Box",
       "images": [
-        "https://cdn11.bigcommerce.com/s-4df9uz5/images/stencil/500x659/products/45400/294135/241087A-L__83605.1782765527.jpg",
-        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/PorscheTaycanTurboGTPurple241087A_6dffce86-0181-434d-b7f8-5c40e93bf1f9.webp"
+        "img/releases/241087-A/1.webp",
+        "img/releases/241087-A/2.webp"
       ]
     },
     {
@@ -243,8 +243,8 @@
       "release_date": "June/2026",
       "packaging": "Box",
       "images": [
-        "https://cdn11.bigcommerce.com/s-4df9uz5/images/stencil/500x659/products/47337/308930/241087-C-L__61661.1793213443.jpg",
-        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/PorscheTaycanTurboGTGreen241087C.webp"
+        "img/releases/241087-C/1.webp",
+        "img/releases/241087-C/2.webp"
       ]
     },
     {
@@ -258,12 +258,12 @@
       "release_date": "September/2026",
       "packaging": "Acrylic box",
       "images": [
-        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/IMG-20260727-WA0275_2.jpg",
-        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/124-1.png",
-        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/IMG-20260727-WA0277_1.jpg",
-        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/IMG-20260727-WA0274_2.jpg",
-        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/IMG-20260727-WA0276_1.jpg",
-        "https://cdn11.bigcommerce.com/s-4df9uz5/images/stencil/500x659/products/46524/303222/241083D-BOX__54030.1789411117.jpg"
+        "img/releases/241083-D/1.webp",
+        "img/releases/241083-D/2.webp",
+        "img/releases/241083-D/3.webp",
+        "img/releases/241083-D/4.webp",
+        "img/releases/241083-D/5.webp",
+        "img/releases/241083-D/6.webp"
       ]
     },
     {
@@ -278,11 +278,11 @@
       "packaging": "Box",
       "chase": "No",
       "images": [
-        "https://cdn11.bigcommerce.com/s-4df9uz5/images/stencil/500x659/products/46781/304938/241086A-L__79751.1790627119.jpg",
-        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/113-1.webp",
-        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/113-2.webp",
-        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/113-3.webp",
-        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/113-4.webp"
+        "img/releases/241086-A/1.webp",
+        "img/releases/241086-A/2.webp",
+        "img/releases/241086-A/3.webp",
+        "img/releases/241086-A/4.webp",
+        "img/releases/241086-A/5.webp"
       ]
     },
     {
@@ -297,11 +297,11 @@
       "packaging": "Box",
       "chase": "No",
       "images": [
-        "https://cdn11.bigcommerce.com/s-4df9uz5/images/stencil/500x659/products/46782/304935/241086B-L__63651.1790627060.jpg",
-        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/114-1.webp",
-        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/114-2.webp",
-        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/114-3.webp",
-        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/114-4.webp"
+        "img/releases/241086-B/1.webp",
+        "img/releases/241086-B/2.webp",
+        "img/releases/241086-B/3.webp",
+        "img/releases/241086-B/4.webp",
+        "img/releases/241086-B/5.webp"
       ]
     },
     {
@@ -316,8 +316,8 @@
       "packaging": "Box",
       "chase": "No",
       "images": [
-        "https://cdn11.bigcommerce.com/s-4df9uz5/images/stencil/500x659/products/46780/304941/241084H-L__12337.1790627148.jpg",
-        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/119-1.png"
+        "img/releases/241084-H/1.webp",
+        "img/releases/241084-H/2.webp"
       ]
     },
     {
@@ -331,8 +331,8 @@
       "release_date": "September/2026",
       "packaging": "Box",
       "images": [
-        "https://cdn11.bigcommerce.com/s-4df9uz5/images/stencil/500x659/products/46343/301931/241084I-L__03821.1788459820.jpg",
-        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/120-1.png"
+        "img/releases/241084-I/1.webp",
+        "img/releases/241084-I/2.webp"
       ]
     },
     {
@@ -347,8 +347,8 @@
       "packaging": "Box",
       "chase": "No",
       "images": [
-        "https://cdn11.bigcommerce.com/s-4df9uz5/images/stencil/500x659/products/47336/308933/241084J-L__18702.1793213462.jpg",
-        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/123-1.png"
+        "img/releases/241084-J/1.webp",
+        "img/releases/241084-J/2.webp"
       ]
     },
     {
@@ -363,11 +363,11 @@
       "packaging": "Box",
       "chase": "No",
       "images": [
-        "https://cdn11.bigcommerce.com/s-4df9uz5/images/stencil/500x659/products/46341/301937/241082A-L__58470.1788459853.jpg",
-        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/125-1.jpg",
-        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/125-2.jpg",
-        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/125-3.jpg",
-        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/125-4.jpg"
+        "img/releases/241082-A/1.webp",
+        "img/releases/241082-A/2.webp",
+        "img/releases/241082-A/3.webp",
+        "img/releases/241082-A/4.webp",
+        "img/releases/241082-A/5.webp"
       ]
     },
     {
@@ -382,11 +382,11 @@
       "packaging": "Box",
       "chase": "No",
       "images": [
-        "https://cdn11.bigcommerce.com/s-4df9uz5/images/stencil/500x659/products/46342/301934/241082B-L__98083.1788459836.jpg",
-        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/126-1.jpg",
-        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/126-2.jpg",
-        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/126-3.jpg",
-        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/126-4.jpg"
+        "img/releases/241082-B/1.webp",
+        "img/releases/241082-B/2.webp",
+        "img/releases/241082-B/3.webp",
+        "img/releases/241082-B/4.webp",
+        "img/releases/241082-B/5.webp"
       ]
     },
     {
@@ -401,8 +401,8 @@
       "packaging": "Box",
       "chase": "No",
       "images": [
-        "https://cdn11.bigcommerce.com/s-4df9uz5/images/stencil/500x659/products/47335/308937/241083-E-L__18986.1793213491.jpg",
-        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/127.png"
+        "img/releases/241083-E/1.webp",
+        "img/releases/241083-E/2.webp"
       ]
     },
     {
@@ -417,8 +417,8 @@
       "packaging": "Box",
       "delayed": true,
       "images": [
-        "https://cdn.shopify.com/s/files/1/0708/1807/0717/files/241083_F.png",
-        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/128.png"
+        "img/releases/241083-F/1.webp",
+        "img/releases/241083-F/2.webp"
       ]
     },
     {
@@ -432,8 +432,8 @@
       "release_date": "October/2026",
       "packaging": "Paper box",
       "images": [
-        "https://cdn11.bigcommerce.com/s-4df9uz5/images/stencil/500x659/products/47649/311257/241084K-L__63599.1794849454.jpg",
-        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/21c6d6cdd31ba59c8f87ba23e0cd2c50.png"
+        "img/releases/241084-K/1.webp",
+        "img/releases/241084-K/2.webp"
       ]
     },
     {
@@ -446,8 +446,8 @@
       "po_date": "April/2026",
       "packaging": "Paper box",
       "images": [
-        "https://cdn.shopify.com/s/files/1/0708/1807/0717/files/241084_L.png",
-        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/130.png"
+        "img/releases/241084-L/1.webp",
+        "img/releases/241084-L/2.webp"
       ]
     },
     {
@@ -461,11 +461,11 @@
       "packaging": "Blister",
       "delayed": true,
       "images": [
-        "https://www.herpa.de/media/66/20/78/1782125773/864TH000019.jpg",
-        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/2094_A.jpg",
-        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/2094_A_2.jpg",
-        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/2094_A_3.jpg",
-        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/2094_A_4.jpg"
+        "img/releases/241094-A/1.webp",
+        "img/releases/241094-A/2.webp",
+        "img/releases/241094-A/3.webp",
+        "img/releases/241094-A/4.webp",
+        "img/releases/241094-A/5.webp"
       ]
     },
     {
@@ -479,11 +479,11 @@
       "release_date": "November/2026",
       "packaging": "Blister",
       "images": [
-        "https://cdn11.bigcommerce.com/s-4df9uz5/images/stencil/500x659/products/47650/311644/241094B-L__04522.1795022297.jpg",
-        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/2094_B.jpg",
-        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/2094_B_2.jpg",
-        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/2094_B_3.jpg",
-        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/2094_B_4.jpg"
+        "img/releases/241094-B/1.webp",
+        "img/releases/241094-B/2.webp",
+        "img/releases/241094-B/3.webp",
+        "img/releases/241094-B/4.webp",
+        "img/releases/241094-B/5.webp"
       ]
     },
     {
@@ -497,11 +497,11 @@
       "release_date": "December/2026",
       "packaging": "Box",
       "images": [
-        "https://www.herpa.de/media/be/04/67/1782125772/864TH000017.jpg",
-        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/1_9c87ea92-a0cb-4fbb-b226-b081ad4481f2.jpg",
-        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/2_15c47dff-247f-4dc4-a28d-31e333771d06.jpg",
-        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/3.jpg",
-        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/4.jpg"
+        "img/releases/241084-G/1.webp",
+        "img/releases/241084-G/2.webp",
+        "img/releases/241084-G/3.webp",
+        "img/releases/241084-G/4.webp",
+        "img/releases/241084-G/5.webp"
       ]
     },
     {
@@ -515,11 +515,11 @@
       "release_date": "December/2026",
       "packaging": "Box",
       "images": [
-        "https://www.herpa.de/media/29/05/07/1782125773/864TH000018.jpg",
-        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/1_c7026a30-675b-4767-9484-ed1314efa405.jpg",
-        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/2_9b3c5d93-8503-4be8-b41e-99ac6b43f5b1.jpg",
-        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/3_67683b11-18a1-490b-afa2-a885d5298ed3.jpg",
-        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/4_91fbf51b-82d3-4e76-9b22-6b4d541bf1a4.jpg"
+        "img/releases/241083-P/1.webp",
+        "img/releases/241083-P/2.webp",
+        "img/releases/241083-P/3.webp",
+        "img/releases/241083-P/4.webp",
+        "img/releases/241083-P/5.webp"
       ]
     },
     {
@@ -533,7 +533,7 @@
       "release_date": "August/2026",
       "description": "The Temerario in full Keith Haring style: sharp supercar lines covered in vibrant, playful graffiti. Released in August 2026 as a 2026 Taipei Toy Show / Taiwan Special exclusive.",
       "images": [
-        "https://cdn11.bigcommerce.com/s-4df9uz5/images/stencil/500x659/products/45460/294980/241082G-L__13906.1783369886.jpg"
+        "img/releases/241082-G/1.webp"
       ]
     },
     {
@@ -547,11 +547,11 @@
       "packaging": "Box",
       "delayed": true,
       "images": [
-        "https://www.herpa.de/media/78/c1/fb/1787558330/864TH000026.jpg",
-        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/241083_H.jpg",
-        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/241083_H_2.jpg",
-        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/241083_H_3.jpg",
-        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/241083_H_4.jpg"
+        "img/releases/241083-H/1.webp",
+        "img/releases/241083-H/2.webp",
+        "img/releases/241083-H/3.webp",
+        "img/releases/241083-H/4.webp",
+        "img/releases/241083-H/5.webp"
       ]
     },
     {
@@ -565,8 +565,8 @@
       "packaging": "Acrylic box",
       "delayed": true,
       "images": [
-        "https://www.herpa.de/media/f1/11/94/1787558330/864TH000027.jpg",
-        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/241083_S.png"
+        "img/releases/241083-S/1.webp",
+        "img/releases/241083-S/2.webp"
       ]
     },
     {
@@ -580,11 +580,11 @@
       "packaging": "Box",
       "delayed": true,
       "images": [
-        "https://www.herpa.de/media/5a/5a/51/1787558330/864TH000023.jpg",
-        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/241084_D.jpg",
-        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/241084_D_2.jpg",
-        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/241084_D_3.jpg",
-        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/241084_D_4.jpg"
+        "img/releases/241084-D/1.webp",
+        "img/releases/241084-D/2.webp",
+        "img/releases/241084-D/3.webp",
+        "img/releases/241084-D/4.webp",
+        "img/releases/241084-D/5.webp"
       ]
     },
     {
@@ -598,11 +598,11 @@
       "packaging": "Box",
       "delayed": true,
       "images": [
-        "https://www.herpa.de/media/1f/9c/f1/1787558330/864TH000024.jpg",
-        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/241084_E.jpg",
-        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/241084_E_2.jpg",
-        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/241084_E_3.jpg",
-        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/241084_E_4.jpg"
+        "img/releases/241084-E/1.webp",
+        "img/releases/241084-E/2.webp",
+        "img/releases/241084-E/3.webp",
+        "img/releases/241084-E/4.webp",
+        "img/releases/241084-E/5.webp"
       ]
     },
     {
@@ -616,11 +616,11 @@
       "packaging": "Box",
       "delayed": true,
       "images": [
-        "https://www.herpa.de/media/d8/53/53/1787558330/864TH000025.jpg",
-        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/241084_F.jpg",
-        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/241084_F_2.jpg",
-        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/241084_F_3.jpg",
-        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/241084_F_4.jpg"
+        "img/releases/241084-F/1.webp",
+        "img/releases/241084-F/2.webp",
+        "img/releases/241084-F/3.webp",
+        "img/releases/241084-F/4.webp",
+        "img/releases/241084-F/5.webp"
       ]
     },
     {
@@ -633,11 +633,11 @@
       "po_date": "August/2026",
       "packaging": "Box",
       "images": [
-        "https://www.herpa.de/media/f4/a2/a5/1787558330/864TH000021.jpg",
-        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/241085_E.jpg",
-        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/241085_E_2.jpg",
-        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/241085_E_3.jpg",
-        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/241085_E_4.jpg"
+        "img/releases/241085-E/1.webp",
+        "img/releases/241085-E/2.webp",
+        "img/releases/241085-E/3.webp",
+        "img/releases/241085-E/4.webp",
+        "img/releases/241085-E/5.webp"
       ],
       "release_date": "December/2026"
     },
@@ -651,11 +651,11 @@
       "po_date": "August/2026",
       "packaging": "Box",
       "images": [
-        "https://www.herpa.de/media/7c/e2/8d/1787558330/864TH000022.jpg",
-        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/241085_F.jpg",
-        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/241085_F_2.jpg",
-        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/241085_F_3.jpg",
-        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/241085_F_4.jpg"
+        "img/releases/241085-F/1.webp",
+        "img/releases/241085-F/2.webp",
+        "img/releases/241085-F/3.webp",
+        "img/releases/241085-F/4.webp",
+        "img/releases/241085-F/5.webp"
       ],
       "release_date": "December/2026"
     },
@@ -671,11 +671,11 @@
       "packaging": "Box",
       "chase": "No",
       "images": [
-        "https://www.herpa.de/media/61/82/e6/1793178032/864TH000030.jpg",
-        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/241083_j.jpg",
-        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/241083_j_2.jpg",
-        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/241083_j_3.jpg",
-        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/241083_j_4.jpg"
+        "img/releases/241083-J/1.webp",
+        "img/releases/241083-J/2.webp",
+        "img/releases/241083-J/3.webp",
+        "img/releases/241083-J/4.webp",
+        "img/releases/241083-J/5.webp"
       ]
     },
     {
@@ -690,11 +690,11 @@
       "packaging": "Box",
       "chase": "No",
       "images": [
-        "https://www.herpa.de/media/ca/5c/cd/1793178032/864TH000031.jpg",
-        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/241083_Q.jpg",
-        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/241083_Q_2.jpg",
-        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/241083_Q_3.jpg",
-        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/241083_Q_4.jpg"
+        "img/releases/241083-Q/1.webp",
+        "img/releases/241083-Q/2.webp",
+        "img/releases/241083-Q/3.webp",
+        "img/releases/241083-Q/4.webp",
+        "img/releases/241083-Q/5.webp"
       ]
     },
     {
@@ -709,11 +709,11 @@
       "packaging": "Box",
       "chase": "No",
       "images": [
-        "https://www.herpa.de/media/94/80/5a/1793178032/864TH000028.jpg",
-        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/241098_A.jpg",
-        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/241098_A_2.jpg",
-        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/241098_A_3.jpg",
-        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/241098_A_4.jpg"
+        "img/releases/241098-A/1.webp",
+        "img/releases/241098-A/2.webp",
+        "img/releases/241098-A/3.webp",
+        "img/releases/241098-A/4.webp",
+        "img/releases/241098-A/5.webp"
       ]
     },
     {
@@ -728,11 +728,11 @@
       "packaging": "Box",
       "chase": "No",
       "images": [
-        "https://www.herpa.de/media/a3/6c/90/1793178032/864TH000029.jpg",
-        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/241098_B.jpg",
-        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/241098_B_2.jpg",
-        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/241098_B_3.jpg",
-        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/241098_B_4.jpg"
+        "img/releases/241098-B/1.webp",
+        "img/releases/241098-B/2.webp",
+        "img/releases/241098-B/3.webp",
+        "img/releases/241098-B/4.webp",
+        "img/releases/241098-B/5.webp"
       ]
     },
     {
@@ -745,8 +745,8 @@
       "status": "released",
       "release_date": "August/2025",
       "images": [
-        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/rn-image_picker_lib_temp_505fb21a-1038-421d-b68b-71d7d5846b94.png",
-        "https://cdn.shopify.com/s/files/1/0322/4564/5449/files/WhatsAppImage2025-08-20at23.24.12.jpg"
+        "img/releases/EX-HKTS25-GT1/1.webp",
+        "img/releases/EX-HKTS25-GT1/2.webp"
       ]
     },
     {
@@ -760,7 +760,7 @@
       "release_date": "September/2025",
       "limited": "800 pcs",
       "images": [
-        "https://cdn.shopify.com/s/files/1/0322/4564/5449/files/549873448_17993037353838058_980990600950958907_n.webp"
+        "img/releases/EX-APA25-GT3R/1.webp"
       ]
     },
     {
@@ -773,8 +773,8 @@
       "status": "released",
       "release_date": "May/2026",
       "images": [
-        "https://cdn11.bigcommerce.com/s-4df9uz5/images/stencil/500x659/products/45004/290250/241080J-L__54537.1779479947.jpg",
-        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/rn-image_picker_lib_temp_ad8a0a3b-0a60-4389-86ae-7d939362bca6.jpg"
+        "img/releases/241080-J/1.webp",
+        "img/releases/241080-J/2.webp"
       ]
     },
     {
@@ -787,7 +787,7 @@
       "status": "released",
       "release_date": "14/November/2025",
       "images": [
-        "https://i.ebayimg.com/images/g/zxgAAeSw4hlpVMTa/s-l500.jpg"
+        "img/releases/241080-I/1.webp"
       ]
     },
     {
@@ -800,7 +800,7 @@
       "status": "released",
       "release_date": "17/April/2026",
       "images": [
-        "https://cdn.shopify.com/s/files/1/0680/1181/9179/files/241082E.jpg"
+        "img/releases/241082-E/1.webp"
       ]
     },
     {
@@ -813,7 +813,7 @@
       "status": "released",
       "release_date": "17/April/2026",
       "images": [
-        "https://cdn.shopify.com/s/files/1/0680/1181/9179/files/241082F.jpg"
+        "img/releases/241082-F/1.webp"
       ]
     },
     {
@@ -827,8 +827,8 @@
       "status": "released",
       "release_date": "May/2026",
       "images": [
-        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/rn-image_picker_lib_temp_9d9b6926-e9d7-4d0d-b665-7837b5af7c69.png",
-        "https://d2j6dbq0eux0bg.cloudfront.net/images/83506351/products/830437193/5716577057.jpg"
+        "img/releases/241085-C/1.webp",
+        "img/releases/241085-C/2.webp"
       ]
     },
     {
@@ -841,7 +841,7 @@
       "status": "released",
       "release_date": "17/April/2026",
       "images": [
-        "https://cdn.shopify.com/s/files/1/0680/1181/9179/files/DTM2025-Porsche-3Car-Set.jpg"
+        "img/releases/EX-HEC26-DTMSET/1.webp"
       ]
     },
     {
@@ -855,7 +855,7 @@
       "release_date": "27/June/2026",
       "limited": "1,500 pcs",
       "images": [
-        "https://d2j6dbq0eux0bg.cloudfront.net/images/83506351/products/845439004/5860297537.jpg"
+        "img/releases/241086-D/1.webp"
       ]
     },
     {
@@ -868,7 +868,7 @@
       "status": "released",
       "release_date": "27/June/2026",
       "images": [
-        "https://cdn.shopify.com/s/files/1/0708/1807/0717/files/TMCS2026-25.png"
+        "img/releases/EX-TMCSMY26-HUR6/1.webp"
       ]
     },
     {
@@ -882,9 +882,9 @@
       "release_date": "21/August/2026",
       "packaging": "Blister",
       "images": [
-        "https://d2j6dbq0eux0bg.cloudfront.net/images/83506351/products/856651056/6113567784.jpg",
-        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/779728704_18099341900352818_2474252185295437731_n.jpg",
-        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/770403102_18099341948352818_955419325631824938_n.jpg"
+        "img/releases/EX-HKTS26-TOKI/1.webp",
+        "img/releases/EX-HKTS26-TOKI/2.webp",
+        "img/releases/EX-HKTS26-TOKI/3.webp"
       ]
     },
     {
@@ -901,11 +901,11 @@
       "packaging": "Box",
       "chase": "No",
       "images": [
-        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/LamborghiniTemerarioJeanMichelBasquiatLiveryBlack_WhiteVersionNumberedto6000TrendsHobby_s1stAnniversary2CarSet241082HI-2G-01.jpg",
-        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/LamborghiniTemerarioJeanMichelBasquiatLiveryBlack_WhiteVersionNumberedto6000TrendsHobby_s1stAnniversary2CarSet241082HI-2G-01-01-01.jpg",
-        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/LamborghiniTemerarioJeanMichelBasquiatLiveryBlack_WhiteVersionNumberedto6000TrendsHobby_s1stAnniversary2CarSet241082HI-2G.webp",
-        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/LamborghiniTemerarioJeanMichelBasquiatLiveryBlack_WhiteVersionNumberedto6000TrendsHobby_s1stAnniversary2CarSet241082HI-2G-01-01.jpg",
-        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/LamborghiniTemerarioJeanMichelBasquiatLiveryBlack_WhiteVersionNumberedto6000TrendsHobby_s1stAnniversary2CarSet241082HI-2G-01-01-01-01.jpg"
+        "img/releases/241082-HI/1.webp",
+        "img/releases/241082-HI/2.webp",
+        "img/releases/241082-HI/3.webp",
+        "img/releases/241082-HI/4.webp",
+        "img/releases/241082-HI/5.webp"
       ]
     },
     {
@@ -922,7 +922,7 @@
       "packaging": "Acrylic box",
       "chase": "No",
       "images": [
-        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/241083_U.webp"
+        "img/releases/EX-APA26-ULTZ/1.webp"
       ]
     },
     {
@@ -939,7 +939,7 @@
       "packaging": "Box",
       "chase": "No",
       "images": [
-        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/838682040_1455754069950786_2310155255755374440_n.jpg"
+        "img/releases/EX-APA26-CARBON/1.webp"
       ]
     },
     {
@@ -952,7 +952,7 @@
       "status": "released",
       "release_date": "16/October/2026",
       "images": [
-        "https://cdn.shopify.com/s/files/1/0708/1807/0717/files/d82c13b6-6e3b-4282-a4ea-9aa1d2e1a5ac.jpg"
+        "img/releases/EX-APA26-918TBC/1.webp"
       ]
     },
     {
@@ -966,7 +966,7 @@
       "release_date": "16/October/2026",
       "limited": "3,000 units",
       "images": [
-        "https://cdn.shopify.com/s/files/1/0708/1807/0717/files/APAXPO-37.png"
+        "img/releases/EX-APA26-R34/1.webp"
       ]
     },
     {
@@ -980,7 +980,7 @@
       "release_label": "China Toy Expo 2026",
       "limited": "3,000 pcs worldwide",
       "images": [
-        "https://d2j6dbq0eux0bg.cloudfront.net/images/83506351/products/874556440/6366616935.jpg"
+        "img/releases/EX-CTE26-KH-GT3R/1.webp"
       ]
     },
     {
@@ -996,8 +996,8 @@
       "packaging": "Blister",
       "chase": "No",
       "images": [
-        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/241094E.webp",
-        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/1793248935124-9ef90dad.jpg"
+        "img/releases/EX-HCFC26-KH-URUS/1.webp",
+        "img/releases/EX-HCFC26-KH-URUS/2.webp"
       ]
     },
     {
@@ -1013,8 +1013,8 @@
       "packaging": "Box",
       "chase": "No",
       "images": [
-        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/241083M.webp",
-        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/1793117052378-422bc103.jpg"
+        "img/releases/EX-HCFC26-HUR-CF/1.webp",
+        "img/releases/EX-HCFC26-HUR-CF/2.webp"
       ]
     },
     {
@@ -1027,7 +1027,7 @@
       "status": "released",
       "release_date": "21/November/2026",
       "images": [
-        "https://d2j6dbq0eux0bg.cloudfront.net/images/83506351/products/879162362/6433592117.jpg"
+        "img/releases/EX-TMCSSG26-ADAC19/1.webp"
       ]
     },
     {
@@ -1041,8 +1041,8 @@
       "release_date": "May/2026",
       "description": "A limited-edition Hong Kong exclusive released around the Mira Place event in spring 2026, also sold as a TINY store exclusive.",
       "images": [
-        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/rn-image_picker_lib_temp_28badc40-c047-439b-8963-b1d7347ddeea.jpg",
-        "https://d2j6dbq0eux0bg.cloudfront.net/images/83506351/products/832685009/5737972047.jpg"
+        "img/releases/EX-TINY-SENNA-COKE/1.webp",
+        "img/releases/EX-TINY-SENNA-COKE/2.webp"
       ]
     },
     {
@@ -1056,7 +1056,7 @@
       "release_date": "December/2026",
       "description": "A limited 2026 collaboration with TINY in classic red-and-white Coca-Cola branding, with bottle graphics, a black roof with white racing stripes, silver multi-spoke wheels and a black rear wing.",
       "images": [
-        "https://d2j6dbq0eux0bg.cloudfront.net/images/83506351/products/880292266/6471741457.jpg"
+        "img/releases/EX-TINY-TAYCAN-COKE/1.webp"
       ]
     },
     {
@@ -1069,8 +1069,8 @@
       "status": "released",
       "release_date": "11/May/2026",
       "images": [
-        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/rn-image_picker_lib_temp_1b690f01-3a5e-4f49-a8b2-843bb8b805f9.png",
-        "https://d2j6dbq0eux0bg.cloudfront.net/images/83506351/products/825337782/5672777405.jpg"
+        "img/releases/EX-GTSHOW26-918/1.webp",
+        "img/releases/EX-GTSHOW26-918/2.webp"
       ]
     },
     {
@@ -1085,8 +1085,8 @@
       "release_date": "December/2026",
       "packaging": "Blister",
       "images": [
-        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/241083_R_-BL.webp",
-        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/184_6dec5044-fa03-4ef6-8d95-f5ebb99afafe.jpg"
+        "img/releases/241083-R/1.webp",
+        "img/releases/241083-R/2.webp"
       ]
     },
     {
@@ -1102,7 +1102,7 @@
       "packaging": "Blister",
       "chase": "No",
       "images": [
-        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/image_e41c6974-04f9-42d0-b0a6-567ee1ed6e6b.webp"
+        "img/releases/241083-T/1.webp"
       ]
     },
     {
@@ -1117,7 +1117,7 @@
       "limited": "3,000 pcs",
       "description": "Event exclusive sold at the Hong Kong Amazing Toy Show 2026 (booth T10). Overseas pre-orders are expected to arrive in January 2027.",
       "images": [
-        "https://media.castly.co.in/img/width=1200,quality=78,format=auto/castly_inventory/1796210659650-2ab5a105.png"
+        "img/releases/EX-HKATS26-URUS/1.webp"
       ]
     },
     {
@@ -1132,7 +1132,7 @@
       "limited": "3,000 pcs",
       "description": "Event exclusive sold at the Hong Kong Amazing Toy Show 2026 (booth T03). Overseas pre-orders are expected to arrive in January 2027.",
       "images": [
-        "https://media.castly.co.in/img/width=1200,quality=78,format=auto/castly_inventory/1796203933085-2c825049.png"
+        "img/releases/EX-HKATS26-TOURB/1.webp"
       ]
     }
   ]
