@@ -1,0 +1,1131 @@
+{
+  "updated": "7/December/2026",
+  "events": [
+    {
+      "id": "hkts2025",
+      "name": "Hong Kong ToyCar Salon 2025",
+      "location": "Hong Kong"
+    },
+    {
+      "id": "apaxpo2025",
+      "name": "APAxpo 2025 (Foshan)",
+      "dates": "19/September/2025 – 21/September/2025",
+      "location": "Tanzhou International Convention & Exhibition Center, Foshan, China"
+    },
+    {
+      "id": "hec2025",
+      "name": "Hobby Expo China (HEC) 2025",
+      "location": "Beijing, China"
+    },
+    {
+      "id": "hcfc2025",
+      "name": "Hangzhou Hobby Culture Festival (HCFC) 2025",
+      "dates": "14/November/2025 – 16/November/2025",
+      "location": "Hangzhou, China"
+    },
+    {
+      "id": "hec2026",
+      "name": "Hobby Expo China (HEC) 2026",
+      "dates": "17/April/2026 – 19/April/2026",
+      "location": "Beijing Exhibition Centre, Beijing, China"
+    },
+    {
+      "id": "tmcsmy2026",
+      "name": "The Model Car Show (TMCS) Malaysia 2026",
+      "dates": "27/June/2026 – 28/June/2026",
+      "location": "Pavilion Bukit Jalil, Kuala Lumpur, Malaysia"
+    },
+    {
+      "id": "hkts2026",
+      "name": "Hong Kong ToyCar Salon 2026",
+      "dates": "21/August/2026 – 23/August/2026",
+      "location": "Grand Ballroom, Hopewell Hotel, Wan Chai, Hong Kong"
+    },
+    {
+      "id": "apaxpo2026",
+      "name": "APAxpo 2026 (Foshan) / Auto Passion Alliance",
+      "dates": "16/October/2026 – 18/October/2026",
+      "location": "Tanzhou International Convention & Exhibition Center, Foshan, China"
+    },
+    {
+      "id": "cte2026",
+      "name": "China Toy Expo (CTE) 2026",
+      "dates": "21/October/2026 – 23/October/2026",
+      "location": "China"
+    },
+    {
+      "id": "hcfc2026",
+      "name": "Hobby Culture Festival China (HCFC) 2026",
+      "dates": "30/October/2026 – 1/November/2026",
+      "location": "Hangzhou International Expo Center (Phase II), Hangzhou, China"
+    },
+    {
+      "id": "tmcssg2026",
+      "name": "The Model Car Show (TMCS) Singapore 2026",
+      "dates": "21/November/2026 – 22/November/2026",
+      "location": "*SCAPE, Singapore"
+    },
+    {
+      "id": "gtshow2026",
+      "name": "GT Show 2026"
+    },
+    {
+      "id": "tinystore",
+      "name": "TINY store exclusive",
+      "location": "TINY stores, Hong Kong"
+    },
+    {
+      "id": "hkats2026",
+      "name": "Hong Kong Amazing Toy Show 2026",
+      "dates": "11/December/2026 – 13/December/2026",
+      "location": "Hong Kong"
+    }
+  ],
+  "releases": [
+    {
+      "sku": "241079-A",
+      "name": "Toyota Land Cruiser 250 – Sand / White Top",
+      "type": "Regular",
+      "make": "Toyota",
+      "casting": "Land Cruiser 250",
+      "status": "released",
+      "release_date": "March/2026",
+      "images": [
+        "https://cdn11.bigcommerce.com/s-4df9uz5/images/stencil/500x659/products/44132/282039/241079A-L__87412.1772561695.jpg",
+        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/241079A_1.webp"
+      ]
+    },
+    {
+      "sku": "241079-B",
+      "name": "Toyota Land Cruiser 250 – Blue / White Top",
+      "type": "Regular",
+      "make": "Toyota",
+      "casting": "Land Cruiser 250",
+      "status": "released",
+      "release_date": "March/2026",
+      "images": [
+        "https://cdn11.bigcommerce.com/s-4df9uz5/images/stencil/500x659/products/44133/282036/241079B-L__66131.1772561909.jpg",
+        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/241079B_2.webp"
+      ]
+    },
+    {
+      "sku": "241084-B",
+      "name": "Porsche 911 GT3 R – DTM 2024 #90 (Green)",
+      "type": "Regular",
+      "make": "Porsche",
+      "casting": "911 GT3 R (992)",
+      "status": "released",
+      "po_date": "September/2025",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0322/4564/5449/files/trends_hobby_1_64_diecast_model_car_-_porsche_911_gt3_r_dtm_2024_-_green_250917094058_1.jpg"
+      ]
+    },
+    {
+      "sku": "241084-C",
+      "name": "Porsche 911 GT3 R – DTM 2024 #91 (Yellow)",
+      "type": "Regular",
+      "make": "Porsche",
+      "casting": "911 GT3 R (992)",
+      "status": "released",
+      "po_date": "September/2025",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0322/4564/5449/files/trends_hobby_1_64_diecast_model_car_-_porsche_911_gt3_r_dtm_2024_-_yellow_250917094101_1.jpg"
+      ]
+    },
+    {
+      "sku": "241085-B",
+      "name": "Porsche 911 GT1 – Le Mans 1998 #26 (Mobil 1, winner)",
+      "type": "Regular",
+      "make": "Porsche",
+      "casting": "911 GT1 '98",
+      "status": "released",
+      "po_date": "October/2025",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0322/4564/5449/files/trends_hobby_1_64_diecast_model_car_-_porsche_911_gt1_lm_1998_251021023032_1.webp"
+      ]
+    },
+    {
+      "sku": "241090-B",
+      "name": "Porsche Cayenne Turbo GT – Grey",
+      "type": "Regular",
+      "make": "Porsche",
+      "casting": "Cayenne Turbo GT",
+      "status": "released",
+      "release_date": "March/2026",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0680/1181/9179/files/241090B_1.jpg"
+      ]
+    },
+    {
+      "sku": "241090-C",
+      "name": "Porsche Cayenne Turbo GT – Weissach Blue",
+      "type": "Regular",
+      "make": "Porsche",
+      "casting": "Cayenne Turbo GT",
+      "status": "released",
+      "release_date": "March/2026",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0680/1181/9179/files/241090C_1.jpg"
+      ]
+    },
+    {
+      "sku": "241083-A",
+      "name": "Lamborghini Huracán GT3 EVO2 – DTM 2023 #92 SSR EDAG",
+      "type": "Regular",
+      "make": "Lamborghini",
+      "casting": "Huracán GT3 EVO2",
+      "status": "released",
+      "po_date": "January/2026",
+      "release_date": "June/2026",
+      "packaging": "Box",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/241083_A_aea8e891-79fa-48fe-b9b7-9be65f55cc7b.jpg",
+        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/241083_A__Top.jpg",
+        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/241083_A__a.jpg",
+        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/241083_A__b.jpg",
+        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/241083_A__c.jpg",
+        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/241083_A__d.jpg",
+        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/241083_A__e.jpg",
+        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/241083_A__f.jpg",
+        "https://www.herpa.de/media/ca/15/2c/1782125772/864TH000015.jpg"
+      ]
+    },
+    {
+      "sku": "241083-B",
+      "name": "Lamborghini Huracán GT3 EVO2 – DTM 2023 #94 SSR EDAG",
+      "type": "Regular",
+      "make": "Lamborghini",
+      "casting": "Huracán GT3 EVO2",
+      "status": "released",
+      "po_date": "January/2026",
+      "release_date": "June/2026",
+      "packaging": "Box",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/241083_B__a.jpg",
+        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/241083_B__b.jpg",
+        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/241083_B__d.jpg",
+        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/241083_B__e.jpg",
+        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/241083_B__f.jpg",
+        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/241083_B__h.jpg",
+        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/241083_B__close.jpg",
+        "https://www.herpa.de/media/3a/30/dd/1782125772/864TH000016.jpg"
+      ]
+    },
+    {
+      "sku": "241087-A",
+      "name": "Porsche Taycan Turbo GT – Purple",
+      "type": "Regular",
+      "make": "Porsche",
+      "casting": "Taycan Turbo GT",
+      "status": "released",
+      "po_date": "January/2026",
+      "release_date": "June/2026",
+      "packaging": "Box",
+      "images": [
+        "https://cdn11.bigcommerce.com/s-4df9uz5/images/stencil/500x659/products/45400/294135/241087A-L__83605.1782765527.jpg",
+        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/PorscheTaycanTurboGTPurple241087A_6dffce86-0181-434d-b7f8-5c40e93bf1f9.webp"
+      ]
+    },
+    {
+      "sku": "241087-C",
+      "name": "Porsche Taycan Turbo GT – Green",
+      "type": "Regular",
+      "make": "Porsche",
+      "casting": "Taycan Turbo GT",
+      "status": "released",
+      "po_date": "January/2026",
+      "release_date": "June/2026",
+      "packaging": "Box",
+      "images": [
+        "https://cdn11.bigcommerce.com/s-4df9uz5/images/stencil/500x659/products/47337/308930/241087-C-L__61661.1793213443.jpg",
+        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/PorscheTaycanTurboGTGreen241087C.webp"
+      ]
+    },
+    {
+      "sku": "241083-D",
+      "name": "Lamborghini Huracán GT3 EVO2 – China GT 2026 #63 Ultraman Tiga",
+      "type": "Regular",
+      "make": "Lamborghini",
+      "casting": "Huracán GT3 EVO2",
+      "status": "released",
+      "po_date": "28/March/2026",
+      "release_date": "September/2026",
+      "packaging": "Acrylic box",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/IMG-20260727-WA0275_2.jpg",
+        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/124-1.png",
+        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/IMG-20260727-WA0277_1.jpg",
+        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/IMG-20260727-WA0274_2.jpg",
+        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/IMG-20260727-WA0276_1.jpg",
+        "https://cdn11.bigcommerce.com/s-4df9uz5/images/stencil/500x659/products/46524/303222/241083D-BOX__54030.1789411117.jpg"
+      ]
+    },
+    {
+      "sku": "241086-A",
+      "name": "Porsche 918 Spyder – Acid Green / Carbon Top",
+      "type": "Regular",
+      "make": "Porsche",
+      "casting": "918 Spyder",
+      "status": "released",
+      "po_date": "28/March/2026",
+      "release_date": "September/2026",
+      "packaging": "Box",
+      "chase": "No",
+      "images": [
+        "https://cdn11.bigcommerce.com/s-4df9uz5/images/stencil/500x659/products/46781/304938/241086A-L__79751.1790627119.jpg",
+        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/113-1.webp",
+        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/113-2.webp",
+        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/113-3.webp",
+        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/113-4.webp"
+      ]
+    },
+    {
+      "sku": "241086-B",
+      "name": "Porsche 918 Spyder – Black / Carbon Top",
+      "type": "Regular",
+      "make": "Porsche",
+      "casting": "918 Spyder",
+      "status": "released",
+      "po_date": "28/March/2026",
+      "release_date": "September/2026",
+      "packaging": "Box",
+      "chase": "No",
+      "images": [
+        "https://cdn11.bigcommerce.com/s-4df9uz5/images/stencil/500x659/products/46782/304935/241086B-L__63651.1790627060.jpg",
+        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/114-1.webp",
+        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/114-2.webp",
+        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/114-3.webp",
+        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/114-4.webp"
+      ]
+    },
+    {
+      "sku": "241084-H",
+      "name": "Porsche 911 GT3 R – Manthey 1st Phorm, Le Mans 24H 2025 #92 (LMGT3 winner)",
+      "type": "Regular",
+      "make": "Porsche",
+      "casting": "911 GT3 R (992)",
+      "status": "released",
+      "po_date": "28/March/2026",
+      "release_date": "September/2026",
+      "packaging": "Box",
+      "chase": "No",
+      "images": [
+        "https://cdn11.bigcommerce.com/s-4df9uz5/images/stencil/500x659/products/46780/304941/241084H-L__12337.1790627148.jpg",
+        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/119-1.png"
+      ]
+    },
+    {
+      "sku": "241084-I",
+      "name": "Porsche 911 GT3 R – Chip Hart Racing, Le Mans 24H 2025 #90",
+      "type": "Regular",
+      "make": "Porsche",
+      "casting": "911 GT3 R (992)",
+      "status": "released",
+      "po_date": "28/March/2026",
+      "release_date": "September/2026",
+      "packaging": "Box",
+      "images": [
+        "https://cdn11.bigcommerce.com/s-4df9uz5/images/stencil/500x659/products/46343/301931/241084I-L__03821.1788459820.jpg",
+        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/120-1.png"
+      ]
+    },
+    {
+      "sku": "241084-J",
+      "name": "Porsche 911 GT3 R – Iron Dames, Le Mans 24H 2025 #85",
+      "type": "Regular",
+      "make": "Porsche",
+      "casting": "911 GT3 R (992)",
+      "status": "released",
+      "po_date": "28/March/2026",
+      "release_date": "September/2026",
+      "packaging": "Box",
+      "chase": "No",
+      "images": [
+        "https://cdn11.bigcommerce.com/s-4df9uz5/images/stencil/500x659/products/47336/308933/241084J-L__18702.1793213462.jpg",
+        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/123-1.png"
+      ]
+    },
+    {
+      "sku": "241082-A",
+      "name": "Lamborghini Temerario – Blu Marinus Matt",
+      "type": "Regular",
+      "make": "Lamborghini",
+      "casting": "Temerario",
+      "status": "released",
+      "po_date": "April/2026",
+      "release_date": "April/2026",
+      "packaging": "Box",
+      "chase": "No",
+      "images": [
+        "https://cdn11.bigcommerce.com/s-4df9uz5/images/stencil/500x659/products/46341/301937/241082A-L__58470.1788459853.jpg",
+        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/125-1.jpg",
+        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/125-2.jpg",
+        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/125-3.jpg",
+        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/125-4.jpg"
+      ]
+    },
+    {
+      "sku": "241082-B",
+      "name": "Lamborghini Temerario – Verde Mercurius",
+      "type": "Regular",
+      "make": "Lamborghini",
+      "casting": "Temerario",
+      "status": "released",
+      "po_date": "April/2026",
+      "release_date": "April/2026",
+      "packaging": "Box",
+      "chase": "No",
+      "images": [
+        "https://cdn11.bigcommerce.com/s-4df9uz5/images/stencil/500x659/products/46342/301934/241082B-L__98083.1788459836.jpg",
+        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/126-1.jpg",
+        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/126-2.jpg",
+        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/126-3.jpg",
+        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/126-4.jpg"
+      ]
+    },
+    {
+      "sku": "241083-E",
+      "name": "Lamborghini Huracán GT3 EVO2 – DTM 2025 #19 TGI White & Gold",
+      "type": "Regular",
+      "make": "Lamborghini",
+      "casting": "Huracán GT3 EVO2",
+      "status": "released",
+      "po_date": "April/2026",
+      "release_date": "October/2026",
+      "packaging": "Box",
+      "chase": "No",
+      "images": [
+        "https://cdn11.bigcommerce.com/s-4df9uz5/images/stencil/500x659/products/47335/308937/241083-E-L__18986.1793213491.jpg",
+        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/127.png"
+      ]
+    },
+    {
+      "sku": "241083-F",
+      "name": "Lamborghini Huracán GT3 EVO2 – DTM 2025 #63 TGI Black & Gold",
+      "type": "Regular",
+      "make": "Lamborghini",
+      "casting": "Huracán GT3 EVO2",
+      "status": "preorder",
+      "po_date": "April/2026",
+      "release_date": "March/2027",
+      "packaging": "Box",
+      "delayed": true,
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0708/1807/0717/files/241083_F.png",
+        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/128.png"
+      ]
+    },
+    {
+      "sku": "241084-K",
+      "name": "Porsche 911 GT3 R – Manthey EMA, Le Mans 24H 2024 #91 (LMGT3 winner)",
+      "type": "Regular",
+      "make": "Porsche",
+      "casting": "911 GT3 R (992)",
+      "status": "released",
+      "po_date": "April/2026",
+      "release_date": "October/2026",
+      "packaging": "Paper box",
+      "images": [
+        "https://cdn11.bigcommerce.com/s-4df9uz5/images/stencil/500x659/products/47649/311257/241084K-L__63599.1794849454.jpg",
+        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/21c6d6cdd31ba59c8f87ba23e0cd2c50.png"
+      ]
+    },
+    {
+      "sku": "241084-L",
+      "name": "Porsche 911 GT3 R – Manthey PURE RXCING, Le Mans 24H 2024 #92",
+      "type": "Regular",
+      "make": "Porsche",
+      "casting": "911 GT3 R (992)",
+      "status": "preorder",
+      "po_date": "April/2026",
+      "packaging": "Paper box",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0708/1807/0717/files/241084_L.png",
+        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/130.png"
+      ]
+    },
+    {
+      "sku": "241094-A",
+      "name": "Lamborghini Urus Performante × Jean-Michel Basquiat – Blue & White Graffiti",
+      "type": "Regular",
+      "make": "Lamborghini",
+      "casting": "Urus Performante",
+      "status": "preorder",
+      "po_date": "June/2026",
+      "packaging": "Blister",
+      "delayed": true,
+      "images": [
+        "https://www.herpa.de/media/66/20/78/1782125773/864TH000019.jpg",
+        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/2094_A.jpg",
+        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/2094_A_2.jpg",
+        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/2094_A_3.jpg",
+        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/2094_A_4.jpg"
+      ]
+    },
+    {
+      "sku": "241094-B",
+      "name": "Lamborghini Urus Performante × Jean-Michel Basquiat – Black & Neon Green",
+      "type": "Regular",
+      "make": "Lamborghini",
+      "casting": "Urus Performante",
+      "status": "released",
+      "po_date": "June/2026",
+      "release_date": "November/2026",
+      "packaging": "Blister",
+      "images": [
+        "https://cdn11.bigcommerce.com/s-4df9uz5/images/stencil/500x659/products/47650/311644/241094B-L__04522.1795022297.jpg",
+        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/2094_B.jpg",
+        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/2094_B_2.jpg",
+        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/2094_B_3.jpg",
+        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/2094_B_4.jpg"
+      ]
+    },
+    {
+      "sku": "241084-G",
+      "name": "Porsche 911 GT3 R – Bathurst 12 Hour 2026 #911",
+      "type": "Regular",
+      "make": "Porsche",
+      "casting": "911 GT3 R (992)",
+      "status": "released",
+      "po_date": "June/2026",
+      "release_date": "December/2026",
+      "packaging": "Box",
+      "images": [
+        "https://www.herpa.de/media/be/04/67/1782125772/864TH000017.jpg",
+        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/1_9c87ea92-a0cb-4fbb-b226-b081ad4481f2.jpg",
+        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/2_15c47dff-247f-4dc4-a28d-31e333771d06.jpg",
+        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/3.jpg",
+        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/4.jpg"
+      ]
+    },
+    {
+      "sku": "241083-P",
+      "name": "Lamborghini Huracán GT3 EVO2 – GTWCA Malaysia 2026 #29 Revura",
+      "type": "Regular",
+      "make": "Lamborghini",
+      "casting": "Huracán GT3 EVO2",
+      "status": "released",
+      "po_date": "June/2026",
+      "release_date": "December/2026",
+      "packaging": "Box",
+      "images": [
+        "https://www.herpa.de/media/29/05/07/1782125773/864TH000018.jpg",
+        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/1_c7026a30-675b-4767-9484-ed1314efa405.jpg",
+        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/2_9b3c5d93-8503-4be8-b41e-99ac6b43f5b1.jpg",
+        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/3_67683b11-18a1-490b-afa2-a885d5298ed3.jpg",
+        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/4_91fbf51b-82d3-4e76-9b22-6b4d541bf1a4.jpg"
+      ]
+    },
+    {
+      "sku": "241082-G",
+      "name": "Lamborghini Temerario × Keith Haring – Multicolour Graffiti",
+      "type": "Regular",
+      "make": "Lamborghini",
+      "casting": "Temerario",
+      "status": "released",
+      "release_date": "July/2026",
+      "images": [
+        "https://cdn11.bigcommerce.com/s-4df9uz5/images/stencil/500x659/products/45460/294980/241082G-L__13906.1783369886.jpg"
+      ]
+    },
+    {
+      "sku": "241083-H",
+      "name": "Lamborghini Huracán GT3 EVO2 – DTM 2024 #19 Mountain Wolf",
+      "type": "Regular",
+      "make": "Lamborghini",
+      "casting": "Huracán GT3 EVO2",
+      "status": "preorder",
+      "po_date": "August/2026",
+      "packaging": "Box",
+      "delayed": true,
+      "images": [
+        "https://www.herpa.de/media/78/c1/fb/1787558330/864TH000026.jpg",
+        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/241083_H.jpg",
+        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/241083_H_2.jpg",
+        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/241083_H_3.jpg",
+        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/241083_H_4.jpg"
+      ]
+    },
+    {
+      "sku": "241083-S",
+      "name": "Lamborghini Huracán GT3 EVO2 – Absolute Racing China GT 2026 #63 Round 3 Zhuhai Basquiat",
+      "type": "Regular",
+      "make": "Lamborghini",
+      "casting": "Huracán GT3 EVO2",
+      "status": "preorder",
+      "po_date": "August/2026",
+      "packaging": "Acrylic box",
+      "delayed": true,
+      "images": [
+        "https://www.herpa.de/media/f1/11/94/1787558330/864TH000027.jpg",
+        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/241083_S.png"
+      ]
+    },
+    {
+      "sku": "241084-D",
+      "name": "Porsche 911 GT3 R – DTM 2025 #92",
+      "type": "Regular",
+      "make": "Porsche",
+      "casting": "911 GT3 R (992)",
+      "status": "preorder",
+      "po_date": "August/2026",
+      "packaging": "Box",
+      "delayed": true,
+      "images": [
+        "https://www.herpa.de/media/5a/5a/51/1787558330/864TH000023.jpg",
+        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/241084_D.jpg",
+        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/241084_D_2.jpg",
+        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/241084_D_3.jpg",
+        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/241084_D_4.jpg"
+      ]
+    },
+    {
+      "sku": "241084-E",
+      "name": "Porsche 911 GT3 R – DTM 2025 #90",
+      "type": "Regular",
+      "make": "Porsche",
+      "casting": "911 GT3 R (992)",
+      "status": "preorder",
+      "po_date": "August/2026",
+      "packaging": "Box",
+      "delayed": true,
+      "images": [
+        "https://www.herpa.de/media/1f/9c/f1/1787558330/864TH000024.jpg",
+        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/241084_E.jpg",
+        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/241084_E_2.jpg",
+        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/241084_E_3.jpg",
+        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/241084_E_4.jpg"
+      ]
+    },
+    {
+      "sku": "241084-F",
+      "name": "Porsche 911 GT3 R – DTM 2025 #91 (Yellow)",
+      "type": "Regular",
+      "make": "Porsche",
+      "casting": "911 GT3 R (992)",
+      "status": "preorder",
+      "po_date": "August/2026",
+      "packaging": "Box",
+      "delayed": true,
+      "images": [
+        "https://www.herpa.de/media/d8/53/53/1787558330/864TH000025.jpg",
+        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/241084_F.jpg",
+        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/241084_F_2.jpg",
+        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/241084_F_3.jpg",
+        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/241084_F_4.jpg"
+      ]
+    },
+    {
+      "sku": "241085-E",
+      "name": "Porsche 911 GT1 '98 – Silver",
+      "type": "Regular",
+      "make": "Porsche",
+      "casting": "911 GT1 '98",
+      "status": "preorder",
+      "po_date": "August/2026",
+      "packaging": "Box",
+      "delayed": true,
+      "images": [
+        "https://www.herpa.de/media/f4/a2/a5/1787558330/864TH000021.jpg",
+        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/241085_E.jpg",
+        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/241085_E_2.jpg",
+        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/241085_E_3.jpg",
+        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/241085_E_4.jpg"
+      ]
+    },
+    {
+      "sku": "241085-F",
+      "name": "Porsche 911 GT1 '98 – Red",
+      "type": "Regular",
+      "make": "Porsche",
+      "casting": "911 GT1 '98",
+      "status": "preorder",
+      "po_date": "August/2026",
+      "packaging": "Box",
+      "delayed": true,
+      "images": [
+        "https://www.herpa.de/media/7c/e2/8d/1787558330/864TH000022.jpg",
+        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/241085_F.jpg",
+        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/241085_F_2.jpg",
+        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/241085_F_3.jpg",
+        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/241085_F_4.jpg"
+      ]
+    },
+    {
+      "sku": "241083-J",
+      "name": "Lamborghini Huracán GT3 EVO2 – DTM 2023 #19 Red & Black",
+      "type": "Regular",
+      "make": "Lamborghini",
+      "casting": "Huracán GT3 EVO2",
+      "status": "preorder",
+      "po_date": "August/2026",
+      "release_date": "January/2027",
+      "packaging": "Box",
+      "chase": "No",
+      "images": [
+        "https://www.herpa.de/media/61/82/e6/1793178032/864TH000030.jpg",
+        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/241083_j.jpg",
+        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/241083_j_2.jpg",
+        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/241083_j_3.jpg",
+        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/241083_j_4.jpg"
+      ]
+    },
+    {
+      "sku": "241083-Q",
+      "name": "Lamborghini Huracán GT3 EVO2 – Absolute Racing GTWCA Indonesia 2026 #29",
+      "type": "Regular",
+      "make": "Lamborghini",
+      "casting": "Huracán GT3 EVO2",
+      "status": "preorder",
+      "po_date": "August/2026",
+      "release_date": "January/2027",
+      "packaging": "Box",
+      "chase": "No",
+      "images": [
+        "https://www.herpa.de/media/ca/5c/cd/1793178032/864TH000031.jpg",
+        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/241083_Q.jpg",
+        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/241083_Q_2.jpg",
+        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/241083_Q_3.jpg",
+        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/241083_Q_4.jpg"
+      ]
+    },
+    {
+      "sku": "241098-A",
+      "name": "Bugatti Tourbillon – Blue Atlantic",
+      "type": "Regular",
+      "make": "Bugatti",
+      "casting": "Tourbillon",
+      "status": "preorder",
+      "po_date": "August/2026",
+      "release_date": "January/2027",
+      "packaging": "Box",
+      "chase": "No",
+      "images": [
+        "https://www.herpa.de/media/94/80/5a/1793178032/864TH000028.jpg",
+        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/241098_A.jpg",
+        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/241098_A_2.jpg",
+        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/241098_A_3.jpg",
+        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/241098_A_4.jpg"
+      ]
+    },
+    {
+      "sku": "241098-B",
+      "name": "Bugatti Tourbillon – Doré (Gold)",
+      "type": "Regular",
+      "make": "Bugatti",
+      "casting": "Tourbillon",
+      "status": "preorder",
+      "po_date": "August/2026",
+      "release_date": "January/2027",
+      "packaging": "Box",
+      "chase": "No",
+      "images": [
+        "https://www.herpa.de/media/a3/6c/90/1793178032/864TH000029.jpg",
+        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/241098_B.jpg",
+        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/241098_B_2.jpg",
+        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/241098_B_3.jpg",
+        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/241098_B_4.jpg"
+      ]
+    },
+    {
+      "id": "EX-HKTS25-GT1",
+      "name": "Porsche 911 GT1 LM 1998 – Hong Kong ToyCar Salon 2025 Exclusive",
+      "type": "Exclusive",
+      "event": "hkts2025",
+      "make": "Porsche",
+      "casting": "911 GT1 '98",
+      "status": "released",
+      "release_date": "August/2025",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/rn-image_picker_lib_temp_505fb21a-1038-421d-b68b-71d7d5846b94.png",
+        "https://cdn.shopify.com/s/files/1/0322/4564/5449/files/WhatsAppImage2025-08-20at23.24.12.jpg"
+      ]
+    },
+    {
+      "id": "EX-APA25-GT3R",
+      "name": "Porsche 911 GT3 R – APA XPO 2025 Limited Edition (Black)",
+      "type": "Exclusive",
+      "event": "apaxpo2025",
+      "make": "Porsche",
+      "casting": "911 GT3 R (992)",
+      "status": "released",
+      "release_date": "September/2025",
+      "limited": "800 pcs",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0322/4564/5449/files/549873448_17993037353838058_980990600950958907_n.webp"
+      ]
+    },
+    {
+      "sku": "241080-J",
+      "name": "McLaren Senna GTR – Purple 'HEC 2025 Limited Edition'",
+      "type": "Exclusive",
+      "event": "hec2025",
+      "make": "McLaren",
+      "casting": "Senna GTR",
+      "status": "released",
+      "release_date": "May/2026",
+      "images": [
+        "https://cdn11.bigcommerce.com/s-4df9uz5/images/stencil/500x659/products/45004/290250/241080J-L__54537.1779479947.jpg",
+        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/rn-image_picker_lib_temp_ad8a0a3b-0a60-4389-86ae-7d939362bca6.jpg"
+      ]
+    },
+    {
+      "sku": "241080-I",
+      "name": "McLaren Senna GTR – 'Venue Limited' (HCFC 2025)",
+      "type": "Exclusive",
+      "event": "hcfc2025",
+      "make": "McLaren",
+      "casting": "Senna GTR",
+      "status": "released",
+      "release_date": "14/November/2025",
+      "images": [
+        "https://i.ebayimg.com/images/g/zxgAAeSw4hlpVMTa/s-l500.jpg"
+      ]
+    },
+    {
+      "sku": "241082-E",
+      "name": "Lamborghini Temerario × Jean-Michel Basquiat – Chrome Gold HEC 2026 Limited Edition",
+      "type": "Exclusive",
+      "event": "hec2026",
+      "make": "Lamborghini",
+      "casting": "Temerario",
+      "status": "released",
+      "release_date": "17/April/2026",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0680/1181/9179/files/241082E.jpg"
+      ]
+    },
+    {
+      "sku": "241082-F",
+      "name": "Lamborghini Temerario × Jean-Michel Basquiat – Chrome Bronze King Family Rules HEC 2026 Limited Edition",
+      "type": "Exclusive",
+      "event": "hec2026",
+      "make": "Lamborghini",
+      "casting": "Temerario",
+      "status": "released",
+      "release_date": "17/April/2026",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0680/1181/9179/files/241082F.jpg"
+      ]
+    },
+    {
+      "id": "241085-C",
+      "sku": "241085-C-1G",
+      "name": "Porsche 911 GT1 '98 – Ice Race Aspen 2024 Limited Edition Set (HEC 2026)",
+      "type": "Exclusive",
+      "event": "hec2026",
+      "make": "Porsche",
+      "casting": "911 GT1 '98",
+      "status": "released",
+      "release_date": "May/2026",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/rn-image_picker_lib_temp_9d9b6926-e9d7-4d0d-b665-7837b5af7c69.png",
+        "https://d2j6dbq0eux0bg.cloudfront.net/images/83506351/products/830437193/5716577057.jpg"
+      ]
+    },
+    {
+      "id": "EX-HEC26-DTMSET",
+      "name": "Porsche 911 GT3 R – DTM 2025 Team Manthey EMA 3-Car Set (HEC 2026)",
+      "type": "Exclusive",
+      "event": "hec2026",
+      "make": "Porsche",
+      "casting": "911 GT3 R (992)",
+      "status": "released",
+      "release_date": "17/April/2026",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0680/1181/9179/files/DTM2025-Porsche-3Car-Set.jpg"
+      ]
+    },
+    {
+      "sku": "241086-D",
+      "name": "Porsche 918 Spyder #25 – Black/Red (TMCS Malaysia 2026)",
+      "type": "Exclusive",
+      "event": "tmcsmy2026",
+      "make": "Porsche",
+      "casting": "918 Spyder",
+      "status": "released",
+      "release_date": "27/June/2026",
+      "limited": "1,500 pcs",
+      "images": [
+        "https://d2j6dbq0eux0bg.cloudfront.net/images/83506351/products/845439004/5860297537.jpg"
+      ]
+    },
+    {
+      "id": "EX-TMCSMY26-HUR6",
+      "name": "Lamborghini Huracán GT3 EVO2 – DTM 2023 #6 TMCS Malaysia 2026 Exclusive",
+      "type": "Exclusive",
+      "event": "tmcsmy2026",
+      "make": "Lamborghini",
+      "casting": "Huracán GT3 EVO2",
+      "status": "released",
+      "release_date": "27/June/2026",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0708/1807/0717/files/TMCS2026-25.png"
+      ]
+    },
+    {
+      "id": "EX-HKTS26-TOKI",
+      "name": "Lamborghini Temerario × Tokidoki – Dragon & Cherry Blossom + Lamborghini Urus Performante × Tokidoki – Tiger HKTCS 2026 Exclusive (2-Car Set)",
+      "type": "Exclusive",
+      "event": "hkts2026",
+      "make": "Lamborghini",
+      "casting": "Temerario / Urus Performante",
+      "status": "released",
+      "release_date": "21/August/2026",
+      "packaging": "Blister",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/779728704_18099341900352818_2474252185295437731_n.jpg",
+        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/770403102_18099341948352818_955419325631824938_n.jpg",
+        "https://d2j6dbq0eux0bg.cloudfront.net/images/83506351/products/856651056/6113567784.jpg"
+      ]
+    },
+    {
+      "id": "241082-HI",
+      "sku": "241082-HI-2G",
+      "name": "Lamborghini Temerario × Jean-Michel Basquiat – White & Black Trends Hobby 1st Anniversary Edition (2-Car Set)",
+      "type": "Exclusive",
+      "event": "hkts2026",
+      "make": "Lamborghini",
+      "casting": "Temerario",
+      "status": "released",
+      "release_date": "21/August/2026",
+      "limited": "6,000 sets (numbered)",
+      "packaging": "Box",
+      "chase": "No",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/LamborghiniTemerarioJeanMichelBasquiatLiveryBlack_WhiteVersionNumberedto6000TrendsHobby_s1stAnniversary2CarSet241082HI-2G-01.jpg",
+        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/LamborghiniTemerarioJeanMichelBasquiatLiveryBlack_WhiteVersionNumberedto6000TrendsHobby_s1stAnniversary2CarSet241082HI-2G-01-01-01.jpg",
+        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/LamborghiniTemerarioJeanMichelBasquiatLiveryBlack_WhiteVersionNumberedto6000TrendsHobby_s1stAnniversary2CarSet241082HI-2G.webp",
+        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/LamborghiniTemerarioJeanMichelBasquiatLiveryBlack_WhiteVersionNumberedto6000TrendsHobby_s1stAnniversary2CarSet241082HI-2G-01-01.jpg",
+        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/LamborghiniTemerarioJeanMichelBasquiatLiveryBlack_WhiteVersionNumberedto6000TrendsHobby_s1stAnniversary2CarSet241082HI-2G-01-01-01-01.jpg"
+      ]
+    },
+    {
+      "id": "EX-APA26-ULTZ",
+      "sku": "241083-U",
+      "name": "Lamborghini Huracán GT3 EVO2 – Ultraman Zero Presentation APAxpo Edition",
+      "type": "Exclusive",
+      "event": "apaxpo2026",
+      "make": "Lamborghini",
+      "casting": "Huracán GT3 EVO2",
+      "status": "preorder",
+      "release_date": "16/October/2026",
+      "limited": "3,000 units",
+      "packaging": "Acrylic box",
+      "chase": "No",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/241083_U.webp"
+      ]
+    },
+    {
+      "id": "EX-APA26-CARBON",
+      "sku": "241084-R",
+      "name": "Porsche 911 GT3 R – Full Carbon Black (APAxpo 2026)",
+      "type": "Exclusive",
+      "event": "apaxpo2026",
+      "make": "Porsche",
+      "casting": "911 GT3 R (992)",
+      "status": "preorder",
+      "release_date": "16/October/2026",
+      "limited": "3,000 units",
+      "packaging": "Box",
+      "chase": "No",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/838682040_1455754069950786_2310155255755374440_n.jpg"
+      ]
+    },
+    {
+      "id": "EX-APA26-918TBC",
+      "name": "Porsche 918 Spyder #288 – The Boring Concept (T.B.C) Livery, Milky White (APAxpo 2026)",
+      "type": "Exclusive",
+      "event": "apaxpo2026",
+      "make": "Porsche",
+      "casting": "918 Spyder",
+      "status": "preorder",
+      "release_date": "16/October/2026",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0708/1807/0717/files/d82c13b6-6e3b-4282-a4ea-9aa1d2e1a5ac.jpg"
+      ]
+    },
+    {
+      "id": "EX-APA26-R34",
+      "name": "Nissan Nismo R34 GT-R Z-Tune – Test 2004 Suzuka (APAxpo 2026)",
+      "type": "Exclusive",
+      "event": "apaxpo2026",
+      "make": "Nissan",
+      "casting": "Skyline GT-R R34 Z-Tune",
+      "status": "preorder",
+      "release_date": "16/October/2026",
+      "limited": "3,000 units",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0708/1807/0717/files/APAXPO-37.png"
+      ]
+    },
+    {
+      "id": "EX-CTE26-KH-GT3R",
+      "name": "Porsche 911 GT3 R (992 Evo) x Keith Haring #20 (China Toy Expo 2026)",
+      "type": "Exclusive",
+      "event": "cte2026",
+      "make": "Porsche",
+      "casting": "911 GT3 R (992 Evo)",
+      "status": "released",
+      "release_label": "China Toy Expo 2026",
+      "limited": "3,000 pcs worldwide",
+      "images": [
+        "https://d2j6dbq0eux0bg.cloudfront.net/images/83506351/products/874556440/6366616935.jpg"
+      ]
+    },
+    {
+      "id": "EX-HCFC26-KH-URUS",
+      "sku": "241094-E",
+      "name": "Lamborghini Urus Performante × Keith Haring – Black & White Graffiti with Red Hearts HCFC 2026 Edition",
+      "type": "Exclusive",
+      "event": "hcfc2026",
+      "make": "Lamborghini",
+      "casting": "Urus Performante",
+      "status": "released",
+      "release_date": "30/October/2026",
+      "packaging": "Blister",
+      "chase": "No",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/241094E.webp",
+        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/1793248935124-9ef90dad.jpg"
+      ]
+    },
+    {
+      "id": "EX-HCFC26-HUR-CF",
+      "sku": "241083-M",
+      "name": "Lamborghini Huracán GT3 EVO2 – Carbon Fiber Edition HCFC 2026",
+      "type": "Exclusive",
+      "event": "hcfc2026",
+      "make": "Lamborghini",
+      "casting": "Huracán GT3 EVO2",
+      "status": "preorder",
+      "release_date": "30/October/2026",
+      "packaging": "Box",
+      "chase": "No",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/241083M.webp",
+        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/1793117052378-422bc103.jpg"
+      ]
+    },
+    {
+      "id": "EX-TMCSSG26-ADAC19",
+      "name": "Lamborghini Huracán GT3 EVO2 – Liqui Moly #19 TMCS Singapore 2026 Edition",
+      "type": "Exclusive",
+      "event": "tmcssg2026",
+      "make": "Lamborghini",
+      "casting": "Huracán GT3 EVO2",
+      "status": "released",
+      "release_date": "21/November/2026",
+      "images": [
+        "https://d2j6dbq0eux0bg.cloudfront.net/images/83506351/products/879162362/6433592117.jpg"
+      ]
+    },
+    {
+      "id": "EX-TINY-SENNA-COKE",
+      "name": "McLaren Senna GTR – Coca-Cola Livery (Trends Hobby × TINY)",
+      "type": "Exclusive",
+      "event": "tinystore",
+      "make": "McLaren",
+      "casting": "Senna GTR",
+      "status": "released",
+      "release_date": "May/2026",
+      "description": "A limited-edition Hong Kong exclusive released around the Mira Place event in spring 2026, also sold as a TINY store exclusive.",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/rn-image_picker_lib_temp_28badc40-c047-439b-8963-b1d7347ddeea.jpg",
+        "https://d2j6dbq0eux0bg.cloudfront.net/images/83506351/products/832685009/5737972047.jpg"
+      ]
+    },
+    {
+      "id": "EX-TINY-TAYCAN-COKE",
+      "name": "Porsche Taycan Turbo GT – Coca-Cola Livery (Trends Hobby × TINY)",
+      "type": "Exclusive",
+      "event": "tinystore",
+      "make": "Porsche",
+      "casting": "Taycan Turbo GT",
+      "status": "preorder",
+      "release_date": "December/2026",
+      "description": "A limited 2026 collaboration with TINY in classic red-and-white Coca-Cola branding, with bottle graphics, a black roof with white racing stripes, silver multi-spoke wheels and a black rear wing.",
+      "images": [
+        "https://d2j6dbq0eux0bg.cloudfront.net/images/83506351/products/880292266/6471741457.jpg"
+      ]
+    },
+    {
+      "id": "EX-GTSHOW26-918",
+      "name": "Porsche 918 Spyder – Black / White Option (GT Show 2026)",
+      "type": "Exclusive",
+      "event": "gtshow2026",
+      "make": "Porsche",
+      "casting": "918 Spyder",
+      "status": "released",
+      "release_date": "11/May/2026",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/rn-image_picker_lib_temp_1b690f01-3a5e-4f49-a8b2-843bb8b805f9.png",
+        "https://d2j6dbq0eux0bg.cloudfront.net/images/83506351/products/825337782/5672777405.jpg"
+      ]
+    },
+    {
+      "id": "241083-R",
+      "sku": "241083-R-BL",
+      "name": "Lamborghini Huracán GT3 EVO2 – China GT 2026 Ningbo #63 Ultraman Tiga China Toy Expo Holofoil Edition",
+      "type": "Exclusive",
+      "event": "cte2026",
+      "make": "Lamborghini",
+      "casting": "Huracán GT3 EVO2",
+      "status": "preorder",
+      "release_date": "December/2026",
+      "packaging": "Blister",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/241083_R_-BL.webp",
+        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/184_6dec5044-fa03-4ef6-8d95-f5ebb99afafe.jpg"
+      ]
+    },
+    {
+      "id": "241083-T",
+      "sku": "241083-T-BL",
+      "name": "Lamborghini Huracán GT3 EVO2 – China GT 2026 Shanghai #63 Ultraman Zero Full Race Version China Toy Expo Holofoil Edition",
+      "type": "Exclusive",
+      "event": "cte2026",
+      "make": "Lamborghini",
+      "casting": "Huracán GT3 EVO2",
+      "status": "preorder",
+      "release_date": "December/2026",
+      "packaging": "Blister",
+      "chase": "No",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/image_e41c6974-04f9-42d0-b0a6-567ee1ed6e6b.webp"
+      ]
+    },
+    {
+      "id": "EX-HKATS26-URUS",
+      "name": "Lamborghini Urus Performante × Tokidoki – Chrome Green Camouflage Event Exclusive",
+      "type": "Exclusive",
+      "event": "hkats2026",
+      "make": "Lamborghini",
+      "casting": "Urus Performante",
+      "status": "preorder",
+      "release_date": "11/December/2026",
+      "limited": "3,000 pcs",
+      "description": "Event exclusive sold at the Hong Kong Amazing Toy Show 2026 (booth T10). Overseas pre-orders are expected to arrive in January 2027.",
+      "images": [
+        "https://media.castly.co.in/img/width=1200,quality=78,format=auto/castly_inventory/1796210659650-2ab5a105.png"
+      ]
+    },
+    {
+      "id": "EX-HKATS26-TOURB",
+      "name": "Bugatti Tourbillon – Black (HK Amazing Toy Show 2026)",
+      "type": "Exclusive",
+      "event": "hkats2026",
+      "make": "Bugatti",
+      "casting": "Tourbillon",
+      "status": "preorder",
+      "release_date": "11/December/2026",
+      "limited": "3,000 pcs",
+      "description": "Event exclusive sold at the Hong Kong Amazing Toy Show 2026 (booth T03). Overseas pre-orders are expected to arrive in January 2027.",
+      "images": [
+        "https://media.castly.co.in/img/width=1200,quality=78,format=auto/castly_inventory/1796203933085-2c825049.png"
+      ]
+    }
+  ]
+}
