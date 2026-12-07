@@ -204,9 +204,27 @@
     const status = filtering() && shown ? `<p class="status" role="status">Showing ${shown} of ${scope.length} releases</p>` : '';
     $('#view').innerHTML = status + renderReleases(forceType);
   }
+  function renderStats() {
+    const el = $('#stats'); if (!el) return;
+    const total = db.releases.length;
+    const castings = new Set(db.releases.flatMap(r => String(r.casting || '').split(/\s*\/\s*/).filter(Boolean))).size;
+    const po = db.releases.filter(r => r.status === 'preorder').length;
+    const exc = db.releases.filter(r => r.type === 'Exclusive').length;
+    const rel = db.releases.filter(r => r.status === 'released').length;
+    const cards = [
+      { id: 'all', cls: '', n: total, label: 'Total releases', sub: `${castings} castings`, on: st.view === 'releases' && !filtering() },
+      { id: 'po', cls: 'po', n: po, label: 'Pre-orders', sub: 'PO', on: st.status === 'preorder' },
+      { id: 'exc', cls: 'exc', n: exc, label: 'Exclusives', sub: 'Event', on: st.view === 'exclusive' || st.type === 'Exclusive' },
+      { id: 'rel', cls: 'rel', n: rel, label: 'Released', sub: 'Out now', on: st.status === 'released' }
+    ];
+    el.innerHTML = cards.map(c => `<button type="button" class="stat ${c.cls}${c.on ? ' on' : ''}" data-act="stat" data-id="${c.id}" aria-pressed="${c.on}">
+      <span class="stat-n">${c.n}</span>
+      <span class="stat-k"><span>${c.label}</span><span class="stat-sub">${c.sub}</span></span>
+    </button>`).join('');
+  }
   function updateClear() { $('#clearBtn').disabled = !filtering(); }
   function renderAll() {
-    renderControls(); renderView(); writeHash(); updateClear();
+    renderStats(); renderControls(); renderView(); writeHash(); updateClear();
     $('#snap').textContent = (db.updated ? 'Updated ' + (fmtDate(parseDate(db.updated)) || db.updated) + ' · ' : '') + db.releases.length + ' releases';
   }
 
@@ -587,6 +605,7 @@
       case 'close': closeDetail(); break;
       case 'filters': $('#controls').classList.toggle('open'); t.setAttribute('aria-expanded', $('#controls').classList.contains('open')); break;
       case 'clear': clearFilters(); break;
+      case 'stat': pickStat(id); break;
       case 'gPick': goTo(+id); break;
       case 'gStep': if (G) goTo(G.index + (+id)); break;
       case 'zoom': if (G) openZoom(G.index); break;
@@ -605,10 +624,22 @@
     if (e.key === 'ArrowLeft') { goTo(G.index - 1); e.preventDefault(); }
   });
   function clearFilters() { Object.assign(st, { q: '', year: '', month: '', type: '', status: '', event: '', make: '' }); renderAll(); }
+  function pickStat(id) {
+    if (id === 'all') { st.view = 'releases'; return clearFilters(); }
+    if (id === 'exc') {
+      const was = st.view === 'exclusive' || st.type === 'Exclusive';
+      Object.assign(st, { view: was ? 'releases' : 'exclusive', type: '', status: '' });
+      return renderAll();
+    }
+    const target = id === 'po' ? 'preorder' : 'released';
+    st.view = 'releases'; st.type = '';
+    st.status = st.status === target ? '' : target;
+    renderAll();
+  }
   $('#clearBtn').onclick = clearFilters;
   // Search responds on the next frame, no artificial delay
   let qRaf = 0;
-  $('#q').addEventListener('input', e => { cancelAnimationFrame(qRaf); qRaf = requestAnimationFrame(() => { st.q = e.target.value; renderView(); writeHash(); updateClear(); }); });
+  $('#q').addEventListener('input', e => { cancelAnimationFrame(qRaf); qRaf = requestAnimationFrame(() => { st.q = e.target.value; renderView(); writeHash(); updateClear(); renderStats(); }); });
   [['#basis', 'basis'], ['#fYear', 'year'], ['#fMonth', 'month'], ['#fType', 'type'], ['#fStatus', 'status'], ['#fEvent', 'event'], ['#fMake', 'make'], ['#sort', 'sort']]
     .forEach(([sel, k]) => $(sel).addEventListener('change', e => { st[k] = e.target.value; renderAll(); }));
   const DEFAULTS = Object.assign({}, st);
