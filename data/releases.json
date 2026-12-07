@@ -621,17 +621,17 @@
       "type": "Regular",
       "make": "Porsche",
       "casting": "911 GT1 '98",
-      "status": "preorder",
+      "status": "released",
       "po_date": "August/2026",
       "packaging": "Box",
-      "delayed": true,
       "images": [
         "https://www.herpa.de/media/f4/a2/a5/1787558330/864TH000021.jpg",
         "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/241085_E.jpg",
         "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/241085_E_2.jpg",
         "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/241085_E_3.jpg",
         "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/241085_E_4.jpg"
-      ]
+      ],
+      "release_date": "December/2026"
     },
     {
       "sku": "241085-F",
@@ -639,17 +639,17 @@
       "type": "Regular",
       "make": "Porsche",
       "casting": "911 GT1 '98",
-      "status": "preorder",
+      "status": "released",
       "po_date": "August/2026",
       "packaging": "Box",
-      "delayed": true,
       "images": [
         "https://www.herpa.de/media/7c/e2/8d/1787558330/864TH000022.jpg",
         "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/241085_F.jpg",
         "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/241085_F_2.jpg",
         "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/241085_F_3.jpg",
         "https://cdn.shopify.com/s/files/1/0993/7528/4305/files/241085_F_4.jpg"
-      ]
+      ],
+      "release_date": "December/2026"
     },
     {
       "sku": "241083-J",
