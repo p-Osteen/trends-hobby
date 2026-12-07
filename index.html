@@ -2,32 +2,52 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Unofficial list of Trends Hobby 1:64 die-cast releases: regular line, event exclusives, pre-order and release dates.">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#ffffff">
 <title>Trends Hobby Wiki — 1:64 Release Database</title>
+<!-- SVG icon works in every browser; the JPEG XL logo only displays in Safari -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23c8102e'/%3E%3Ctext x='32' y='42' font-family='Arial,Helvetica,sans-serif' font-size='28' font-weight='800' text-anchor='middle' fill='%23fff'%3ETH%3C/text%3E%3C/svg%3E">
 <link rel="icon" type="image/jxl" href="img/th_logo.jxl">
+<!-- apply a saved light/dark choice before the page draws, so there's no flash of the wrong theme -->
+<script>try{var t=localStorage.getItem('th-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}</script>
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 <header class="top">
   <div class="wrap top-inner">
     <a class="brand" href="#" data-view="releases">
-      <img class="logo" src="img/th_logo.jxl" alt="" width="36" height="36" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'logo logo-txt',textContent:'TH'}))">
+      <img class="logo" src="img/th_logo.jxl" alt="" width="32" height="32" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'logo logo-txt',textContent:'TH'}))">
       <strong>Trends Hobby Wiki</strong>
     </a>
     <nav class="tabs" id="tabs">
-      <button data-view="releases" class="active">All releases</button>
-      <button data-view="regular">Regular</button>
-      <button data-view="exclusive">Exclusives</button>
+      <button data-view="releases" class="active">All releases <span class="tcount" data-count="releases"></span></button>
+      <button data-view="regular">Regular <span class="tcount" data-count="regular"></span></button>
+      <button data-view="exclusive">Exclusives <span class="tcount" data-count="exclusive"></span></button>
     </nav>
+    <button type="button" class="theme-btn" id="themeBtn" data-act="theme" aria-label="Switch theme" title="Switch theme">
+      <svg class="i-moon" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 9.6A5.8 5.8 0 0 1 6.4 2.5a5.8 5.8 0 1 0 7.1 7.1Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+      <svg class="i-sun" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M3.4 12.6l1.1-1.1M11.5 4.5l1.1-1.1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+    </button>
   </div>
 </header>
 
 <main class="wrap">
+  <h1 class="sr">Trends Hobby 1:64 release database</h1>
   <section id="stats" class="stats" aria-label="Catalogue summary"></section>
   <section id="controls" class="controls">
     <div class="row">
-      <input id="q" type="search" placeholder="Search name or code" autocomplete="off" aria-label="Search releases">
-      <button id="filtersBtn" type="button" class="btn mobile-only" data-act="filters" aria-expanded="false" aria-controls="filters">Filters</button>
+      <div class="search">
+        <svg class="search-ico" width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M7 1.5a5.5 5.5 0 1 0 3.4 9.8l3.4 3.4 1.1-1.1-3.4-3.4A5.5 5.5 0 0 0 7 1.5Zm0 1.5a4 4 0 1 1 0 8 4 4 0 0 1 0-8Z" fill="currentColor"/></svg>
+        <input id="q" type="search" placeholder="Search name, casting or code" autocomplete="off" aria-label="Search releases" aria-keyshortcuts="/">
+      </div>
+      <select id="jump" class="jump" aria-label="Jump to a month or show"></select>
+      <button id="filtersBtn" type="button" class="btn" data-act="filters" aria-expanded="false" aria-controls="filters"><span id="filtersLbl">Filters</span><svg class="chev" width="11" height="7" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="seg" role="group" aria-label="Layout">
+        <button type="button" data-act="layout" data-id="grid" aria-label="Grid view" aria-pressed="true"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h5v5H2zM9 2h5v5H9zM2 9h5v5H2zM9 9h5v5H9z" fill="currentColor"/></svg></button>
+        <button type="button" data-act="layout" data-id="list" aria-label="List view" aria-pressed="false"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3h12v2H2zM2 7h12v2H2zM2 11h12v2H2z" fill="currentColor"/></svg></button>
+      </div>
     </div>
     <div class="row filters" id="filters">
       <label>Group by
@@ -46,8 +66,9 @@
       <label>Sort
         <select id="sort"><option value="desc">Newest first</option><option value="asc">Oldest first</option><option value="sku">Product code (within month)</option></select>
       </label>
-      <button id="clearBtn" type="button" class="btn ghost">Clear filters</button>
+      <button id="clearBtn" type="button" class="btn">Clear filters</button>
     </div>
+    <div id="chips" class="chips" aria-label="Active filters"></div>
   </section>
 
   <div id="problems" class="problems hidden" role="alert"></div>
@@ -55,8 +76,10 @@
   <section id="view"></section>
 </main>
 
+<button id="toTop" type="button" class="totop" data-act="top" aria-label="Back to top" tabindex="-1"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 10l4.5-4.5 4.5 4.5" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+
 <footer class="wrap foot">
-  <span id="snap"></span> · Unofficial. Not affiliated with Trends Hobby.
+  <span id="snap"></span> · Fan-made, not affiliated with Trends Hobby. Photos belong to their owners.
 </footer>
 
 <!-- Release details -->
