@@ -76,7 +76,14 @@
       }
       if (r.type === 'Exclusive') o.po_date = '';          // exclusives have no PO date
       o.images = (Array.isArray(r.images) ? r.images : [r.images || r.image]).filter(Boolean);
+      // card photo: optional "thumb" = a photo number (0 = first) or an image path; defaults to the first photo
       o.image = o.images[0] || '';
+      if (r.thumb != null && r.thumb !== '') {
+        if (typeof r.thumb === 'number' || /^\d+$/.test(r.thumb)) {
+          const t = o.images[+r.thumb];
+          if (t) o.image = t; else problems.push(`${where}: "thumb" ${r.thumb} — there is no photo number ${r.thumb} (photos are numbered from 0)`);
+        } else o.image = String(r.thumb);
+      }
       const key = normCode(o.sku) || o.id;
       if (seen.has(key)) problems.push(`${where}: duplicate of "${seen.get(key)}" (same product code / id)`);
       else seen.set(key, r.name);
@@ -263,7 +270,7 @@
     const rel = db.releases.filter(r => r.status === 'released').length;
     // four cards: a big number, a label and a short note; each one filters the list
     const items = [
-      { id: 'all', cls: 'all', n: total, label: 'Total releases', sub: `${castings} castings`, on: st.view === 'releases' && !filtering() },
+      { id: 'all', cls: 'all', n: total, label: 'Total releases', sub: `${castings} castings`, on: false },   // neutral: it's the overview, never an active filter
       { id: 'po', cls: 'po', n: po, label: 'Pre-orders', sub: '', on: st.status === 'preorder' },
       { id: 'exc', cls: 'exc', n: exc, label: 'Exclusives', sub: 'Event only', on: st.view === 'exclusive' || st.type === 'Exclusive' },
       { id: 'rel', cls: 'rel', n: rel, label: 'Released', sub: 'Out now', on: st.status === 'released' }
@@ -305,7 +312,8 @@
   const dlg = $('#dlg');
   let G = null;   // live gallery state
   function gallery(r) {
-    const imgs = r.images;
+    // open on the same photo the card shows, then the rest in order
+    const imgs = r.image ? [r.image, ...r.images.filter(u => u !== r.image)] : r.images;
     if (!imgs.length) return '<div class="thumb"><div class="noimg">No image yet</div></div>';
     const many = imgs.length > 1;
     return `<div class="gallery">
@@ -413,11 +421,16 @@
     zClamp(); zApply(animate);
   }
   const zCentre = (cx, cy) => { const r = $('#zStage').getBoundingClientRect(); return [cx - (r.left + r.width / 2), cy - (r.top + r.height / 2)]; };
-  function zShow(i) {
-    Z.i = Math.max(0, Math.min(Z.imgs.length - 1, i)); Z.s = 1; Z.x = 0; Z.y = 0;
+  function zShow(i, dir) {
+    const next = Math.max(0, Math.min(Z.imgs.length - 1, i));
     const im = $('#zImg');
+    if (next === Z.i && im.getAttribute('src')) { Z.x = 0; zApply(true); return; }   // already on this photo: just settle back
+    Z.i = next; Z.s = 1; Z.y = 0;
     im.classList.remove('in'); im.src = Z.imgs[Z.i]; im.alt = `${Z.alt} (zoomed)`;
+    // the new photo comes in from the side you were heading towards, then settles in the centre
+    Z.x = dir && !reduceMotion() ? dir * 60 : 0;
     zApply(false);
+    if (Z.x) { void im.offsetWidth; Z.x = 0; zApply(true); }   // commit the start position, then settle to the centre
     $('#zPos').textContent = Z.imgs.length > 1 ? `${Z.i + 1} / ${Z.imgs.length}` : '';
     setEnds(zdlg, Z.i, Z.imgs.length);
     $('#zHint').classList.remove('gone');
@@ -488,7 +501,7 @@
         const fast = Math.abs(dx) / Math.max(1, dt) > 0.5;
         if (Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy)) {
           const dir = dx < 0 ? 1 : -1, j = Z.i + dir;
-          if ((Math.abs(dx) > 80 || fast) && j >= 0 && j < Z.imgs.length) return zShow(j);
+          if ((Math.abs(dx) > 80 || fast) && j >= 0 && j < Z.imgs.length) return zShow(j, dir);
           Z.x = 0; return zApply(true);                       // not far enough: settle back
         }
         Z.x = 0; zApply(false);
@@ -522,6 +535,10 @@
 
   // ---------- detail dialog: grows out of the card it came from, returns the same way ----------
   let dlgSource = null, dlgAnim = null, closing = false;
+  // which input was used last: pointer (mouse/touch/pen) or keyboard
+  let lastInputPointer = false;
+  addEventListener('pointerdown', () => { lastInputPointer = true; }, true);
+  addEventListener('keydown', () => { lastInputPointer = false; }, true);
   const EASE = 'cubic-bezier(.2,.9,.25,1)';   // close to a critically damped spring
   function fromCardTransform() {
     if (!dlgSource || !dlgSource.isConnected) return 'translate3d(0,12px,0) scale(.96)';
@@ -640,7 +657,7 @@
         <div><dl class="kv">
           <dt>Product code</dt><dd class="sku">${esc(r.sku || '—')}</dd>
           ${r.packaging ? `<dt>Packaging</dt><dd>${esc(r.packaging)}</dd>` : ''}
-          ${r.chase ? `<dt>Chase chance</dt><dd>${esc(r.chase)}</dd>` : ''}
+          ${r.chase && !/^no$/i.test(r.chase) ? `<dt>Chase chance</dt><dd>${esc(r.chase)}</dd>` : ''}
           <dt>Type</dt><dd><span class="pill type ${esc(r.type)}">${esc(r.type)}</span></dd>
           <dt>Status</dt><dd><span class="pill st ${esc(r.status)}"><i></i>${esc(statusLabel(r.status))}</span></dd>
           <dt>Make / casting</dt><dd>${esc(r.make)}${r.casting ? ' · ' + esc(r.casting) : ''}</dd>
@@ -652,8 +669,13 @@
       </div>${versions}`;
     setReleaseParam(r.id);
     dlg._off = 0; dlg.style.transform = '';
+    const body = $('#dlgBody');
+    body.removeAttribute('tabindex');                // so the dialog's own first focus goes to Close
     if (!dlg.open) dlg.showModal();
     dlg.scrollTop = 0;
+    // keyboard users land on Close (with its focus ring); mouse/touch users get the popup itself, so no ring flashes
+    if (lastInputPointer) { body.tabIndex = -1; body.focus({ preventScroll: true }); }
+    else { const c = dlg.querySelector('[data-act="close"]'); if (c) c.focus({ preventScroll: true }); }
     initGallery();
     bindSheetDrag();
     animateDialog(true);
@@ -670,9 +692,18 @@
 
   // ---------- interaction ----------
   // Filters: a dropdown panel under the button (on phones it opens inline under the search bar)
+  let filtersAnim = null;
   function setFilters(open) {
-    $('#controls').classList.toggle('open', open);
+    const c = $('#controls'), panel = $('#filters');
     $('#filtersBtn').setAttribute('aria-expanded', open);
+    if (filtersAnim) { filtersAnim.cancel(); filtersAnim = null; }
+    if (open || reduceMotion() || !c.classList.contains('open')) { c.classList.toggle('open', open); return; }
+    // closing: fold back into the Filters button along the same path it opened on, then hide
+    const a = filtersAnim = panel.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(-4px) scale(.97)' }], { duration: 160, easing: 'cubic-bezier(.4,0,1,1)' });
+    Promise.race([a.finished.catch(() => {}), new Promise(r => setTimeout(r, 240))]).then(() => {
+      if (filtersAnim !== a) return;                 // reopened meanwhile: leave it open
+      c.classList.remove('open'); a.cancel(); filtersAnim = null;
+    });
   }
   document.addEventListener('click', e => {           // a click anywhere outside the panel closes it
     if (!$('#controls').classList.contains('open') || narrow.matches || e.target.closest('#filters,#filtersBtn')) return;
@@ -692,7 +723,7 @@
     const id = t.dataset.id;
     switch (t.dataset.act) {
       case 'close': closeDetail(); break;
-      case 'filters': setFilters(!$('#controls').classList.contains('open')); break;
+      case 'filters': setFilters(!!filtersAnim || !$('#controls').classList.contains('open')); break;   // pressed mid-close: reopen
       case 'clear': clearFilters(); break;
       case 'stat': pickStat(id); toResults(); break;
       case 'unchip': st[id] = ''; if (id === 'q') $('#q').value = ''; renderAll(); break;
@@ -704,7 +735,7 @@
       case 'gStep': if (G) goTo(G.index + (+id)); break;
       case 'zoom': if (G) openZoom(G.index); break;
       case 'zclose': closeZoom(); break;
-      case 'zStep': zShow(Z.i + (+id)); break;
+      case 'zStep': zShow(Z.i + (+id), +id); break;
     }
   });
   // After switching tab or tapping a stat, make sure the results are on screen (on phones they sit below the hero)
@@ -725,69 +756,25 @@
   }
   function toggleTheme() {
     const t = isDark() ? 'light' : 'dark';
-    document.documentElement.dataset.theme = t;
-    try { localStorage.setItem('th-theme', t); } catch (e) {}
-    syncThemeBtn();
+    const apply = () => {
+      document.documentElement.dataset.theme = t;
+      try { localStorage.setItem('th-theme', t); } catch (e) {}
+      syncThemeBtn();
+    };
+    // ease the brightness change with a short cross-fade instead of a hard flash, where the browser supports it
+    if (document.startViewTransition && !reduceMotion()) {
+      const vt = document.startViewTransition(apply);
+      [vt.ready, vt.finished, vt.updateCallbackDone].forEach(p => p && p.catch(() => {}));   // a quick second press just skips the fade
+    } else apply();
   }
   syncThemeBtn();
-
-  // Just for fun: in light mode the dark-mode button runs away from the pointer, staying in the top-right corner,
-  // and can't be clicked or tapped until you've tried 10 times. Switching back to light is a normal click.
-  // The keyboard (Tab, then Enter) always works.
-  (() => {
-    const btn = $('#themeBtn'), bar = document.querySelector('.top');
-    if (!btn || !bar) return;
-    const ZONE_W = 320;                  // width of the top-right area it may roam in
-    const TRIES = 10;                    // dodges before it gives in
-    const DROP = 150;                    // how far below the header bar it may run
-    let tries = 0, lastTry = 0;
-    const done = () => tries >= TRIES || isDark();   // only the dark-mode button runs; in dark mode it's a normal button
-    // a small speech bubble under the button, shown once you've won
-    const tip = Object.assign(document.createElement('span'), { className: 'win-tip', textContent: 'Okay, okay. You win!' });
-    tip.setAttribute('aria-hidden', 'true');
-    btn.appendChild(tip);
-    const place = (x, y) => { btn.style.transform = x || y ? `translate(${x}px, ${y}px)` : ''; };
-    function flee(px, py) {
-      const r = btn.getBoundingClientRect(), b = bar.getBoundingClientRect();
-      const m = new DOMMatrixReadOnly(getComputedStyle(btn).transform);     // where it is right now, even mid-slide
-      const home = { left: r.left - m.m41, top: r.top - m.m42 };
-      const brandEnd = document.querySelector('.brand').getBoundingClientRect().right + 8;    // never over the site name
-      const zone = { left: Math.max(b.left + 8, brandEnd, b.right - Math.min(ZONE_W, b.width * 0.45)),   // phones: the right 45% only
-                    right: b.right - 8, top: b.top + 4, bottom: b.bottom + DROP };
-      let best = null, far = -1;
-      for (let i = 0; i < 24; i++) {     // try spots in the zone and keep the one farthest from the pointer
-        const x = zone.left + Math.random() * Math.max(0, zone.right - zone.left - r.width);
-        const y = zone.top + Math.random() * Math.max(0, zone.bottom - zone.top - r.height);
-        const d = Math.hypot(x + r.width / 2 - px, y + r.height / 2 - py);
-        if (d > far) { far = d; best = { x, y }; }
-      }
-      place(Math.round(best.x - home.left), Math.round(best.y - home.top));
-      // one attempt = one try, even if the mouse keeps brushing it while it slides away
-      const now = Date.now();
-      if (now - lastTry > 450) { lastTry = now; if (++tries >= TRIES) btn.classList.add('won'); }
-    }
-    const near = (e, gap) => {
-      const r = btn.getBoundingClientRect();
-      return e.clientX > r.left - gap && e.clientX < r.right + gap && e.clientY > r.top - gap && e.clientY < r.bottom + gap;
-    };
-    // a mouse gets within reach: dodge (each dodge counts as a try)
-    // after a click (e.g. you just switched back to light) it stays calm until the mouse has moved away from it
-    let armed = true;
-    document.addEventListener('pointermove', e => {
-      if (e.pointerType !== 'mouse') return;
-      if (!near(e, 28)) { armed = true; return; }
-      if (armed && !done()) flee(e.clientX, e.clientY);
-    });
-    // a tap or a very quick click also counts as a try: it jumps away and the press is ignored
-    let blocked = false;
-    btn.addEventListener('pointerdown', e => { blocked = !done(); if (blocked) { e.preventDefault(); flee(e.clientX, e.clientY); } });
-    btn.addEventListener('click', e => {
-      armed = false;
-      if (e.detail > 0 && blocked) { e.stopImmediatePropagation(); e.preventDefault(); return; }   // detail is 0 for Enter / Space
-      if (done()) setTimeout(() => { tries = 0; btn.classList.remove('won'); place(0, 0); }, 900);  // won: switch, go home, start over
-    }, true);
-    addEventListener('resize', () => place(0, 0));
-  })();
+  // until someone picks a theme with the button, follow the device's light/dark setting, live
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', e => {
+    let saved = null; try { saved = localStorage.getItem('th-theme'); } catch (err) {}
+    if (saved === 'light' || saved === 'dark') return;
+    document.documentElement.dataset.theme = e.matches ? 'dark' : 'light';
+    syncThemeBtn();
+  });
 
   function setLayout(v) {
     layout = v === 'list' ? 'list' : 'grid';
