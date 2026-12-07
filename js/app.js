@@ -731,6 +731,64 @@
   }
   syncThemeBtn();
 
+  // Just for fun: in light mode the dark-mode button runs away from the pointer, staying in the top-right corner,
+  // and can't be clicked or tapped until you've tried 10 times. Switching back to light is a normal click.
+  // The keyboard (Tab, then Enter) always works.
+  (() => {
+    const btn = $('#themeBtn'), bar = document.querySelector('.top');
+    if (!btn || !bar) return;
+    const ZONE_W = 320;                  // width of the top-right area it may roam in
+    const TRIES = 10;                    // dodges before it gives in
+    const DROP = 150;                    // how far below the header bar it may run
+    let tries = 0, lastTry = 0;
+    const done = () => tries >= TRIES || isDark();   // only the dark-mode button runs; in dark mode it's a normal button
+    // a small speech bubble under the button, shown once you've won
+    const tip = Object.assign(document.createElement('span'), { className: 'win-tip', textContent: 'Okay, okay. You win!' });
+    tip.setAttribute('aria-hidden', 'true');
+    btn.appendChild(tip);
+    const place = (x, y) => { btn.style.transform = x || y ? `translate(${x}px, ${y}px)` : ''; };
+    function flee(px, py) {
+      const r = btn.getBoundingClientRect(), b = bar.getBoundingClientRect();
+      const m = new DOMMatrixReadOnly(getComputedStyle(btn).transform);     // where it is right now, even mid-slide
+      const home = { left: r.left - m.m41, top: r.top - m.m42 };
+      const brandEnd = document.querySelector('.brand').getBoundingClientRect().right + 8;    // never over the site name
+      const zone = { left: Math.max(b.left + 8, brandEnd, b.right - Math.min(ZONE_W, b.width * 0.45)),   // phones: the right 45% only
+                    right: b.right - 8, top: b.top + 4, bottom: b.bottom + DROP };
+      let best = null, far = -1;
+      for (let i = 0; i < 24; i++) {     // try spots in the zone and keep the one farthest from the pointer
+        const x = zone.left + Math.random() * Math.max(0, zone.right - zone.left - r.width);
+        const y = zone.top + Math.random() * Math.max(0, zone.bottom - zone.top - r.height);
+        const d = Math.hypot(x + r.width / 2 - px, y + r.height / 2 - py);
+        if (d > far) { far = d; best = { x, y }; }
+      }
+      place(Math.round(best.x - home.left), Math.round(best.y - home.top));
+      // one attempt = one try, even if the mouse keeps brushing it while it slides away
+      const now = Date.now();
+      if (now - lastTry > 450) { lastTry = now; if (++tries >= TRIES) btn.classList.add('won'); }
+    }
+    const near = (e, gap) => {
+      const r = btn.getBoundingClientRect();
+      return e.clientX > r.left - gap && e.clientX < r.right + gap && e.clientY > r.top - gap && e.clientY < r.bottom + gap;
+    };
+    // a mouse gets within reach: dodge (each dodge counts as a try)
+    // after a click (e.g. you just switched back to light) it stays calm until the mouse has moved away from it
+    let armed = true;
+    document.addEventListener('pointermove', e => {
+      if (e.pointerType !== 'mouse') return;
+      if (!near(e, 28)) { armed = true; return; }
+      if (armed && !done()) flee(e.clientX, e.clientY);
+    });
+    // a tap or a very quick click also counts as a try: it jumps away and the press is ignored
+    let blocked = false;
+    btn.addEventListener('pointerdown', e => { blocked = !done(); if (blocked) { e.preventDefault(); flee(e.clientX, e.clientY); } });
+    btn.addEventListener('click', e => {
+      armed = false;
+      if (e.detail > 0 && blocked) { e.stopImmediatePropagation(); e.preventDefault(); return; }   // detail is 0 for Enter / Space
+      if (done()) setTimeout(() => { tries = 0; btn.classList.remove('won'); place(0, 0); }, 900);  // won: switch, go home, start over
+    }, true);
+    addEventListener('resize', () => place(0, 0));
+  })();
+
   function setLayout(v) {
     layout = v === 'list' ? 'list' : 'grid';
     try { localStorage.setItem('th-layout', layout); } catch (e) {}

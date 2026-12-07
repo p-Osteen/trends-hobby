@@ -21,15 +21,20 @@
   --focus:#8bb4ff; --accent:#f0485c;
 }
 /* theme switch in the header: one small button, sun in dark mode / moon in light mode */
-.theme-btn{flex:none;width:32px;height:32px;margin-left:var(--s4);border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--muted);cursor:pointer;display:grid;place-items:center;padding:0}
+.theme-btn{flex:none;width:44px;height:44px;margin-left:var(--s4);border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--muted);cursor:pointer;display:grid;place-items:center;padding:0}
 .theme-btn:hover{color:var(--ink);border-color:var(--line-2)}
-.theme-btn svg{display:block}
+.theme-btn svg{display:block;width:22px;height:22px}
+.theme-btn{position:relative;z-index:20;transition:transform 260ms cubic-bezier(.2,.9,.3,1.2),color 150ms,border-color 150ms}
+@media (prefers-reduced-motion: reduce){.theme-btn{transition:none}}
+.win-tip{position:absolute;top:calc(100% + 8px);right:0;white-space:nowrap;background:#fff;color:#1b1c1f;font:600 13px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:6px 10px;border-radius:8px;box-shadow:0 4px 14px rgba(0,0,0,.3);pointer-events:none;opacity:0;transform:translateY(-4px);transition:opacity 200ms,transform 200ms}
+.win-tip::before{content:'';position:absolute;bottom:100%;right:16px;border:6px solid transparent;border-bottom-color:#fff}
+.theme-btn.won .win-tip{opacity:1;transform:none}
 .theme-btn .i-sun{display:none}
 :root[data-theme="dark"] .theme-btn .i-sun{display:block}
 :root[data-theme="dark"] .theme-btn .i-moon{display:none}
 @media (max-width:720px){
   /* on phones the tabs take their own row, so the switch sits beside the site name */
-  .theme-btn{order:1;margin-left:auto;width:36px;height:36px}
+  .theme-btn{order:1;margin-left:auto;width:44px;height:44px}
   .tabs{order:2}
 }
 *{box-sizing:border-box}
@@ -55,7 +60,7 @@ html:has(dialog[open]){overflow:hidden}
 .tabs button.active{color:#fff;background:#2a2b30}
 .tcount{font-size:13px;color:#8d9096;font-variant-numeric:tabular-nums}
 .tabs button.active .tcount{color:#b5b7bc}
-.top .theme-btn{background:none;border-color:#33353a;color:#c4c6cb}
+.top .theme-btn{background:#1d1e22;border-color:#3a3c42;color:#e4e5e8;box-shadow:0 2px 8px rgba(0,0,0,.45)}   /* solid, so tabs never show through it */
 .top .theme-btn:hover{color:#fff;border-color:#55575d}
 .top :focus-visible{outline-color:#8bb4ff}
 
