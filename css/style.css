@@ -328,13 +328,6 @@ dialog{will-change:transform,opacity}
 .ownbtn.want[aria-pressed="true"]{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
 .ownbtn[aria-pressed="true"] svg{opacity:1}
 
-/* ---------- coming up ---------- */
-.upcoming{margin:var(--s5) 0 0}
-.upcoming h2{font-size:17px;letter-spacing:-.01em;margin:0 0 var(--s3);display:flex;align-items:baseline;gap:var(--s2)}
-.upcoming h2 small{font-weight:400;color:var(--muted);font-size:13px}
-.upcoming .vrow{scroll-snap-type:x proximity;padding-bottom:var(--s2)}
-.vcard.up{flex-basis:170px;scroll-snap-align:start}
-.vcard .when{position:absolute;left:4px;bottom:4px;height:20px;padding:0 7px;border-radius:var(--r-md);background:rgba(20,20,22,.78);color:#fff;font-size:11px;font-weight:700;display:inline-flex;align-items:center;letter-spacing:.01em}
 
 /* ---------- share ---------- */
 .dlg-tools{display:flex;gap:var(--s2);flex:none}
@@ -343,8 +336,6 @@ dialog{will-change:transform,opacity}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 @media (max-width:720px){
   .btn.icon.share{width:44px;height:44px}
-  .vcard.up{flex-basis:150px}
-  .upcoming{margin-top:var(--s4)}
 }
 
 /* Dark mode: product photos are shot on white, so dim them a touch to match the off-white tile

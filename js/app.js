@@ -305,43 +305,9 @@
     el.innerHTML = items.map(c => `<button type="button" class="stat ${c.cls}${c.on ? ' on' : ''}" data-act="stat" data-id="${c.id}" aria-pressed="${c.on}">
       <span class="stat-n">${c.n}</span><span class="stat-row"><span class="stat-k">${c.label}</span>${c.sub ? `<span class="stat-sub">${c.sub}</span>` : ''}</span></button>`).join('');
   }
-  // ---------- "Coming up": what's due this month and the next two, soonest first ----------
-  const pad2 = n => String(n).padStart(2, '0');
-  function renderUpcoming() {
-    const el = $('#upcoming'); if (!el) return;
-    if (filtering() || st.view !== 'releases') { el.classList.add('hidden'); el.innerHTML = ''; return; }   // stay out of the way while searching
-    const now = new Date(), today = `${now.getFullYear()}-${pad2(now.getMonth() + 1)}-${pad2(now.getDate())}`;
-    const m0 = today.slice(0, 7), endD = new Date(now.getFullYear(), now.getMonth() + 2, 1);
-    const m2 = `${endD.getFullYear()}-${pad2(endD.getMonth() + 1)}`;
-    const items = db.releases.map(r => {
-      const e = eventById(r.event) || {};
-      // an exclusive is "coming up" until its show ends; a regular car until its release month is over
-      const d = (e.start && (!r.release_date || r.release_date === e.start)) ? e.start : (r.release_date || e.start || '');
-      const k = sortKey(d), month = k.slice(0, 7);
-      if (!k || month < m0 || month > m2) return null;
-      if (e.end && e.end < today && r.type === 'Exclusive') return null;          // the show is over
-      if (r.status === 'released' && !(e.end && e.end >= today)) return null;
-      return { r, e, k, day: /^\d{4}-\d{2}-\d{2}$/.test(d) };
-    }).filter(Boolean).sort((a, b) => a.k.localeCompare(b.k) || codeCmp(a.r, b.r));
-    if (!items.length) { el.classList.add('hidden'); el.innerHTML = ''; return; }
-    const when = it => {
-      if (it.e.start && it.day && it.k === it.e.start) {                           // a show: its dates, or "Now on"
-        if (it.e.start <= today) return 'Now on';
-        const days = Math.round((new Date(it.e.start) - new Date(today)) / 864e5);
-        return days <= 7 ? (days <= 1 ? 'Tomorrow' : `In ${days} days`) : fmtDate(it.e.start, true);
-      }
-      return it.k.slice(0, 7) === m0 ? 'This month' : fmtDate(it.k.slice(0, 7), true);
-    };
-    el.classList.remove('hidden');
-    el.innerHTML = `<h2>Coming up <small>${items.length}</small></h2>
-      <div class="vrow">${items.map(it => `<button type="button" class="vcard up" data-act="openUp" data-id="${esc(it.r.id)}">
-        <span class="vimg">${it.r.image ? smallImg(it.r.image, '') : ''}${ownBadge(it.r)}<span class="when">${esc(when(it))}</span></span>
-        <span class="vname">${esc(it.r.name)}</span>
-        <span class="vmeta">${esc(it.r.type === 'Exclusive' ? eventName(it.r.event) : [it.r.sku, statusLabel(it.r.status)].filter(Boolean).join(' · '))}</span></button>`).join('')}</div>`;
-  }
   function updateClear() { $('#clearBtn').disabled = !filtering(); }
   function renderAll() {
-    renderStats(); renderUpcoming(); renderControls(); renderView(); writeHash(); updateClear();
+    renderStats(); renderControls(); renderView(); writeHash(); updateClear();
     $('#snap').textContent = (db.updated ? 'Updated ' + (fmtDate(parseDate(db.updated)) || db.updated) + ' · ' : '') + db.releases.length + ' releases';
   }
 
@@ -843,7 +809,6 @@
       case 'layout': setLayout(id); break;
       case 'theme': toggleTheme(); break;
       case 'openRel': openDetail(id, dlgSource); break;      // another version of the same casting, in the same popup
-      case 'openUp': openDetail(id, t); break;                 // from the "Coming up" strip
       case 'own': toggleOwn(id); break;
       case 'share': shareRelease(id); break;
       case 'top': window.scrollTo({ top: 0, behavior: reduceMotion() ? 'auto' : 'smooth' }); break;
@@ -939,7 +904,7 @@
   $('#clearBtn').onclick = clearFilters;
   // Search responds on the next frame, no artificial delay
   let qRaf = 0;
-  $('#q').addEventListener('input', e => { cancelAnimationFrame(qRaf); qRaf = requestAnimationFrame(() => { st.q = e.target.value; renderView(); writeHash(); updateClear(); renderStats(); renderUpcoming(); renderControls(); }); });
+  $('#q').addEventListener('input', e => { cancelAnimationFrame(qRaf); qRaf = requestAnimationFrame(() => { st.q = e.target.value; renderView(); writeHash(); updateClear(); renderStats(); renderControls(); }); });
   [['#basis', 'basis'], ['#fYear', 'year'], ['#fMonth', 'month'], ['#fType', 'type'], ['#fStatus', 'status'], ['#fEvent', 'event'], ['#fMake', 'make'], ['#fOwn', 'own'], ['#sort', 'sort']]
     .forEach(([sel, k]) => $(sel).addEventListener('change', e => { st[k] = e.target.value; renderAll(); }));
   const DEFAULTS = Object.assign({}, st);
