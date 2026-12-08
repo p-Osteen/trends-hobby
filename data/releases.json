@@ -91,9 +91,9 @@
     },
     {
       "id": "taipeitoyshow",
-      "name": "Taipei Toy Festival (TTF) 2026",
-      "dates": "8/October/2026 – 11/October/2026",
-      "location": "Huashan 1914 Creative Park, Taipei, Taiwan"
+      "name": "Taipei International Toy Show 2026",
+      "dates": "29/May/2026 – 1/June/2026",
+      "location": "Taipei, Taiwan"
     }
   ],
   "releases": [
@@ -542,8 +542,8 @@
       "make": "Lamborghini",
       "casting": "Temerario",
       "status": "released",
-      "release_date": "August/2026",
-      "description": "The Temerario in full Keith Haring style: sharp supercar lines covered in vibrant, playful graffiti. Released in August 2026 as a 2026 Taipei Toy Show / Taiwan Special exclusive.",
+      "release_date": "29/May/2026",
+      "description": "The Temerario in full Keith Haring style: sharp supercar lines covered in vibrant, playful graffiti. Debuted as an exclusive at the 2026 Taipei International Toy Show (29 May – 1 June 2026).",
       "images": [
         "img/releases/241082-G/1.webp"
       ]
