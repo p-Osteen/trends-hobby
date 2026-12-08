@@ -749,6 +749,7 @@
     },
     {
       "id": "EX-HKTS25-GT1",
+      "sku": "241085-A",
       "name": "Porsche 911 GT1 LM 1998 – Hong Kong ToyCar Salon 2025 Exclusive",
       "type": "Exclusive",
       "event": "hkts2025",
@@ -757,6 +758,9 @@
       "status": "released",
       "release_date": "August/2025",
       "images": [
+        "img/releases/EX-HKTS25-GT1/3.webp",
+        "img/releases/EX-HKTS25-GT1/4.webp",
+        "img/releases/EX-HKTS25-GT1/5.webp",
         "img/releases/EX-HKTS25-GT1/1.webp",
         "img/releases/EX-HKTS25-GT1/2.webp"
       ]
