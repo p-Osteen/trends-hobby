@@ -62,6 +62,12 @@
       "location": "Hangzhou International Expo Center (Phase II), Hangzhou, China"
     },
     {
+      "id": "tmcssg2025",
+      "name": "The Model Car Show (TMCS) Singapore 2025",
+      "dates": "13/September/2025 – 14/September/2025",
+      "location": "Suntec Convention Hall 403, Singapore"
+    },
+    {
       "id": "tmcssg2026",
       "name": "The Model Car Show (TMCS) Singapore 2026",
       "dates": "21/November/2026 – 22/November/2026",
@@ -159,6 +165,22 @@
       "po_date": "October/2025",
       "images": [
         "img/releases/241085-B/1.webp"
+      ]
+    },
+    {
+      "sku": "241090-A",
+      "name": "Porsche Cayenne Turbo GT Weissach – Bonnet Open (TMCS Singapore 2025)",
+      "type": "Exclusive",
+      "event": "tmcssg2025",
+      "make": "Porsche",
+      "casting": "Cayenne Turbo GT",
+      "status": "released",
+      "release_date": "13/September/2025",
+      "limited": "500 pcs",
+      "description": "Limited edition for The Model Car Show Singapore 2025: the Cayenne Turbo GT in dark blue with the Weissach package, gold wheels and an opening bonnet.",
+      "images": [
+        "img/releases/241090-A/1.webp",
+        "img/releases/241090-A/2.webp"
       ]
     },
     {
