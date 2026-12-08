@@ -5,7 +5,7 @@
   img/og/site.jpg            link-preview picture for the home page
 
 Only missing or out-of-date files are made. Run locally with:  python tools/make_thumbs.py
-GitHub runs it automatically before publishing.
+It runs automatically before each commit when data or photos change (.githooks/pre-commit).
 """
 import json
 import os
@@ -21,7 +21,7 @@ THUMB_W = 480
 OG_W, OG_H = 1200, 630
 
 
-FORCE = os.environ.get("FORCE") == "1"   # GitHub sets this: checked-out files all share one timestamp
+FORCE = os.environ.get("FORCE") == "1"   # FORCE=1 rebuilds everything
 
 
 def stale(src, dst):

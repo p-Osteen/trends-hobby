@@ -1,0 +1,31 @@
+#!/bin/sh
+# Runs on your computer before every commit (nothing runs on GitHub).
+#  1. Checks data/releases.json. If something is wrong, the commit is stopped and the problems are listed.
+#  2. If the data or photos changed: rebuilds the small card photos, link previews and share pages
+#     and adds them to the same commit.
+# Turn it on once per computer:  git config core.hooksPath .githooks
+# Skip it for one commit (not recommended):  git commit --no-verify
+
+cd "$(git rev-parse --show-toplevel)" || exit 1
+
+node tools/check-data.mjs || {
+  echo ""
+  echo "Commit stopped: fix the problems above in data/releases.json, then commit again."
+  exit 1
+}
+
+if git diff --cached --name-only | grep -qE '^(data/|img/releases/)'; then
+  PY=""
+  for c in python py python3; do
+    if command -v "$c" >/dev/null 2>&1 && "$c" -c "import PIL" >/dev/null 2>&1; then PY="$c"; break; fi
+  done
+  if [ -n "$PY" ]; then
+    "$PY" tools/make_thumbs.py || exit 1
+  else
+    echo "Note: Python with Pillow not found, so card photos and link previews were not updated."
+    echo "      Install with:  pip install pillow"
+  fi
+  node tools/build.mjs || exit 1
+  git add img/thumbs img/og r sitemap.xml robots.txt
+fi
+exit 0

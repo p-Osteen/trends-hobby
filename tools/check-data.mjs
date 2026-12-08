@@ -1,6 +1,6 @@
 // Checks data/releases.json before it goes live.
 // Run locally with:  node tools/check-data.mjs
-// GitHub runs it on every push; if it finds a problem the site is not published.
+// Runs automatically before each commit (.githooks/pre-commit); a problem stops the commit.
 import { readFileSync, existsSync } from 'node:fs';
 
 const FILE = 'data/releases.json';
@@ -74,7 +74,7 @@ releases.forEach((r, i) => {
 if (problems.length) {
   console.error(`✗ ${problems.length} problem${problems.length > 1 ? 's' : ''} in ${FILE}:`);
   problems.forEach(p => console.error('  - ' + p));
-  console.error('\nFix these and push again. The live site keeps the last good version until then.');
+  console.error('\nFix these in data/releases.json and try again.');
   process.exit(1);
 }
 console.log(`✓ ${FILE} looks good: ${releases.length} releases, ${events.length} events.`);

@@ -2,7 +2,7 @@
 // Chat apps (WhatsApp, Instagram, X, Facebook...) read these to show the car's photo, name and details
 // when a link is shared; people who open the link are sent straight to that release on the wiki.
 // Also writes sitemap.xml so search engines can find every release.
-// Run locally with:  node tools/build.mjs      (GitHub runs it automatically before publishing)
+// Run locally with:  node tools/build.mjs      (runs automatically before each commit: .githooks/pre-commit)
 import { readFileSync, writeFileSync, mkdirSync, rmSync, existsSync } from 'node:fs';
 
 const SITE = (process.env.SITE_URL || 'https://p-osteen.github.io/trends-hobby/').replace(/\/?$/, '/');
