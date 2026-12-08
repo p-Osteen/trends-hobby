@@ -97,7 +97,19 @@
   try { if (localStorage.getItem('th-layout') === 'list') layout = 'list'; } catch (e) {}
 
   // ---------- state ----------
-  const st = { view: 'releases', q: '', basis: 'release', year: '', month: '', type: '', status: '', event: '', make: '', sort: 'desc' };
+  const st = { view: 'releases', q: '', basis: 'release', year: '', month: '', type: '', status: '', event: '', make: '', own: '', sort: 'desc' };
+
+  // ---------- my collection: "have" / "want", saved on this device only ----------
+  const COLL_KEY = 'th-collection';
+  let coll = {};
+  try { coll = JSON.parse(localStorage.getItem(COLL_KEY) || '{}') || {}; } catch (e) { coll = {}; }
+  const ownOf = r => coll[r.id] || '';
+  function setOwn(id, v) {
+    if (coll[id] === v) delete coll[id]; else coll[id] = v;     // pressing the active choice again clears it
+    try { localStorage.setItem(COLL_KEY, JSON.stringify(coll)); } catch (e) {}
+  }
+  const OWN_LABELS = { have: 'Have', want: 'Want', missing: "Don't have" };
+  const collCount = v => db.releases.filter(r => v === 'missing' ? ownOf(r) !== 'have' : ownOf(r) === v).length;
   function readHash() {
     const p = new URLSearchParams(location.hash.slice(1));
     for (const k of Object.keys(st)) if (p.has(k)) st[k] = p.get(k);
@@ -107,6 +119,7 @@
     if (!['desc', 'asc', 'sku'].includes(st.sort)) st.sort = 'desc';
     if (st.type && !['Regular', 'Exclusive'].includes(st.type)) st.type = '';
     if (st.status && !STATUSES.includes(st.status)) st.status = '';
+    if (st.own && !OWN_LABELS[st.own]) st.own = '';
   }
   function writeHash() {
     const p = new URLSearchParams();
@@ -119,12 +132,17 @@
 
   // ---------- filtering + sorting ----------
   const dateOf = r => st.basis === 'po' ? r.po_date : r.release_date;
+  // Search folding: ignore case and accents (huracan = Huracán, dore = Doré) and treat × – ' variants as plain characters
+  const fold = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '')
+    .replace(/[×✕]/g, 'x').replace(/[–—]/g, '-').replace(/[‘’`´]/g, "'").toLowerCase();
+  const hayCache = new WeakMap();
   function matches(r, ignoreType) {
     if (st.q) {
-      const q = st.q.toLowerCase().trim(), qc = normCode(st.q);
-      const hay = [r.name, r.casting, r.make, eventName(r.event), r.limited].join(' ').toLowerCase();
+      const q = fold(st.q).trim(), qc = normCode(st.q);
+      let hay = hayCache.get(r);
+      if (hay == null) { hay = fold([r.name, r.casting, r.make, eventName(r.event), r.limited, r.sku].join(' ')); hayCache.set(r, hay); }
       const codeHit = qc.length >= 3 && (normCode(r.sku).includes(qc) || normCode(r.id).includes(qc));
-      if (!codeHit && !q.split(/\s+/).every(w => hay.includes(w))) return false;
+      if (!codeHit && !q.split(/\s+/).filter(Boolean).every(w => hay.includes(w))) return false;
     }
     const d = dateOf(r) || '';
     if (st.year && d.slice(0, 4) !== st.year) return false;
@@ -133,6 +151,7 @@
     if (st.status && r.status !== st.status) return false;
     if (st.event && r.event !== st.event) return false;
     if (st.make && r.make !== st.make) return false;
+    if (st.own === 'missing' ? ownOf(r) === 'have' : st.own && ownOf(r) !== st.own) return false;
     return true;
   }
   // Month a release is shown under: chosen date, else the other date, else (exclusives) the event's first day
@@ -175,11 +194,12 @@
     fillSelect($('#fMonth'), MONTHS.map((m, i) => [String(i + 1).padStart(2, '0'), m]), st.month, 'All');
     fillSelect($('#fEvent'), db.events.slice().sort((a, b) => (a.start || '9999').localeCompare(b.start || '9999') || a.name.localeCompare(b.name)).map(e => [e.id, e.name]), st.event, 'All events');
     fillSelect($('#fMake'), [...new Set(db.releases.map(r => r.make).filter(Boolean))].sort().map(m => [m, m]), st.make, 'All');
+    fillSelect($('#fOwn'), Object.entries(OWN_LABELS).map(([v, l]) => [v, `${l} (${collCount(v)})`]), st.own, 'All');
     if ($('#q').value !== st.q) $('#q').value = st.q; $('#basis').value = st.basis; $('#fType').value = st.type;
     $('#fStatus').value = st.status; $('#sort').value = st.sort;
     $('#fType').closest('label').classList.toggle('hidden', st.view !== 'releases');
     document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('active', b.dataset.view === st.view));
-    const n = ['year', 'month', 'type', 'status', 'event', 'make'].filter(k => st[k]).length;
+    const n = ['year', 'month', 'type', 'status', 'event', 'make', 'own'].filter(k => st[k]).length;
     $('#filtersLbl').innerHTML = n ? `Filters <span class="nbadge">${n}</span>` : 'Filters';
     $('#filtersBtn').classList.toggle('has', n > 0);
     // tab counts follow the current search/filters, so you can see where matches are before switching
@@ -191,9 +211,10 @@
     renderChips();
   }
   // Active filters as removable chips, so the state is visible even with the filter panel closed
-  const CHIP_LABELS = { q: 'Search', year: 'Year', month: 'Month', type: 'Type', status: 'Status', event: 'Event', make: 'Make' };
+  const CHIP_LABELS = { q: 'Search', year: 'Year', month: 'Month', type: 'Type', status: 'Status', event: 'Event', make: 'Make', own: 'My collection' };
   function chipValue(k) {
     const v = st[k];
+    if (k === 'own') return OWN_LABELS[v] || v;
     if (k === 'month') return MONTHS[+v - 1] || v;
     if (k === 'status') return statusLabel(v);
     if (k === 'event') return eventName(v);
@@ -208,14 +229,20 @@
       + (keys.length > 1 ? `<button type="button" class="chip-clear" data-act="clear">Clear all</button>` : '');
   }
 
+  // Small card-size copies of the photos (img/thumbs/…) so phones load far less; the full photo is used in the gallery.
+  // If a small copy is missing, the full photo loads instead.
+  const thumbOf = u => /^img\/releases\//.test(u || '') ? u.replace(/^img\/releases\//, 'img/thumbs/') : u;
+  const smallImg = (u, alt, extra = '') => `<img loading="lazy" decoding="async" referrerpolicy="no-referrer" src="${esc(thumbOf(u))}" data-full="${esc(u)}" alt="${esc(alt)}" ${extra} onload="this.classList.add('in')" onerror="if(!this.dataset.tried&&this.dataset.full!==this.getAttribute('src')){this.dataset.tried=1;this.src=this.dataset.full}else{this.replaceWith(Object.assign(document.createElement('div'),{className:'noimg',textContent:'Image unavailable'}))}">`;
+  const OWN_ICON = { have: '<svg width="11" height="11" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+                     want: '<svg width="11" height="11" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14s-5.5-3.3-5.5-7.2A3 3 0 0 1 8 4.6a3 3 0 0 1 5.5 2.2C13.5 10.7 8 14 8 14Z" fill="currentColor"/></svg>' };
+  const ownBadge = r => { const o = ownOf(r); return o ? `<span class="obadge ${o}">${OWN_ICON[o]}${OWN_LABELS[o]}</span>` : ''; };
   function card(r) {
     const evTxt = r.event ? '★ ' + eventName(r.event) + (r.limited ? ' · ' + r.limited : '') : '';
-    const img = r.image
-      ? `<img loading="lazy" decoding="async" referrerpolicy="no-referrer" src="${esc(r.image)}" alt="${esc(r.name)}" onload="this.classList.add('in')" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'noimg',textContent:'Image unavailable'}))">`
-      : `<div class="noimg">No image yet</div>`;
+    const img = r.image ? smallImg(r.image, r.name) : `<div class="noimg">No image yet</div>`;
     const delayed = r.delayed && r.status !== 'released' ? '<span class="pill delayed">Delayed</span>' : '';
-    return `<article class="card${r.type === 'Exclusive' ? ' exc' : ''}" data-id="${esc(r.id)}" tabindex="0" role="button" aria-label="${esc(r.name)}, ${esc(r.type)}, ${esc(statusLabel(r.status))}">
-      <div class="thumb">${img}<span class="tbadge ${r.type === 'Exclusive' ? 'exc' : 'reg'}">${esc(r.type)}</span>${r.images.length > 1 ? `<span class="pcount" aria-label="${r.images.length} photos"><svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 2 4.3 3.5H2.5A1.5 1.5 0 0 0 1 5v7.5A1.5 1.5 0 0 0 2.5 14h11a1.5 1.5 0 0 0 1.5-1.5V5a1.5 1.5 0 0 0-1.5-1.5h-1.8L10.5 2h-5ZM8 5.5a3 3 0 1 1 0 6 3 3 0 0 1 0-6Z" fill="currentColor"/></svg>${r.images.length}</span>` : ''}</div>
+    const o = ownOf(r);
+    return `<article class="card${r.type === 'Exclusive' ? ' exc' : ''}" data-id="${esc(r.id)}" tabindex="0" role="button" aria-label="${esc(r.name)}, ${esc(r.type)}, ${esc(statusLabel(r.status))}${o ? ', ' + (o === 'have' ? 'in your collection' : 'on your wishlist') : ''}">
+      <div class="thumb">${img}${ownBadge(r)}<span class="tbadge ${r.type === 'Exclusive' ? 'exc' : 'reg'}">${esc(r.type)}</span>${r.images.length > 1 ? `<span class="pcount" aria-label="${r.images.length} photos"><svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 2 4.3 3.5H2.5A1.5 1.5 0 0 0 1 5v7.5A1.5 1.5 0 0 0 2.5 14h11a1.5 1.5 0 0 0 1.5-1.5V5a1.5 1.5 0 0 0-1.5-1.5h-1.8L10.5 2h-5ZM8 5.5a3 3 0 1 1 0 6 3 3 0 0 1 0-6Z" fill="currentColor"/></svg>${r.images.length}</span>` : ''}</div>
       <div class="cbody">
         <div class="pills"><span class="pill st ${esc(r.status)}"><i></i>${esc(statusLabel(r.status))}</span>${delayed}</div>
         <h3 title="${esc(r.name)}">${esc(r.name)}</h3>
@@ -251,7 +278,7 @@
     sel.disabled = groups.length < 2;
   }
 
-  const filtering = () => !!(st.q || ['year', 'month', 'type', 'status', 'event', 'make'].some(k => st[k]));
+  const filtering = () => !!(st.q || ['year', 'month', 'type', 'status', 'event', 'make', 'own'].some(k => st[k]));
   function renderView() {
     const forceType = st.view === 'regular' ? 'Regular' : st.view === 'exclusive' ? 'Exclusive' : null;
     const scope = db.releases.filter(r => !forceType || r.type === forceType);
@@ -270,7 +297,7 @@
     const rel = db.releases.filter(r => r.status === 'released').length;
     // four cards: a big number, a label and a short note; each one filters the list
     const items = [
-      { id: 'all', cls: 'all', n: total, label: 'Total releases', sub: `${castings} castings`, on: false },   // neutral: it's the overview, never an active filter
+      { id: 'all', cls: 'all', n: total, label: 'Total releases', sub: `${castings} castings${collCount('have') ? ` · ${collCount('have')} owned` : ''}`, on: false },   // neutral: it's the overview, never an active filter
       { id: 'po', cls: 'po', n: po, label: 'Pre-orders', sub: '', on: st.status === 'preorder' },
       { id: 'exc', cls: 'exc', n: exc, label: 'Exclusives', sub: 'Event only', on: st.view === 'exclusive' || st.type === 'Exclusive' },
       { id: 'rel', cls: 'rel', n: rel, label: 'Released', sub: 'Out now', on: st.status === 'released' }
@@ -278,9 +305,43 @@
     el.innerHTML = items.map(c => `<button type="button" class="stat ${c.cls}${c.on ? ' on' : ''}" data-act="stat" data-id="${c.id}" aria-pressed="${c.on}">
       <span class="stat-n">${c.n}</span><span class="stat-row"><span class="stat-k">${c.label}</span>${c.sub ? `<span class="stat-sub">${c.sub}</span>` : ''}</span></button>`).join('');
   }
+  // ---------- "Coming up": what's due this month and the next two, soonest first ----------
+  const pad2 = n => String(n).padStart(2, '0');
+  function renderUpcoming() {
+    const el = $('#upcoming'); if (!el) return;
+    if (filtering() || st.view !== 'releases') { el.classList.add('hidden'); el.innerHTML = ''; return; }   // stay out of the way while searching
+    const now = new Date(), today = `${now.getFullYear()}-${pad2(now.getMonth() + 1)}-${pad2(now.getDate())}`;
+    const m0 = today.slice(0, 7), endD = new Date(now.getFullYear(), now.getMonth() + 2, 1);
+    const m2 = `${endD.getFullYear()}-${pad2(endD.getMonth() + 1)}`;
+    const items = db.releases.map(r => {
+      const e = eventById(r.event) || {};
+      // an exclusive is "coming up" until its show ends; a regular car until its release month is over
+      const d = (e.start && (!r.release_date || r.release_date === e.start)) ? e.start : (r.release_date || e.start || '');
+      const k = sortKey(d), month = k.slice(0, 7);
+      if (!k || month < m0 || month > m2) return null;
+      if (e.end && e.end < today && r.type === 'Exclusive') return null;          // the show is over
+      if (r.status === 'released' && !(e.end && e.end >= today)) return null;
+      return { r, e, k, day: /^\d{4}-\d{2}-\d{2}$/.test(d) };
+    }).filter(Boolean).sort((a, b) => a.k.localeCompare(b.k) || codeCmp(a.r, b.r));
+    if (!items.length) { el.classList.add('hidden'); el.innerHTML = ''; return; }
+    const when = it => {
+      if (it.e.start && it.day && it.k === it.e.start) {                           // a show: its dates, or "Now on"
+        if (it.e.start <= today) return 'Now on';
+        const days = Math.round((new Date(it.e.start) - new Date(today)) / 864e5);
+        return days <= 7 ? (days <= 1 ? 'Tomorrow' : `In ${days} days`) : fmtDate(it.e.start, true);
+      }
+      return it.k.slice(0, 7) === m0 ? 'This month' : fmtDate(it.k.slice(0, 7), true);
+    };
+    el.classList.remove('hidden');
+    el.innerHTML = `<h2>Coming up <small>${items.length}</small></h2>
+      <div class="vrow">${items.map(it => `<button type="button" class="vcard up" data-act="openUp" data-id="${esc(it.r.id)}">
+        <span class="vimg">${it.r.image ? smallImg(it.r.image, '') : ''}${ownBadge(it.r)}<span class="when">${esc(when(it))}</span></span>
+        <span class="vname">${esc(it.r.name)}</span>
+        <span class="vmeta">${esc(it.r.type === 'Exclusive' ? eventName(it.r.event) : [it.r.sku, statusLabel(it.r.status)].filter(Boolean).join(' · '))}</span></button>`).join('')}</div>`;
+  }
   function updateClear() { $('#clearBtn').disabled = !filtering(); }
   function renderAll() {
-    renderStats(); renderControls(); renderView(); writeHash(); updateClear();
+    renderStats(); renderUpcoming(); renderControls(); renderView(); writeHash(); updateClear();
     $('#snap').textContent = (db.updated ? 'Updated ' + (fmtDate(parseDate(db.updated)) || db.updated) + ' · ' : '') + db.releases.length + ' releases';
   }
 
@@ -322,7 +383,7 @@
         ${many ? `<button type="button" class="gnav prev off" data-act="gStep" data-id="-1" aria-label="Previous photo" tabindex="-1">${ICON_PREV}</button><button type="button" class="gnav next" data-act="gStep" data-id="1" aria-label="Next photo">${ICON_NEXT}</button><span class="gpos" id="gPos" aria-live="polite">1 / ${imgs.length}</span>` : ''}
         <button type="button" class="gzoom" data-act="zoom" aria-label="Zoom photo"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 1.5a5 5 0 1 0 3.1 8.9l3.5 3.5 1.1-1.1-3.5-3.5A5 5 0 0 0 6.5 1.5Zm0 1.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7ZM5.75 4.5v1.25H4.5v1.5h1.25V8.5h1.5V7.25H8.5v-1.5H7.25V4.5Z" fill="currentColor"/></svg></button>
       </div>
-      ${many ? `<div class="gthumbs">${imgs.map((u, i) => `<button type="button" class="gthumb${i ? '' : ' on'}" data-act="gPick" data-id="${i}" aria-label="Show photo ${i + 1}"><img referrerpolicy="no-referrer" loading="lazy" decoding="async" src="${esc(u)}" alt="" onload="this.classList.add('in')"></button>`).join('')}</div>` : ''}
+      ${many ? `<div class="gthumbs">${imgs.map((u, i) => `<button type="button" class="gthumb${i ? '' : ' on'}" data-act="gPick" data-id="${i}" aria-label="Show photo ${i + 1}">${smallImg(u, '')}</button>`).join('')}</div>` : ''}
     </div>`;
   }
   function initGallery() {
@@ -633,6 +694,53 @@
     history.replaceState(null, '', h ? '#' + h : location.pathname + location.search);
   }
   const releaseParam = () => new URLSearchParams(location.hash.slice(1)).get('r');
+  const ICON_SHARE = '<svg width="17" height="17" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 11.5V2.5M5.5 6 9 2.5 12.5 6M4 9.5v5.5h10V9.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  // "I have it" / "Want it" — a two-choice toggle; pressing the active one again clears it
+  function ownControls(r) {
+    const o = ownOf(r);
+    return `<div class="own-row" role="group" aria-label="My collection">
+      <button type="button" class="ownbtn have" data-act="own" data-id="have" aria-pressed="${o === 'have'}">${OWN_ICON.have}<span>${o === 'have' ? 'In my collection' : 'I have it'}</span></button>
+      <button type="button" class="ownbtn want" data-act="own" data-id="want" aria-pressed="${o === 'want'}">${OWN_ICON.want}<span>${o === 'want' ? 'On my wishlist' : 'Want it'}</span></button>
+    </div>`;
+  }
+  let openId = null;
+  function toggleOwn(v) {
+    const r = db.releases.find(x => x.id === openId); if (!r) return;
+    setOwn(r.id, v);
+    const row = dlg.querySelector('.own-row'); if (row) row.outerHTML = ownControls(r);
+    // update this car's card in place (keeps the popup's way back to it), then the counts
+    const c = document.querySelector(`.card[data-id="${CSS.escape(r.id)}"]`);
+    if (c) { const old = c.querySelector('.obadge'); if (old) old.remove(); const b = ownBadge(r); if (b) c.querySelector('.thumb img, .thumb .noimg').insertAdjacentHTML('afterend', b); }
+    renderStats(); renderControls();
+    if (st.own) renderView();                                   // the list itself depends on the collection
+    const btn = dlg.querySelector(`.ownbtn.${v}`); if (btn) btn.focus({ preventScroll: true });
+  }
+  // Share: the phone's share sheet where available, otherwise copy the link
+  const siteBase = () => location.href.split('#')[0].split('?')[0].replace(/[^/]*$/, '');
+  // the share page (with photo preview) if it has been built, otherwise a plain link to the release
+  async function shareUrl(id) {
+    const page = new URL(`r/${encodeURIComponent(id)}/`, siteBase()).href;
+    try { const res = await fetch(page, { method: 'HEAD', cache: 'no-store' }); if (res.ok) return page; } catch (e) {}
+    return `${siteBase()}#r=${encodeURIComponent(id)}`;
+  }
+  // worked out when the popup opens, so the tap on Share can open the share sheet straight away (iPhone requires that)
+  const shareCache = {};
+  const prepareShare = id => { if (!shareCache[id]) shareUrl(id).then(u => { shareCache[id] = u; }); };
+  function shareRelease(id) {
+    const r = db.releases.find(x => x.id === id); if (!r) return;
+    const url = shareCache[id] || `${siteBase()}#r=${encodeURIComponent(id)}`, title = r.name;
+    if (navigator.share) { navigator.share({ title, text: `${title} — Trends Hobby Wiki`, url }).catch(() => {}); return; }
+    const done = ok => toast(ok ? 'Link copied' : url);
+    if (navigator.clipboard) navigator.clipboard.writeText(url).then(() => done(true), () => done(false)); else done(false);
+  }
+  let toastT = 0;
+  function toast(msg) {
+    let t = $('#toast');
+    if (!t) { t = Object.assign(document.createElement('div'), { id: 'toast', className: 'toast' }); t.setAttribute('role', 'status'); (dlg.open ? dlg : document.body).appendChild(t); }
+    else if (dlg.open && t.parentElement !== dlg) dlg.appendChild(t);
+    t.textContent = msg; t.classList.add('on');
+    clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 1800);
+  }
   function openDetail(id, source) {
     const r = db.releases.find(x => x.id === id); if (!r) return;
     closing = false;
@@ -642,7 +750,7 @@
     const others = r.casting ? sorted(db.releases.filter(x => x.casting === r.casting && x.id !== r.id)) : [];
     const versions = others.length ? `<section class="versions"><h3>Other versions of the ${esc(r.casting)} <small>${others.length}</small></h3>
       <div class="vrow">${others.map(x => `<button type="button" class="vcard" data-act="openRel" data-id="${esc(x.id)}">
-        <span class="vimg">${x.image ? `<img loading="lazy" decoding="async" referrerpolicy="no-referrer" src="${esc(x.image)}" alt="" onload="this.classList.add('in')" onerror="this.remove()">` : ''}</span>
+        <span class="vimg">${x.image ? smallImg(x.image, '') : ''}${ownBadge(x)}</span>
         <span class="vname">${esc(x.name.replace(new RegExp('^' + (x.make || '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\s+'), ''))}</span>
         <span class="vmeta">${esc([x.sku, x.type === 'Exclusive' ? 'Exclusive' : '', statusLabel(x.status)].filter(Boolean).join(' · '))}</span></button>`).join('')}</div></section>` : '';
     $('#dlgBody').innerHTML = `
@@ -651,10 +759,13 @@
           <p class="crumb">${r.sku ? `<code>${esc(r.sku)}</code> · ` : ''}${esc(r.make || '')}${r.casting ? ` › ${esc(r.casting)}` : ''}</p>
           <h2>${esc(r.name)}</h2>
         </div>
-        <button type="button" class="btn sm icon close" data-act="close" aria-label="Close">${ICON_X}</button></div>
+        <div class="dlg-tools">
+          <button type="button" class="btn sm icon share" data-act="share" data-id="${esc(r.id)}" aria-label="Share this release" title="Share">${ICON_SHARE}</button>
+          <button type="button" class="btn sm icon close" data-act="close" aria-label="Close">${ICON_X}</button>
+        </div></div>
       <div class="dlg-main">
         <div>${gallery(r)}${r.description ? `<p class="desc">${esc(r.description)}</p>` : ''}</div>
-        <div><dl class="kv">
+        <div>${ownControls(r)}<dl class="kv">
           <dt>Product code</dt><dd class="sku">${esc(r.sku || '—')}</dd>
           ${r.packaging ? `<dt>Packaging</dt><dd>${esc(r.packaging)}</dd>` : ''}
           ${r.chase && !/^no$/i.test(r.chase) ? `<dt>Chase chance</dt><dd>${esc(r.chase)}</dd>` : ''}
@@ -668,6 +779,8 @@
         </dl></div>
       </div>${versions}`;
     setReleaseParam(r.id);
+    openId = r.id;
+    prepareShare(r.id);
     dlg._off = 0; dlg.style.transform = '';
     const body = $('#dlgBody');
     body.removeAttribute('tabindex');                // so the dialog's own first focus goes to Close
@@ -730,6 +843,9 @@
       case 'layout': setLayout(id); break;
       case 'theme': toggleTheme(); break;
       case 'openRel': openDetail(id, dlgSource); break;      // another version of the same casting, in the same popup
+      case 'openUp': openDetail(id, t); break;                 // from the "Coming up" strip
+      case 'own': toggleOwn(id); break;
+      case 'share': shareRelease(id); break;
       case 'top': window.scrollTo({ top: 0, behavior: reduceMotion() ? 'auto' : 'smooth' }); break;
       case 'gPick': goTo(+id); break;
       case 'gStep': if (G) goTo(G.index + (+id)); break;
@@ -807,7 +923,7 @@
     if (e.key === 'ArrowRight') { goTo(G.index + 1); e.preventDefault(); }
     if (e.key === 'ArrowLeft') { goTo(G.index - 1); e.preventDefault(); }
   });
-  function clearFilters() { Object.assign(st, { q: '', year: '', month: '', type: '', status: '', event: '', make: '' }); renderAll(); }
+  function clearFilters() { Object.assign(st, { q: '', year: '', month: '', type: '', status: '', event: '', make: '', own: '' }); renderAll(); }
   function pickStat(id) {
     if (id === 'all') { st.view = 'releases'; return clearFilters(); }
     if (id === 'exc') {
@@ -823,8 +939,8 @@
   $('#clearBtn').onclick = clearFilters;
   // Search responds on the next frame, no artificial delay
   let qRaf = 0;
-  $('#q').addEventListener('input', e => { cancelAnimationFrame(qRaf); qRaf = requestAnimationFrame(() => { st.q = e.target.value; renderView(); writeHash(); updateClear(); renderStats(); renderControls(); }); });
-  [['#basis', 'basis'], ['#fYear', 'year'], ['#fMonth', 'month'], ['#fType', 'type'], ['#fStatus', 'status'], ['#fEvent', 'event'], ['#fMake', 'make'], ['#sort', 'sort']]
+  $('#q').addEventListener('input', e => { cancelAnimationFrame(qRaf); qRaf = requestAnimationFrame(() => { st.q = e.target.value; renderView(); writeHash(); updateClear(); renderStats(); renderUpcoming(); renderControls(); }); });
+  [['#basis', 'basis'], ['#fYear', 'year'], ['#fMonth', 'month'], ['#fType', 'type'], ['#fStatus', 'status'], ['#fEvent', 'event'], ['#fMake', 'make'], ['#fOwn', 'own'], ['#sort', 'sort']]
     .forEach(([sel, k]) => $(sel).addEventListener('change', e => { st[k] = e.target.value; renderAll(); }));
   const DEFAULTS = Object.assign({}, st);
   window.addEventListener('hashchange', () => {
@@ -850,6 +966,11 @@
   const narrow = matchMedia('(max-width: 720px)');
   const setPlaceholder = () => { $('#q').placeholder = narrow.matches ? 'Search' : 'Search name, casting or code'; };
   setPlaceholder(); narrow.addEventListener('change', setPlaceholder);
+
+  // ---------- installable app + offline (not when opened straight from disk) ----------
+  if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+    addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+  }
 
   // ---------- start ----------
   fetch(DATA_URL, { cache: 'no-cache' })

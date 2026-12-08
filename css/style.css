@@ -311,6 +311,42 @@ dialog{will-change:transform,opacity}
 /* the popup body takes focus on pointer open, so no ring flashes around the close button */
 #dlgBody:focus{outline:none}
 
+/* ---------- my collection ---------- */
+/* "Have" / "Want" tag on a photo (top-right; the type badge is top-left, photo count bottom-right) */
+.obadge{position:absolute;top:var(--s2);right:var(--s2);z-index:2;height:20px;padding:0 7px 0 5px;border-radius:var(--r-md);font-size:11px;font-weight:700;display:inline-flex;align-items:center;gap:4px;pointer-events:none}
+.obadge.have{background:#1d7a46;color:#fff}
+.obadge.want{background:#fff;color:#b3261e;border:1px solid #efb8b3}
+.vimg{position:relative}
+.vimg .obadge{top:4px;right:4px;height:18px;font-size:10px}
+/* the toggle pair in the popup */
+.own-row{display:grid;grid-template-columns:1fr 1fr;gap:var(--s2);margin:0 0 var(--s4)}
+.ownbtn{height:40px;display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);border-radius:var(--r-md);background:var(--panel);color:var(--ink);font:inherit;font-size:14px;font-weight:600;cursor:pointer;transition:transform 100ms ease-out,background-color 150ms,border-color 150ms,color 150ms;-webkit-tap-highlight-color:transparent}
+.ownbtn:hover{border-color:var(--line-2)}
+.ownbtn:active{transform:scale(.97)}
+.ownbtn svg{opacity:.55}
+.ownbtn.have[aria-pressed="true"]{background:#1d7a46;border-color:#1d7a46;color:#fff}
+.ownbtn.want[aria-pressed="true"]{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
+.ownbtn[aria-pressed="true"] svg{opacity:1}
+
+/* ---------- coming up ---------- */
+.upcoming{margin:var(--s5) 0 0}
+.upcoming h2{font-size:17px;letter-spacing:-.01em;margin:0 0 var(--s3);display:flex;align-items:baseline;gap:var(--s2)}
+.upcoming h2 small{font-weight:400;color:var(--muted);font-size:13px}
+.upcoming .vrow{scroll-snap-type:x proximity;padding-bottom:var(--s2)}
+.vcard.up{flex-basis:170px;scroll-snap-align:start}
+.vcard .when{position:absolute;left:4px;bottom:4px;height:20px;padding:0 7px;border-radius:var(--r-md);background:rgba(20,20,22,.78);color:#fff;font-size:11px;font-weight:700;display:inline-flex;align-items:center;letter-spacing:.01em}
+
+/* ---------- share ---------- */
+.dlg-tools{display:flex;gap:var(--s2);flex:none}
+.btn.icon.share{width:36px;height:36px}
+.toast{position:fixed;left:50%;bottom:max(var(--s5),env(safe-area-inset-bottom));transform:translate(-50%,8px);background:#1b1c1f;color:#fff;font-size:14px;font-weight:600;padding:10px 16px;border-radius:var(--r-lg);box-shadow:0 8px 24px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity 180ms ease-out,transform 220ms cubic-bezier(.2,.9,.25,1);z-index:50}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (max-width:720px){
+  .btn.icon.share{width:44px;height:44px}
+  .vcard.up{flex-basis:150px}
+  .upcoming{margin-top:var(--s4)}
+}
+
 /* Dark mode: product photos are shot on white, so dim them a touch to match the off-white tile
    (no glare against the dark page). Full-screen zoom keeps full brightness for inspecting detail. */
 :root[data-theme="dark"] .thumb img,

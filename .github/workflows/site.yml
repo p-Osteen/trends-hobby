@@ -1,0 +1,62 @@
+# On every push: check data/releases.json, then (only if it passes) build the small photos and
+# share pages and publish the site to GitHub Pages. A problem in the data stops the publish,
+# so the live site keeps the last good version; GitHub emails you the list of problems.
+name: Check data and publish
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Check releases.json
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node tools/check-data.mjs
+
+  publish:
+    name: Build and publish
+    needs: check
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pillow
+      - name: Small photos and link previews
+        run: python tools/make_thumbs.py
+        env:
+          FORCE: '1'
+      - name: Share pages and sitemap
+        run: node tools/build.mjs
+        env:
+          SITE_URL: https://p-osteen.github.io/trends-hobby/
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -10,6 +10,21 @@
 <!-- SVG icon works in every browser; the JPEG XL logo only displays in Safari -->
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23c8102e'/%3E%3Ctext x='32' y='42' font-family='Arial,Helvetica,sans-serif' font-size='28' font-weight='800' text-anchor='middle' fill='%23fff'%3ETH%3C/text%3E%3C/svg%3E">
 <link rel="icon" type="image/jxl" href="img/th_logo.jxl">
+<!-- installable app (Add to Home Screen) -->
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="img/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="TH Wiki">
+<!-- link previews when the site is shared (each release has its own page under r/) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Trends Hobby Wiki">
+<meta property="og:title" content="Trends Hobby Wiki — 1:64 Release Database">
+<meta property="og:description" content="Every Trends Hobby 1:64 release: regular line and event exclusives, with pre-order and release dates and photos.">
+<meta property="og:url" content="https://p-osteen.github.io/trends-hobby/">
+<meta property="og:image" content="https://p-osteen.github.io/trends-hobby/img/og/site.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://p-osteen.github.io/trends-hobby/">
 <!-- before the page draws: use the saved light/dark choice, otherwise follow the device's setting (no flash of the wrong theme) -->
 <script>try{var t=localStorage.getItem('th-theme');if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;}catch(e){}</script>
 <link rel="stylesheet" href="css/style.css">
@@ -36,6 +51,7 @@
 <main class="wrap">
   <h1 class="sr">Trends Hobby 1:64 release database</h1>
   <section id="stats" class="stats" aria-label="Catalogue summary"></section>
+  <section id="upcoming" class="upcoming hidden" aria-label="Coming up"></section>
   <section id="controls" class="controls">
     <div class="row">
       <div class="search">
@@ -63,6 +79,7 @@
       </label>
       <label>Event <select id="fEvent"></select></label>
       <label>Make <select id="fMake"></select></label>
+      <label>My collection <select id="fOwn"></select></label>
       <label>Sort
         <select id="sort"><option value="desc">Newest first</option><option value="asc">Oldest first</option><option value="sku">Product code (within month)</option></select>
       </label>
