@@ -1,5 +1,5 @@
 {
-  "updated": "7/December/2026",
+  "updated": "10/December/2026",
   "events": [
     {
       "id": "hkts2025",
@@ -71,7 +71,7 @@
       "id": "tmcssg2026",
       "name": "The Model Car Show (TMCS) Singapore 2026",
       "dates": "21/November/2026 – 22/November/2026",
-      "location": "*SCAPE, Singapore"
+      "location": "SCAPE, Singapore"
     },
     {
       "id": "gtshow2026",
@@ -475,8 +475,9 @@
       "type": "Regular",
       "make": "Porsche",
       "casting": "911 GT3 R (992)",
-      "status": "preorder",
+      "status": "released",
       "po_date": "April/2026",
+      "release_date": "November/2026",
       "packaging": "Paper box",
       "images": [
         "img/releases/241084-L/1.webp",
@@ -489,11 +490,10 @@
       "type": "Regular",
       "make": "Lamborghini",
       "casting": "Urus Performante",
-      "status": "preorder",
+      "status": "released",
       "po_date": "June/2026",
       "release_date": "November/2026",
       "packaging": "Blister",
-      "delayed": true,
       "images": [
         "img/releases/241094-A/1.webp",
         "img/releases/241094-A/2.webp",

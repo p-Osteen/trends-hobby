@@ -5,7 +5,7 @@ import { readFileSync, existsSync } from 'node:fs';
 
 const FILE = 'data/releases.json';
 const MONTHS = ['january','february','march','april','may','june','july','august','september','october','november','december'];
-const problems = [];
+const problems = [], notes = [];
 
 let text;
 try { text = readFileSync(FILE, 'utf8'); } catch (e) { fail(`Can't read ${FILE}: ${e.message}`); }
@@ -29,6 +29,14 @@ function okDate(s) {
   if ((m = /^(\d{1,2})\/([A-Za-z]+)\/(\d{4})$/.exec(s))) return mon(m[2]) && +m[1] >= 1 && +m[1] <= 31;
   if ((m = /^([A-Za-z]+)\/(\d{4})$/.exec(s))) return mon(m[1]);
   return /^Q[1-4]\/\d{4}$/i.test(s);
+}
+
+// true when the month (or quarter) of a date such as 11/March/2026, March/2026 or Q1/2027 is already over
+function monthOver(s) {
+  const q = /^Q([1-4])\/(\d{4})$/i.exec(s || ''), m = /([A-Za-z]{3,})\/(\d{4})$/.exec(s || '');
+  if (!q && !m) return false;
+  const month = q ? q[1] * 3 : MONTHS.findIndex(x => x.startsWith(m[1].toLowerCase().slice(0, 3))) + 1;
+  return new Date(+(q || m)[2], month, 1) <= new Date();
 }
 
 if (!Array.isArray(d.events)) problems.push('"events" must be a list');
@@ -58,6 +66,9 @@ releases.forEach((r, i) => {
   if (r.type === 'Exclusive' && !r.event) problems.push(`${where}: exclusives need an "event"`);
   if (r.event && !evIds.has(r.event)) problems.push(`${where}: event "${r.event}" is not in the events list`);
   for (const k of ['po_date', 'release_date']) if (!okDate(r[k])) problems.push(`${where}: ${k} "${r[k]}" should look like 11/March/2026, March/2026 or Q1/2027`);
+  // a released car is no longer delayed, and a pre-order whose month has passed has probably shipped
+  if (r.delayed && r.status === 'released') problems.push(`${where}: is released, so remove "delayed"`);
+  if (r.status !== 'released' && monthOver(r.release_date)) notes.push(`${r.sku || r.id} ${r.name}: release date ${r.release_date} has passed but the status is still "${r.status}"`);
   const id = r.id || r.sku;
   if (!id) problems.push(`${where}: needs a "sku" or an "id"`);
   const key = norm(r.sku) || id;
@@ -77,6 +88,7 @@ if (problems.length) {
   console.error('\nFix these in data/releases.json and try again.');
   process.exit(1);
 }
+if (notes.length) console.log('Worth a look (does not stop the commit):\n' + notes.map(n => '  - ' + n).join('\n'));
 console.log(`✓ ${FILE} looks good: ${releases.length} releases, ${events.length} events.`);
 
 function fail(msg) { console.error('✗ ' + msg); process.exit(1); }
