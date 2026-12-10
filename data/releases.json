@@ -444,11 +444,10 @@
       "type": "Regular",
       "make": "Lamborghini",
       "casting": "Huracán GT3 EVO2",
-      "status": "preorder",
+      "status": "released",
       "po_date": "April/2026",
-      "release_date": "March/2027",
+      "release_date": "10/December/2026",
       "packaging": "Box",
-      "delayed": true,
       "images": [
         "img/releases/241083-F/1.webp",
         "img/releases/241083-F/2.webp"
