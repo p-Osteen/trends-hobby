@@ -97,7 +97,7 @@
   try { if (localStorage.getItem('th-layout') === 'list') layout = 'list'; } catch (e) {}
 
   // ---------- state ----------
-  const st = { view: 'releases', q: '', basis: 'release', year: '', month: '', type: '', status: '', event: '', make: '', own: '', sort: 'desc' };
+  const st = { view: 'releases', q: '', basis: 'release', year: '', month: '', type: '', status: '', event: '', make: '', casting: '', own: '', sort: 'desc' };
 
   // ---------- my collection: "have" / "want", saved on this device only ----------
   const COLL_KEY = 'th-collection';
@@ -106,24 +106,40 @@
   const ownOf = r => coll[r.id] || '';
   function setOwn(id, v) {
     if (coll[id] === v) delete coll[id]; else coll[id] = v;     // pressing the active choice again clears it
-    try { localStorage.setItem(COLL_KEY, JSON.stringify(coll)); } catch (e) {}
+    beforeAdd = null; saveColl();
   }
   const OWN_LABELS = { have: 'Have', want: 'Want', missing: "Don't have" };
   const collCount = v => db.releases.filter(r => v === 'missing' ? ownOf(r) !== 'have' : ownOf(r) === v).length;
+  // ---------- a collection as a link: #view=shared&have=241083-A.241084-B&want=… ----------
+  // The part after # never leaves the browser, so nobody's list is sent to a server.
+  let shared = null;      // the list from an opened link: { have: [ids], want: [ids] }
+  let beforeAdd = null;   // my collection as it was before adding that list, for Undo
+  function saveColl() { try { localStorage.setItem(COLL_KEY, JSON.stringify(coll)); } catch (e) {} }
+  const collIds = v => db.releases.filter(r => ownOf(r) === v).map(r => r.id);
+  function listParams(p, list) { for (const k of ['have', 'want']) if (list[k] && list[k].length) p.set(k, list[k].join('.')); return p; }
+  function readShared(p) {
+    const ids = k => [...new Set((p.get(k) || '').split('.'))].filter(id => db.releases.some(r => r.id === id));   // codes we don't know are ignored
+    const have = ids('have'), want = ids('want').filter(id => !have.includes(id));
+    return have.length || want.length ? { have, want } : null;
+  }
+  const castingsOf = r => String(r.casting || '').split(/\s*\/\s*/).filter(Boolean);   // a two-car set counts for both models
   function readHash() {
     const p = new URLSearchParams(location.hash.slice(1));
+    shared = p.get('view') === 'shared' ? readShared(p) : null;
+    beforeAdd = null;
     for (const k of Object.keys(st)) if (p.has(k)) st[k] = p.get(k);
-    if (!['releases', 'regular', 'exclusive'].includes(st.view)) st.view = 'releases';
+    if (!['releases', 'regular', 'exclusive', 'collection'].includes(st.view) && !(st.view === 'shared' && shared)) st.view = 'releases';
     // a hand-edited or stale link can't leave a dropdown blank
     if (!['release', 'po'].includes(st.basis)) st.basis = 'release';
     if (!['desc', 'asc', 'sku'].includes(st.sort)) st.sort = 'desc';
     if (st.type && !['Regular', 'Exclusive'].includes(st.type)) st.type = '';
     if (st.status && !STATUSES.includes(st.status)) st.status = '';
-    if (st.own && !OWN_LABELS[st.own]) st.own = '';
+    if (st.own && (!OWN_LABELS[st.own] || inList())) st.own = '';
   }
   function writeHash() {
     const p = new URLSearchParams();
     for (const [k, v] of Object.entries(st)) if (v && !(k === 'view' && v === 'releases') && !(k === 'basis' && v === 'release') && !(k === 'sort' && v === 'desc')) p.set(k, v);
+    if (st.view === 'shared' && shared) listParams(p, shared);
     const open = new URLSearchParams(location.hash.slice(1)).get('r');          // keep the open release's link
     if (open && document.querySelector('#dlg[open]')) p.set('r', open);
     const h = p.toString();
@@ -151,6 +167,7 @@
     if (st.status && r.status !== st.status) return false;
     if (st.event && r.event !== st.event) return false;
     if (st.make && r.make !== st.make) return false;
+    if (st.casting && !castingsOf(r).includes(st.casting)) return false;
     if (st.own === 'missing' ? ownOf(r) === 'have' : st.own && ownOf(r) !== st.own) return false;
     return true;
   }
@@ -194,24 +211,27 @@
     fillSelect($('#fMonth'), MONTHS.map((m, i) => [String(i + 1).padStart(2, '0'), m]), st.month, 'All');
     fillSelect($('#fEvent'), db.events.slice().sort((a, b) => (a.start || '9999').localeCompare(b.start || '9999') || a.name.localeCompare(b.name)).map(e => [e.id, e.name]), st.event, 'All events');
     fillSelect($('#fMake'), [...new Set(db.releases.map(r => r.make).filter(Boolean))].sort().map(m => [m, m]), st.make, 'All');
+    fillSelect($('#fCasting'), [...new Set(db.releases.flatMap(castingsOf))].sort().map(c => [c, c]), st.casting, 'All');
     fillSelect($('#fOwn'), Object.entries(OWN_LABELS).map(([v, l]) => [v, `${l} (${collCount(v)})`]), st.own, 'All');
     if ($('#q').value !== st.q) $('#q').value = st.q; $('#basis').value = st.basis; $('#fType').value = st.type;
     $('#fStatus').value = st.status; $('#sort').value = st.sort;
-    $('#fType').closest('label').classList.toggle('hidden', st.view !== 'releases');
+    $('#fType').closest('label').classList.toggle('hidden', st.view === 'regular' || st.view === 'exclusive');
+    $('#fOwn').closest('label').classList.toggle('hidden', inList());
     document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('active', b.dataset.view === st.view));
-    const n = ['year', 'month', 'type', 'status', 'event', 'make', 'own'].filter(k => st[k]).length;
+    const n = ['year', 'month', 'type', 'status', 'event', 'make', 'casting', 'own'].filter(k => st[k]).length;
     $('#filtersLbl').innerHTML = n ? `Filters <span class="nbadge">${n}</span>` : 'Filters';
     $('#filtersBtn').classList.toggle('has', n > 0);
     // tab counts follow the current search/filters, so you can see where matches are before switching
     const cnt = { releases: db.releases.filter(r => matches(r)).length,
       regular: db.releases.filter(r => r.type === 'Regular' && matches(r, true)).length,
-      exclusive: db.releases.filter(r => r.type === 'Exclusive' && matches(r, true)).length };
+      exclusive: db.releases.filter(r => r.type === 'Exclusive' && matches(r, true)).length,
+      collection: db.releases.filter(r => ownOf(r) === 'have').length || '' };
     document.querySelectorAll('.tcount').forEach(el => { el.textContent = cnt[el.dataset.count]; });
     document.querySelectorAll('[data-act="layout"]').forEach(b => b.setAttribute('aria-pressed', b.dataset.id === layout));
     renderChips();
   }
   // Active filters as removable chips, so the state is visible even with the filter panel closed
-  const CHIP_LABELS = { q: 'Search', year: 'Year', month: 'Month', type: 'Type', status: 'Status', event: 'Event', make: 'Make', own: 'My collection' };
+  const CHIP_LABELS = { q: 'Search', year: 'Year', month: 'Month', type: 'Type', status: 'Status', event: 'Event', make: 'Make', casting: 'Model', own: 'My collection' };
   function chipValue(k) {
     const v = st[k];
     if (k === 'own') return OWN_LABELS[v] || v;
@@ -258,7 +278,7 @@
 
   function renderReleases(forceType) {
     const list = sorted(db.releases.filter(r => (!forceType || r.type === forceType) && matches(r, !!forceType)));
-    if (!list.length) return `<div class="empty"><p>No releases match ${st.q ? `“${esc(st.q)}”` : 'these filters'}.</p><button type="button" class="btn" data-act="clear">Clear search and filters</button></div>`;
+    if (!list.length) return NO_MATCH();
     if (forceType === 'Exclusive' && !st.event) {
       const groups = groupBy(list, r => r.event || 'none', k => eventName(k) || 'No event recorded');
       groups.sort((a, b) => ((eventById(b.k) || {}).start || '').localeCompare((eventById(a.k) || {}).start || '') * (st.sort === 'asc' ? -1 : 1));
@@ -278,8 +298,64 @@
     sel.disabled = groups.length < 2;
   }
 
-  const filtering = () => !!(st.q || ['year', 'month', 'type', 'status', 'event', 'make', 'own'].some(k => st[k]));
+  // ---------- "My collection" and a list opened from a link ----------
+  const inList = () => st.view === 'collection' || st.view === 'shared';
+  const plural = (n, one, many) => `${n} ${n === 1 ? one : many || one + 's'}`;
+  const listGroup = (id, label, items) => items.length ? `<section class="group" id="g-${id}" data-label="${label}"><h2>${label} <small>${items.length}</small></h2>${groupBody(sorted(items))}</section>` : '';
+  // How much of each model you have. Counts what is out (plus anything you already own), so a set can reach 100%.
+  function progress() {
+    const m = new Map();
+    db.releases.forEach(r => castingsOf(r).forEach(c => {
+      const own = ownOf(r) === 'have';
+      if (r.status !== 'released' && !own) return;
+      const x = m.get(c) || { c, have: 0, total: 0 };
+      x.total++; if (own) x.have++;
+      m.set(c, x);
+    }));
+    return [...m.values()].filter(x => x.have).sort((a, b) => b.have / b.total - a.have / a.total || b.total - a.total || a.c.localeCompare(b.c));
+  }
+  function renderCollection() {
+    const have = db.releases.filter(r => ownOf(r) === 'have'), want = db.releases.filter(r => ownOf(r) === 'want');
+    if (!have.length && !want.length) return `<div class="empty"><p><b>Your collection is empty.</b></p><p>Open any release and press “I have it” or “Want it”. You'll see your progress for each model here, and can share your list as a link.</p><button type="button" class="btn" data-view="releases">Browse releases</button></div>`;
+    const head = `<section class="coll-head"><div><h2>My collection</h2><p>${plural(have.length, 'car')} owned · ${want.length} wanted. Saved in this browser only. Keep the link to your list as a backup, or open it on another device.</p></div>
+      <div class="coll-acts"><button type="button" class="btn" data-act="shareList" data-id="all">${ICON_SHARE}Share my list</button>${have.length && want.length ? `<button type="button" class="btn" data-act="shareList" data-id="want">Share wishlist only</button>` : ''}</div></section>`;
+    const bars = filtering() || !have.length ? '' : `<section class="prog" aria-label="Progress by model"><h3>Progress by model</h3><ul>${progress().map(x => {
+      const done = x.have === x.total, inner = `<span class="prog-k">${esc(x.c)}</span><span class="prog-n">${x.have} of ${x.total}</span><span class="prog-bar" aria-hidden="true"><i style="width:${Math.round(x.have / x.total * 100)}%"></i></span><span class="prog-go">${done ? 'Complete' : `Show ${x.total - x.have} missing`}</span>`;
+      return `<li>${done ? `<div class="prog-row done">${inner}</div>` : `<button type="button" class="prog-row" data-act="missing" data-id="${esc(x.c)}">${inner}</button>`}</li>`;
+    }).join('')}</ul></section>`;
+    const lists = listGroup('have', 'Have', have.filter(r => matches(r))) + listGroup('want', 'Want', want.filter(r => matches(r)));
+    return head + bars + (lists || NO_MATCH());
+  }
+  function renderShared() {
+    const pick = k => db.releases.filter(r => shared[k].includes(r.id));
+    const have = pick('have'), want = pick('want');
+    const news = have.some(r => ownOf(r) !== 'have') || want.some(r => !ownOf(r));
+    const btn = beforeAdd ? `<button type="button" class="btn" data-act="undoAdd">Undo</button>` : news ? `<button type="button" class="btn" data-act="addList">Add to my collection</button>` : '';
+    const head = `<section class="coll-head"><div><h2>Shared list</h2><p>${[have.length && `${plural(have.length, 'car')} owned`, want.length && `${want.length} wanted`].filter(Boolean).join(' · ')}. ${beforeAdd ? 'Added to your collection.' : news ? 'Have and Want tags on the photos show your own collection.' : 'All of these are already in your collection.'}</p></div>
+      <div class="coll-acts">${btn}<button type="button" class="btn" data-view="collection">My collection</button></div></section>`;
+    return head + (listGroup('have', 'Has', have.filter(r => matches(r))) + listGroup('want', 'Wants', want.filter(r => matches(r))) || NO_MATCH());
+  }
+  function shareList(which) {
+    const p = listParams(new URLSearchParams({ view: 'shared' }), { have: which === 'want' ? [] : collIds('have'), want: collIds('want') });
+    shareLink(which === 'want' ? 'My Trends Hobby wishlist' : 'My Trends Hobby collection', `${siteBase()}#${p}`);
+  }
+  function addList() {
+    beforeAdd = Object.assign({}, coll);
+    shared.want.forEach(id => { if (!coll[id]) coll[id] = 'want'; });      // never downgrade a car I already have
+    shared.have.forEach(id => { coll[id] = 'have'; });
+    saveColl(); renderAll();
+  }
+  function undoAdd() { coll = beforeAdd; beforeAdd = null; saveColl(); renderAll(); }
+  function showMissing(casting) {
+    st.view = 'releases'; Object.assign(st, NO_FILTERS, { casting, own: 'missing', status: 'released' });
+    renderAll(); toResults();
+  }
+  const NO_FILTERS = { q: '', year: '', month: '', type: '', status: '', event: '', make: '', casting: '', own: '' };
+  const NO_MATCH = () => `<div class="empty"><p>No releases match ${st.q ? `“${esc(st.q)}”` : 'these filters'}.</p><button type="button" class="btn" data-act="clear">Clear search and filters</button></div>`;
+
+  const filtering = () => !!(st.q || ['year', 'month', 'type', 'status', 'event', 'make', 'casting', 'own'].some(k => st[k]));
   function renderView() {
+    if (inList()) { $('#view').innerHTML = st.view === 'shared' ? renderShared() : renderCollection(); renderJump(); return; }
     const forceType = st.view === 'regular' ? 'Regular' : st.view === 'exclusive' ? 'Exclusive' : null;
     const scope = db.releases.filter(r => !forceType || r.type === forceType);
     const shown = scope.filter(r => matches(r, !!forceType)).length;
@@ -678,7 +754,7 @@
     const c = document.querySelector(`.card[data-id="${CSS.escape(r.id)}"]`);
     if (c) { const old = c.querySelector('.obadge'); if (old) old.remove(); const b = ownBadge(r); if (b) c.querySelector('.thumb img, .thumb .noimg').insertAdjacentHTML('afterend', b); }
     renderStats(); renderControls();
-    if (st.own) renderView();                                   // the list itself depends on the collection
+    if (st.own || inList()) renderView();                                   // the list itself depends on the collection
     const btn = dlg.querySelector(`.ownbtn.${v}`); if (btn) btn.focus({ preventScroll: true });
   }
   // Share: the phone's share sheet where available, otherwise copy the link
@@ -694,9 +770,11 @@
   const prepareShare = id => { if (!shareCache[id]) shareUrl(id).then(u => { shareCache[id] = u; }); };
   function shareRelease(id) {
     const r = db.releases.find(x => x.id === id); if (!r) return;
-    const url = shareCache[id] || `${siteBase()}#r=${encodeURIComponent(id)}`, title = r.name;
+    shareLink(r.name, shareCache[id] || `${siteBase()}#r=${encodeURIComponent(id)}`);
+  }
+  function shareLink(title, url) {
     if (navigator.share) { navigator.share({ title, text: `${title} — Trends Hobby Wiki`, url }).catch(() => {}); return; }
-    const done = ok => toast(ok ? 'Link copied' : url);
+    const done = ok => toast(ok ? 'Link copied' : "Couldn't copy the link");
     if (navigator.clipboard) navigator.clipboard.writeText(url).then(() => done(true), () => done(false)); else done(false);
   }
   let toastT = 0;
@@ -797,7 +875,7 @@
   document.addEventListener('click', e => {
     const t = e.target.closest('[data-act],[data-view],.card');
     if (!t) return;
-    if (t.dataset.view) { e.preventDefault(); st.view = t.dataset.view; if (st.view !== 'releases') st.type = ''; renderAll(); if (t.classList.contains('brand')) window.scrollTo(0, 0); else toResults(); return; }
+    if (t.dataset.view) { e.preventDefault(); st.view = t.dataset.view; if (st.view !== 'releases') st.type = ''; if (st.view === 'collection') Object.assign(st, NO_FILTERS); renderAll(); if (t.classList.contains('brand')) window.scrollTo(0, 0); else toResults(); return; }
     if (!t.dataset.act && t.classList.contains('card')) return openDetail(t.dataset.id, t);
     const id = t.dataset.id;
     switch (t.dataset.act) {
@@ -811,6 +889,10 @@
       case 'openRel': openDetail(id, dlgSource); break;      // another version of the same casting, in the same popup
       case 'own': toggleOwn(id); break;
       case 'share': shareRelease(id); break;
+      case 'shareList': shareList(id); break;
+      case 'missing': showMissing(id); break;
+      case 'addList': addList(); break;
+      case 'undoAdd': undoAdd(); break;
       case 'top': window.scrollTo({ top: 0, behavior: reduceMotion() ? 'auto' : 'smooth' }); break;
       case 'gPick': goTo(+id); break;
       case 'gStep': if (G) goTo(G.index + (+id)); break;
@@ -888,7 +970,7 @@
     if (e.key === 'ArrowRight') { goTo(G.index + 1); e.preventDefault(); }
     if (e.key === 'ArrowLeft') { goTo(G.index - 1); e.preventDefault(); }
   });
-  function clearFilters() { Object.assign(st, { q: '', year: '', month: '', type: '', status: '', event: '', make: '', own: '' }); renderAll(); }
+  function clearFilters() { Object.assign(st, NO_FILTERS); renderAll(); }
   function pickStat(id) {
     if (id === 'all') { st.view = 'releases'; return clearFilters(); }
     if (id === 'exc') {
@@ -905,7 +987,7 @@
   // Search responds on the next frame, no artificial delay
   let qRaf = 0;
   $('#q').addEventListener('input', e => { cancelAnimationFrame(qRaf); qRaf = requestAnimationFrame(() => { st.q = e.target.value; renderView(); writeHash(); updateClear(); renderStats(); renderControls(); }); });
-  [['#basis', 'basis'], ['#fYear', 'year'], ['#fMonth', 'month'], ['#fType', 'type'], ['#fStatus', 'status'], ['#fEvent', 'event'], ['#fMake', 'make'], ['#fOwn', 'own'], ['#sort', 'sort']]
+  [['#basis', 'basis'], ['#fYear', 'year'], ['#fMonth', 'month'], ['#fType', 'type'], ['#fStatus', 'status'], ['#fEvent', 'event'], ['#fMake', 'make'], ['#fCasting', 'casting'], ['#fOwn', 'own'], ['#sort', 'sort']]
     .forEach(([sel, k]) => $(sel).addEventListener('change', e => { st[k] = e.target.value; renderAll(); }));
   const DEFAULTS = Object.assign({}, st);
   window.addEventListener('hashchange', () => {

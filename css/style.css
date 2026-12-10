@@ -328,6 +328,27 @@ dialog{will-change:transform,opacity}
 .ownbtn.want[aria-pressed="true"]{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
 .ownbtn[aria-pressed="true"] svg{opacity:1}
 
+/* the My collection page: summary with share buttons, then one progress row per model */
+.coll-head{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--s4) var(--s5);flex-wrap:wrap;margin:0 0 var(--s5)}
+.coll-head > div:first-child{flex:1 1 320px}
+.coll-head h2{font-size:21px;line-height:1.3;letter-spacing:-.012em;margin:0 0 var(--s1)}
+.coll-head p{margin:0;font-size:14px;color:var(--muted);max-width:62ch}
+.coll-acts{display:flex;gap:var(--s2);flex-wrap:wrap}
+.prog{margin:0 0 var(--s6)}
+.prog h3{font-size:15px;margin:0 0 var(--s2)}
+.prog ul{list-style:none;margin:0;padding:0;background:var(--panel);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden}
+.prog li + li{border-top:1px solid var(--line)}
+.prog-row{width:100%;min-height:48px;display:grid;grid-template-columns:minmax(0,200px) 64px 1fr 130px;gap:var(--s3);align-items:center;padding:var(--s2) var(--s4);border:0;background:none;color:var(--ink);font:inherit;font-size:14px;text-align:left}
+button.prog-row{cursor:pointer;-webkit-tap-highlight-color:transparent}
+button.prog-row:focus-visible{outline-offset:-2px}
+@media (hover:hover){button.prog-row:hover{background:var(--panel-2)}}
+button.prog-row:active{background:var(--panel-2)}
+.prog-k{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.prog-n{color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.prog-bar{height:6px;border-radius:var(--r-md);background:var(--line);overflow:hidden}
+.prog-bar i{display:block;height:100%;background:var(--ok)}
+.prog-go{text-align:right;font-size:13px;color:var(--reg);white-space:nowrap}
+.done .prog-go{color:var(--ok);font-weight:600}
 
 /* ---------- share ---------- */
 .dlg-tools{display:flex;gap:var(--s2);flex:none}
@@ -336,6 +357,11 @@ dialog{will-change:transform,opacity}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 @media (max-width:720px){
   .btn.icon.share{width:44px;height:44px}
+  .coll-acts{width:100%}
+  .coll-acts .btn{flex:1;min-height:44px}
+  .prog-row{grid-template-columns:minmax(0,1fr) auto;gap:6px var(--s3);padding:var(--s3) 14px}
+  .prog-n{text-align:right}
+  .prog-go{text-align:right}
 }
 
 /* Dark mode: product photos are shot on white, so dim them a touch to match the off-white tile
@@ -370,8 +396,10 @@ dialog{will-change:transform,opacity}
   .top{position:relative}
   .top-inner{gap:0;padding-top:var(--s3);padding-bottom:var(--s3)}
   .tabs{margin:var(--s3) 0 0;width:100%;gap:var(--s1);overflow-x:auto;scrollbar-width:none}
-  .tabs button{flex:none;padding:6px 10px;font-size:15px;gap:5px}
+  .tabs button{flex:none;padding:6px;font-size:15px;gap:4px}
   .tcount{font-size:12px}
+  .tabs .wide{display:none}                  /* shorter labels so all four tabs fit */
+  .tabs .cap{text-transform:capitalize}
   .stats{grid-template-columns:1fr 1fr;gap:var(--s2);margin-top:var(--s4)}
   .stat{padding:14px 12px 10px;gap:10px;min-height:64px}
   .stat-n{font-size:24px}
@@ -399,6 +427,7 @@ dialog{will-change:transform,opacity}
   .card.exc .thumb{margin-left:3px}
   .card.exc::before{display:none}
   .tbadge{top:6px;left:6px;font-size:10px;height:18px;padding:0 5px}
+  .thumb .obadge{top:auto;bottom:6px;right:auto;left:6px}   /* the photo is narrow: keep clear of the type badge */
   .thumb img,.grid.list .thumb img{padding:6px}
   .cbody,.grid.list .cbody{flex:1;min-width:0;padding:var(--s3) 14px;gap:6px;flex-direction:column;align-items:stretch}
   .grid.list .cbody > .pills,.grid.list .cbody > h3,.grid.list .cbody > .sku,.grid.list .cbody > .dates{order:0;width:auto;flex:none}

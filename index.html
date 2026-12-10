@@ -37,9 +37,10 @@
       <strong>Trends Hobby Wiki</strong>
     </a>
     <nav class="tabs" id="tabs">
-      <button data-view="releases" class="active">All releases <span class="tcount" data-count="releases"></span></button>
+      <button data-view="releases" class="active">All<span class="wide">&nbsp;releases</span> <span class="tcount" data-count="releases"></span></button>
       <button data-view="regular">Regular <span class="tcount" data-count="regular"></span></button>
       <button data-view="exclusive">Exclusives <span class="tcount" data-count="exclusive"></span></button>
+      <button data-view="collection"><span class="wide">My </span><span class="cap">collection</span> <span class="tcount" data-count="collection"></span></button>
     </nav>
     <button type="button" class="theme-btn" id="themeBtn" data-act="theme" aria-label="Switch theme" title="Switch theme">
       <svg class="i-moon" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 9.6A5.8 5.8 0 0 1 6.4 2.5a5.8 5.8 0 1 0 7.1 7.1Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
@@ -78,6 +79,7 @@
       </label>
       <label>Event <select id="fEvent"></select></label>
       <label>Make <select id="fMake"></select></label>
+      <label>Model <select id="fCasting"></select></label>
       <label>My collection <select id="fOwn"></select></label>
       <label>Sort
         <select id="sort"><option value="desc">Newest first</option><option value="asc">Oldest first</option><option value="sku">Product code (within month)</option></select>
