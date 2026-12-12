@@ -1,6 +1,3 @@
-// Checks data/releases.json before it goes live.
-// Run locally with:  node tools/check-data.mjs
-// Runs automatically before each commit (.githooks/pre-commit); a problem stops the commit.
 import { readFileSync, existsSync } from 'node:fs';
 
 const FILE = 'data/releases.json';
@@ -13,13 +10,12 @@ try { text = readFileSync(FILE, 'utf8'); } catch (e) { fail(`Can't read ${FILE}:
 let d;
 try { d = JSON.parse(text); }
 catch (e) {
-  // point at the line, since a missing/extra comma is the usual cause
+
   const m = /position (\d+)/.exec(e.message);
   const line = m ? text.slice(0, +m[1]).split('\n').length : '?';
   fail(`${FILE} is not valid JSON (around line ${line}): ${e.message}. Often a missing or extra comma.`);
 }
 
-// same rules the website uses
 function okDate(s) {
   s = String(s || '').trim();
   if (!s) return true;
@@ -31,7 +27,6 @@ function okDate(s) {
   return /^Q[1-4]\/\d{4}$/i.test(s);
 }
 
-// true when the month (or quarter) of a date such as 11/March/2026, March/2026 or Q1/2027 is already over
 function monthOver(s) {
   const q = /^Q([1-4])\/(\d{4})$/i.exec(s || ''), m = /([A-Za-z]{3,})\/(\d{4})$/.exec(s || '');
   if (!q && !m) return false;
@@ -66,7 +61,7 @@ releases.forEach((r, i) => {
   if (r.type === 'Exclusive' && !r.event) problems.push(`${where}: exclusives need an "event"`);
   if (r.event && !evIds.has(r.event)) problems.push(`${where}: event "${r.event}" is not in the events list`);
   for (const k of ['po_date', 'release_date']) if (!okDate(r[k])) problems.push(`${where}: ${k} "${r[k]}" should look like 11/March/2026, March/2026 or Q1/2027`);
-  // a released car is no longer delayed, and a pre-order whose month has passed has probably shipped
+
   if (r.delayed && r.status === 'released') problems.push(`${where}: is released, so remove "delayed"`);
   if (r.status !== 'released' && monthOver(r.release_date)) notes.push(`${r.sku || r.id} ${r.name}: release date ${r.release_date} has passed but the status is still "${r.status}"`);
   const id = r.id || r.sku;

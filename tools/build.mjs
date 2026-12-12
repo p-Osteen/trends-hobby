@@ -1,8 +1,3 @@
-// Builds the share pages: r/<id>/index.html for every release.
-// Chat apps (WhatsApp, Instagram, X, Facebook...) read these to show the car's photo, name and details
-// when a link is shared; people who open the link are sent straight to that release on the wiki.
-// Also writes sitemap.xml so search engines can find every release.
-// Run locally with:  node tools/build.mjs      (runs automatically before each commit: .githooks/pre-commit)
 import { readFileSync, writeFileSync, mkdirSync, rmSync, existsSync } from 'node:fs';
 
 const SITE = (process.env.SITE_URL || 'https://p-osteen.github.io/trends-hobby/').replace(/\/?$/, '/');
@@ -11,7 +6,6 @@ const MONTHS = ['January','February','March','April','May','June','July','August
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const safe = id => String(id).replace(/[^A-Za-z0-9_.-]/g, '_');
 
-// "11/March/2026" or "March/2026" -> "March 2026"
 function monthYear(s) {
   const m = /(?:^|\/)([A-Za-z]+)\/(\d{4})$/.exec(String(s || '').trim());
   if (!m) return String(s || '');
