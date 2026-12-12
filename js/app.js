@@ -158,7 +158,7 @@
     if (st.year && d.slice(0, 4) !== st.year) return false;
     if (st.month && !(/^\d{4}-\d{2}/.test(d) && d.slice(5, 7) === st.month)) return false;
     if (!ignoreType && st.type && r.type !== st.type) return false;
-    if (st.status && r.status !== st.status) return false;
+    if (st.status && (r.status !== st.status || (st.status === 'preorder' && r.type === 'Exclusive'))) return false;
     if (st.event && r.event !== st.event) return false;
     if (st.make && r.make !== st.make) return false;
     if (st.casting && !castingsOf(r).includes(st.casting)) return false;
@@ -414,7 +414,7 @@
     const el = $('#stats'); if (!el) return;
     const total = db.releases.length;
     const castings = new Set(db.releases.flatMap(r => String(r.casting || '').split(/\s*\/\s*/).filter(Boolean))).size;
-    const po = db.releases.filter(r => r.status === 'preorder').length;
+    const po = db.releases.filter(r => r.status === 'preorder' && r.type !== 'Exclusive').length;
     const exc = db.releases.filter(r => r.type === 'Exclusive').length;
     const rel = db.releases.filter(r => r.status === 'released').length;
 
