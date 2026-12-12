@@ -915,19 +915,33 @@
       ]
     },
     {
-      "id": "EX-HKTS26-TOKI",
-      "name": "Lamborghini Temerario × Tokidoki – Dragon & Cherry Blossom + Lamborghini Urus Performante × Tokidoki – Tiger HKTCS 2026 Exclusive (2-Car Set)",
+      "id": "EX-HKTS26-TOKI-TEM",
+      "name": "Lamborghini Temerario × Tokidoki – Dragon & Cherry Blossom",
       "type": "Exclusive",
       "event": "hkts2026",
       "make": "Lamborghini",
-      "casting": "Temerario / Urus Performante",
+      "casting": "Temerario",
       "status": "released",
       "release_date": "21/August/2026",
+      "limited": "4,000 pcs",
       "packaging": "Blister",
       "images": [
-        "img/releases/EX-HKTS26-TOKI/1.webp",
-        "img/releases/EX-HKTS26-TOKI/2.webp",
-        "img/releases/EX-HKTS26-TOKI/3.webp"
+        "img/releases/EX-HKTS26-TOKI-TEM/1.webp"
+      ]
+    },
+    {
+      "id": "EX-HKTS26-TOKI-URUS",
+      "name": "Lamborghini Urus Performante × Tokidoki – Tiger",
+      "type": "Exclusive",
+      "event": "hkts2026",
+      "make": "Lamborghini",
+      "casting": "Urus Performante",
+      "status": "released",
+      "release_date": "21/August/2026",
+      "limited": "4,000 pcs",
+      "packaging": "Blister",
+      "images": [
+        "img/releases/EX-HKTS26-TOKI-URUS/1.webp"
       ]
     },
     {

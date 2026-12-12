@@ -78,14 +78,15 @@ def main():
             fit_on_white(open_rgb(src), OG_W, OG_H).save(dst, "JPEG", quality=84, optimize=True, progressive=True)
             made_o += 1
 
-    picks = [src for r, src in leads if r.get("type") == "Regular"][:4]
-    if picks:
-        site = Image.new("RGB", (OG_W, OG_H), (255, 255, 255))
-        cw, ch = OG_W // 2, OG_H // 2
-        for i, src in enumerate(picks):
-            tile = fit_on_white(open_rgb(src), cw, ch, margin=18)
-            site.paste(tile, ((i % 2) * cw, (i // 2) * ch))
-        site.save("img/og/site.jpg", "JPEG", quality=84, optimize=True, progressive=True)
+    if not os.path.exists("img/og/site.jpg"):
+        picks = [src for r, src in leads if r.get("type") == "Regular"][:4]
+        if picks:
+            site = Image.new("RGB", (OG_W, OG_H), (255, 255, 255))
+            cw, ch = OG_W // 2, OG_H // 2
+            for i, src in enumerate(picks):
+                tile = fit_on_white(open_rgb(src), cw, ch, margin=18)
+                site.paste(tile, ((i % 2) * cw, (i // 2) * ch))
+            site.save("img/og/site.jpg", "JPEG", quality=84, optimize=True, progressive=True)
 
     print(f"thumbnails made: {made_t}, previews made: {made_o}")
 
